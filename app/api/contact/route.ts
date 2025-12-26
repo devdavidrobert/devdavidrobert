@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { ContactEmailTemplate } from '@/components/email/contact-template';
 
 const resend = new Resend(process.env.NEXT_PUBLIC_RESEND_API_KEY);
 
@@ -16,16 +15,25 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Send email using Resend with React template
+    // Send email using Resend
     const { data, error } = await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
       to: 'info@devdavidrobert.com',
       subject: `New Contact Form Message from ${from_name}`,
-      react: ContactEmailTemplate({
-        from_name,
-        reply_to,
-        message
-      }),
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #333;">New Contact Form Message</h2>
+          <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <p><strong>From:</strong> ${from_name}</p>
+            <p><strong>Email:</strong> ${reply_to}</p>
+            <p><strong>Message:</strong></p>
+            <div style="background-color: white; padding: 15px; border-radius: 4px; border-left: 4px solid #007bff;">
+              ${message.replace(/\n/g, '<br>')}
+            </div>
+          </div>
+          <p style="color: #666; font-size: 14px;">This message was sent from your portfolio website contact form.</p>
+        </div>
+      `,
       replyTo: reply_to,
     });
 
