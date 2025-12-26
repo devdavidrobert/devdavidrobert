@@ -1,12 +1,15 @@
-# robots.txt for davidrobert.dev
+# robots.txt for www.devdavidrobert.com
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /_next/
+Disallow: /private/
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
 
 # Sitemap location
-Sitemap: https://davidrobert.dev/sitemap.xml
+Sitemap: https://www.devdavidrobert.com/sitemap.xml
 
 # Host
-Host: https://davidrobert.dev
-
+Host: https://www.devdavidrobert.com

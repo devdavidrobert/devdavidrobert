@@ -3,7 +3,16 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with David Robert for freelance work, job opportunities, or collaboration. Reach out via email, phone, or social media.",
+  description: "Hire David Robert for freelance web development, data analytics consulting, or full-time opportunities. Get in touch via email, phone, or LinkedIn for your next project.",
+  alternates: {
+    canonical: "https://www.devdavidrobert.com/contact",
+  },
+  openGraph: {
+    title: "Contact David Robert | Hire a Developer",
+    description: "Hire David Robert for freelance web development, data analytics consulting, or full-time opportunities. Get in touch via email, phone, or LinkedIn for your next project.",
+    url: "https://www.devdavidrobert.com/contact",
+    type: "website",
+  },
 };
 
 export default function ContactPage() {

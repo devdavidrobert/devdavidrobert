@@ -3,7 +3,16 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: "View David Robert's professional experience as a Sales Analyst, Credit Analyst, and Systems Officer, along with his software engineering education at ALX Africa.",
+  description: "View David Robert's professional journey: Sales Analyst at Kenafric Industries, Credit Analyst at Bboxx, Systems & Process Officer, and Software Engineering education at ALX Africa.",
+  alternates: {
+    canonical: "https://www.devdavidrobert.com/experience",
+  },
+  openGraph: {
+    title: "Professional Experience | David Robert",
+    description: "View David Robert's professional journey: Sales Analyst at Kenafric Industries, Credit Analyst at Bboxx, Systems & Process Officer, and Software Engineering education at ALX Africa.",
+    url: "https://www.devdavidrobert.com/experience",
+    type: "website",
+  },
 };
 
 export default function ExperiencePage() {

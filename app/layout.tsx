@@ -9,9 +9,9 @@ import CustomCursor from "@/components/custom-cursor";
 import ScrollProgress from "@/components/scroll-progress";
 import type { Metadata, Viewport } from "next";
 
-const siteUrl = "https://davidrobert.dev";
-const siteName = "David Robert | Data Analyst & Software Developer";
-const siteDescription = "David Robert is a Data Analyst and Software Developer based in Nairobi, Kenya with 3+ years of experience. Specializing in React, Next.js, Python, and data analytics. Available for freelance work and full-time opportunities.";
+const siteUrl = "https://www.devdavidrobert.com";
+const siteName = "David Robert | Data Analyst & Full-Stack Developer";
+const siteDescription = "David Robert is a Data Analyst and Full-Stack Developer based in Nairobi, Kenya with 4+ years of experience. Expert in React, Next.js, TypeScript, Python, and data analytics. Open for freelance projects, consulting, and full-time opportunities.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -22,21 +22,25 @@ export const metadata: Metadata = {
   description: siteDescription,
   keywords: [
     "David Robert",
-    "Data Analyst",
-    "Software Developer",
-    "React Developer",
+    "devdavidrobert",
+    "Data Analyst Kenya",
+    "Full Stack Developer Kenya",
+    "Software Developer Nairobi",
+    "React Developer Kenya",
     "Next.js Developer",
-    "Full Stack Developer",
-    "Python Developer",
-    "Web Developer",
-    "Nairobi",
-    "Kenya",
-    "Portfolio",
-    "Freelance Developer",
-    "TypeScript",
-    "JavaScript",
-    "Frontend Developer",
+    "Python Developer Kenya",
+    "Web Developer Nairobi",
+    "TypeScript Developer",
+    "JavaScript Developer",
+    "Frontend Developer Kenya",
     "Backend Developer",
+    "Freelance Developer Kenya",
+    "Data Analytics Expert",
+    "Power BI Developer",
+    "Tableau Developer",
+    "SQL Developer Kenya",
+    "Portfolio Website",
+    "Hire Developer Kenya",
   ],
   authors: [{ name: "David Robert", url: siteUrl }],
   creator: "David Robert",
@@ -59,21 +63,13 @@ export const metadata: Metadata = {
     siteName: siteName,
     title: siteName,
     description: siteDescription,
-    images: [
-      {
-        url: `${siteUrl}/images/portfolio-screenshot.png`,
-        width: 1200,
-        height: 630,
-        alt: "David Robert - Data Analyst & Software Developer Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteName,
     description: siteDescription,
-    images: [`${siteUrl}/images/portfolio-screenshot.png`],
     creator: "@devdavidrobert",
+    site: "@devdavidrobert",
   },
   alternates: {
     canonical: siteUrl,
@@ -91,21 +87,31 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-// JSON-LD structured data for SEO
-const jsonLd = {
+// JSON-LD structured data for SEO - Person schema
+const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${siteUrl}/#person`,
   name: "David Robert",
+  givenName: "David",
+  familyName: "Robert",
   url: siteUrl,
-  image: `${siteUrl}/images/david-robert.jpg`,
+  image: {
+    "@type": "ImageObject",
+    url: `${siteUrl}/images/david-robert.jpg`,
+    width: 400,
+    height: 400,
+  },
   sameAs: [
     "https://www.linkedin.com/in/david-robert-ny/",
     "https://github.com/devdavidrobert",
+    "https://twitter.com/devdavidrobert",
   ],
-  jobTitle: ["Data Analyst", "Software Developer"],
+  jobTitle: ["Sales Analyst", "Data Analyst", "Full-Stack Developer"],
   worksFor: {
     "@type": "Organization",
     name: "Kenafric Industries Ltd",
+    url: "https://www.kenafric.com",
   },
   alumniOf: [
     {
@@ -114,7 +120,7 @@ const jsonLd = {
     },
     {
       "@type": "EducationalOrganization",
-      name: "Holberton School (ALX Africa)",
+      name: "ALX Africa (Holberton School)",
     },
   ],
   knowsAbout: [
@@ -127,13 +133,53 @@ const jsonLd = {
     "SQL",
     "Node.js",
     "Web Development",
+    "Power BI",
+    "Tableau",
+    "MongoDB",
+    "PostgreSQL",
   ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Nairobi",
-    addressCountry: "Kenya",
+    addressCountry: "KE",
+  },
+  nationality: {
+    "@type": "Country",
+    name: "Kenya",
   },
 };
+
+// JSON-LD structured data for SEO - WebSite schema
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
+  url: siteUrl,
+  name: siteName,
+  description: siteDescription,
+  publisher: {
+    "@id": `${siteUrl}/#person`,
+  },
+  inLanguage: "en-US",
+};
+
+// JSON-LD structured data for SEO - ProfilePage schema
+const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${siteUrl}/#profilepage`,
+  url: siteUrl,
+  name: siteName,
+  description: siteDescription,
+  mainEntity: {
+    "@id": `${siteUrl}/#person`,
+  },
+  isPartOf: {
+    "@id": `${siteUrl}/#website`,
+  },
+};
+
+const jsonLdArray = [personJsonLd, websiteJsonLd, profilePageJsonLd];
 
 export default function RootLayout({
   children,
@@ -150,7 +196,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArray) }}
         />
       </head>
       <body

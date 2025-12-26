@@ -3,7 +3,16 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Skills",
-  description: "Discover David Robert's technical skills including React, Next.js, TypeScript, Python, SQL, and proficiency in data analysis tools like Tableau and Power BI.",
+  description: "Discover David Robert's technical expertise: React, Next.js, TypeScript, JavaScript, Python, Node.js, SQL, MongoDB, and data visualization tools including Tableau, Power BI, and Excel.",
+  alternates: {
+    canonical: "https://www.devdavidrobert.com/skills",
+  },
+  openGraph: {
+    title: "Technical Skills | David Robert",
+    description: "Discover David Robert's technical expertise: React, Next.js, TypeScript, JavaScript, Python, Node.js, SQL, MongoDB, and data visualization tools including Tableau, Power BI, and Excel.",
+    url: "https://www.devdavidrobert.com/skills",
+    type: "website",
+  },
 };
 
 export default function SkillsPage() {
