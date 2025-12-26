@@ -63,11 +63,22 @@ export const metadata: Metadata = {
     siteName: siteName,
     title: siteName,
     description: siteDescription,
+    images: [
+      {
+        url: `${siteUrl}/images/og-image.png`,
+        secureUrl: `${siteUrl}/images/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "David Robert - Data Analyst & Full-Stack Developer",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteName,
     description: siteDescription,
+    images: [`${siteUrl}/images/og-image.png`],
     creator: "@devdavidrobert",
     site: "@devdavidrobert",
   },
