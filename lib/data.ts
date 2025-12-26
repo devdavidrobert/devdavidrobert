@@ -36,6 +36,10 @@ export const links = [
     name: "Contact",
     href: "/contact",
   },
+  {
+    name: "Music",
+    href: "/music",
+  },
 ] as const;
 
 export const experiencesData = [
