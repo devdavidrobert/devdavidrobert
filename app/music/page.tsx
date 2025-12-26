@@ -12,7 +12,9 @@ const musicAlbumsJsonLd = [
     "artist": {
       "@type": "Person",
       "name": "David Robert",
-      "url": "https://www.devdavidrobert.com"
+      "url": "https://www.devdavidrobert.com",
+      "jobTitle": ["Pianist", "Bassist", "Music Producer"],
+      "knowsAbout": ["Piano", "Bass Guitar", "Logic Pro", "MainStage", "Music Production", "Christian Music"]
     },
     "publisher": {
       "@type": "Person",
@@ -94,7 +96,9 @@ const musicAlbumsJsonLd = [
     "artist": {
       "@type": "Person",
       "name": "David Robert",
-      "url": "https://www.devdavidrobert.com"
+      "url": "https://www.devdavidrobert.com",
+      "jobTitle": ["Pianist", "Bassist", "Music Producer"],
+      "knowsAbout": ["Piano", "Bass Guitar", "Logic Pro", "MainStage", "Music Production", "Christian Music"]
     },
     "publisher": {
       "@type": "Person",
@@ -171,7 +175,7 @@ const musicAlbumsJsonLd = [
 
 export const metadata: Metadata = {
   title: "Christian Music | Worship Songs & Biblical Albums",
-  description: "Discover David Robert's Christian music ministry featuring two powerful albums: 'Peace of God' and 'From Shadows to Light'. Original worship songs inspired by biblical truths, available for streaming and download.",
+  description: "Discover David Robert's Christian music ministry as a pianist, bassist, and producer. Featuring two powerful albums: 'Peace of God' and 'From Shadows to Light'. Original worship songs crafted with Logic Pro and MainStage, inspired by biblical truths, available for streaming and download.",
   keywords: [
     "David Robert Music",
     "Christian Music Kenya",
@@ -187,13 +191,23 @@ export const metadata: Metadata = {
     "Piano Worship Music",
     "Christian Songwriter Kenya",
     "Praise and Worship Songs",
+    "Pianist Kenya",
+    "Bassist Nairobi",
+    "Music Producer Kenya",
+    "Logic Pro Christian Music",
+    "MainStage Worship Music",
+    "Christian Music Production",
+    "Bass Player Kenya",
+    "Worship Music Producer",
+    "Logic Pro Producer",
+    "MainStage Artist",
   ],
   alternates: {
     canonical: "https://www.devdavidrobert.com/music",
   },
   openGraph: {
     title: "Christian Music | Worship Songs & Biblical Albums | David Robert",
-    description: "Discover David Robert's Christian music ministry featuring two powerful albums: 'Peace of God' and 'From Shadows to Light'. Original worship songs inspired by biblical truths.",
+    description: "Discover David Robert's Christian music ministry as a pianist, bassist, and producer. Featuring two powerful albums: 'Peace of God' and 'From Shadows to Light'. Original worship songs crafted with Logic Pro and MainStage, inspired by biblical truths.",
     url: "https://www.devdavidrobert.com/music",
     type: "website",
     images: [
@@ -214,7 +228,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Christian Music | Worship Songs & Biblical Albums | David Robert",
-    description: "Discover David Robert's Christian music ministry featuring two powerful albums: 'Peace of God' and 'From Shadows to Light'.",
+    description: "Discover David Robert's Christian music ministry as a pianist, bassist, and producer featuring two powerful albums with Logic Pro productions.",
     images: ["https://www.devdavidrobert.com/Peace%20of%20God/cover.jpg"],
   },
   category: "music",
