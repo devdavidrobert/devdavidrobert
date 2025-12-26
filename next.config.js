@@ -2,6 +2,7 @@
 const nextConfig = {
   // Configure images for Vercel deployment
   images: {
+    unoptimized: true, // Required for public folder images to work on Vercel
     remotePatterns: [
       {
         protocol: 'https',
