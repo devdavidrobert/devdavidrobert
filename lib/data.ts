@@ -1,42 +1,40 @@
 import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
 import { LuGraduationCap } from "react-icons/lu";
-import corpcommentImg from "@/public/corpcomment.png";
-import rmtdevImg from "@/public/rmtdev.png";
-import wordanalyticsImg from "@/public/wordanalytics.png";
+import gryntorImg from "@/public/gryntor.png";
+import kenafricbevImg from "@/public/kenafricbev.png";
+import powerupImg from "@/public/powerup.png";
+import kbblVideosImg from "@/public/kbbl-videos.png";
+import deolaImg from "@/public/deola.png";
 
 export const links = [
   {
     name: "Home",
-    hash: "#home",
+    href: "/",
   },
   {
     name: "About",
-    hash: "#about",
+    href: "/about",
   },
   {
     name: "Projects",
-    hash: "#projects",
+    href: "/projects",
   },
   {
     name: "Skills",
-    hash: "#skills",
+    href: "/skills",
   },
   {
     name: "Experience",
-    hash: "#experience",
+    href: "/experience",
   },
   {
     name: "Certifications",
-    hash: "#certifications",
-  },
-  {
-    name: "Testimonials",
-    hash: "#testimonials",
+    href: "/certifications",
   },
   {
     name: "Contact",
-    hash: "#contact",
+    href: "/contact",
   },
 ] as const;
 
@@ -93,40 +91,49 @@ export const experiencesData = [
 
 export const projectsData = [
   {
-    title: "Sales Dashboard",
+    title: "Gryntor Technologies",
     description:
-      "Interactive dashboard visualizing real-time sales data, market trends, and predictive forecasts. Features customizable KPIs, geographic heat maps, and automated reporting that increased decision-making efficiency by 35% for the sales team.",
-    tags: ["JavaScript", "React", "D3.js", "Python", "SQL"],
-    imageUrl: corpcommentImg,
-    githubUrl: "https://github.com/devdavidrobert/sales-dashboard_kenya",
-    demoUrl: "https://dr-sales-dashboard-demo.vercel.app"
+      "Enterprise website for a technology solutions company in Kenya. Features modern UI design, responsive layout, service showcases, and contact integration. Built with focus on performance, SEO optimization, and professional brand presentation.",
+    tags: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
+    imageUrl: gryntorImg,
+    githubUrl: "",
+    demoUrl: "https://www.gryntor.com"
   },
   {
-    title: "Portfolio Website",
+    title: "Kenafric Beverages & Bottling",
     description:
-      "Modern, responsive portfolio built with Next.js and Tailwind CSS featuring smooth animations, dark mode, and optimized performance (98+ Lighthouse score). Implements best practices for accessibility and SEO.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    imageUrl: rmtdevImg,
-    githubUrl: "https://github.com/devdavidrobert/portfolio_kenya",
-    demoUrl: "https://dr-david-robert.vercel.app"
+      "Corporate website for Kenya's leading beverage company and makers of Steam Energy Drink. Features dynamic hero sections, product showcases, business partnership information, career opportunities, and multi-media integration including promotional videos.",
+    tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
+    imageUrl: kenafricbevImg,
+    githubUrl: "",
+    demoUrl: "https://www.kenafricbev.com"
   },
   {
-    title: "Credit Risk Analyzer",
+    title: "Steam Energy Spin & Win Quiz",
     description:
-      "Machine learning-powered tool that predicts customer default risk with 92% accuracy. Analyzes repayment patterns, credit history, and demographic data to generate risk scores that reduced bad debt by 18% during my time as Credit Analyst.",
-    tags: ["Python", "Scikit-learn", "Pandas", "SQL", "Plotly"],
-    imageUrl: wordanalyticsImg,
-    githubUrl: "https://github.com/devdavidrobert/credit-risk-analyzer",
-    demoUrl: "https://dr-credit-analyzer-demo.vercel.app"
+      "Interactive gamified quiz application for Steam Energy Drink promotional campaigns. Features a spin-the-wheel mechanic, trivia questions, prize distribution system, and social media integration for engagement and brand awareness.",
+    tags: ["React", "TypeScript", "Firebase", "Tailwind CSS"],
+    imageUrl: powerupImg,
+    githubUrl: "",
+    demoUrl: "https://powerupgameon.vercel.app"
   },
   {
-    title: "E-Commerce Platform",
+    title: "KBBL Educational Video Platform",
     description:
-      "Full-stack e-commerce solution with secure payment processing, inventory management, and customer analytics. Features responsive design, user authentication, and an admin dashboard for order management.",
-    tags: ["React", "Node.js", "Express", "MongoDB", "Stripe API"],
-    imageUrl: corpcommentImg,
-    githubUrl: "https://github.com/devdavidrobert/ecommerce-platform",
-    demoUrl: "https://dr-ecommerce-demo.vercel.app"
+      "Bilingual video interface for watching promotional and educational content. Supports English and Kiswahili languages, features clean UX design, video player integration, and mobile-responsive layout for optimal viewing experience.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Video.js"],
+    imageUrl: kbblVideosImg,
+    githubUrl: "",
+    demoUrl: "https://kbbl-learn-more-videos.vercel.app"
+  },
+  {
+    title: "Deola Digital Solutions",
+    description:
+      "Website recovery, redesign and hosting for a digital marketing agency in Kenya. Complete overhaul featuring modern design, service pages, portfolio showcases, contact forms, and SEO optimization to improve online presence and lead generation.",
+    tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
+    imageUrl: deolaImg,
+    githubUrl: "",
+    demoUrl: "https://www.deoladigitalsolutions.com"
   }
 ] as const;
 

@@ -7,16 +7,10 @@ import Link from "next/link";
 import { BsArrowRight, BsLinkedin } from "react-icons/bs";
 import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare } from "react-icons/fa";
-import { useSectionInView } from "@/lib/hooks";
-import { useActiveSectionContext } from "@/context/active-section-context";
 
 export default function Intro() {
-  const { ref } = useSectionInView("Home", 0.5);
-  const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
-
   return (
     <section
-      ref={ref}
       id="home"
       className="mb-28 max-w-[50rem] w-full text-center sm:mb-0 scroll-mt-[100rem] px-4 sm:px-8 md:px-12"
     >
@@ -78,12 +72,8 @@ export default function Intro() {
         }}
       >
         <Link
-          href="#contact"
+          href="/contact"
           className="group bg-primary-600 text-white px-5 sm:px-7 py-2 sm:py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-primary-700 active:scale-105 transition w-full sm:w-auto justify-center mb-2 sm:mb-0"
-          onClick={() => {
-            setActiveSection("Contact");
-            setTimeOfLastClick(Date.now());
-          }}
         >
           Contact me here{" "}
           <BsArrowRight className="opacity-70 group-hover:translate-x-1 transition" />

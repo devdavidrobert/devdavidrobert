@@ -1,7 +1,9 @@
 "use client";
 
 import type { SectionName } from "@/lib/types";
-import React, { useState, createContext, useContext } from "react";
+import { links } from "@/lib/data";
+import React, { createContext, useContext, useMemo } from "react";
+import { usePathname } from "next/navigation";
 
 type ActiveSectionContextProviderProps = {
   children: React.ReactNode;
@@ -9,27 +11,35 @@ type ActiveSectionContextProviderProps = {
 
 type ActiveSectionContextType = {
   activeSection: SectionName;
-  setActiveSection: React.Dispatch<React.SetStateAction<SectionName>>;
-  timeOfLastClick: number;
-  setTimeOfLastClick: React.Dispatch<React.SetStateAction<number>>;
 };
 
 export const ActiveSectionContext =
   createContext<ActiveSectionContextType | null>(null);
 
+// Map paths to section names
+const pathToSection: Record<string, SectionName> = links.reduce(
+  (acc, link) => {
+    acc[link.href] = link.name;
+    return acc;
+  },
+  {} as Record<string, SectionName>
+);
+
 export default function ActiveSectionContextProvider({
   children,
 }: ActiveSectionContextProviderProps) {
-  const [activeSection, setActiveSection] = useState<SectionName>("Home");
-  const [timeOfLastClick, setTimeOfLastClick] = useState(0); // we need to keep track of this to disable the observer temporarily when user clicks on a link
+  const pathname = usePathname();
+  
+  const activeSection = useMemo(() => {
+    // Normalize pathname by removing trailing slash (except for root "/")
+    const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
+    return pathToSection[normalizedPath] || "Home";
+  }, [pathname]);
 
   return (
     <ActiveSectionContext.Provider
       value={{
         activeSection,
-        setActiveSection,
-        timeOfLastClick,
-        setTimeOfLastClick,
       }}
     >
       {children}
