@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
           <p style="color: #666; font-size: 14px;">This message was sent from your portfolio website contact form.</p>
         </div>
       `,
-      reply_to: reply_to,
+      replyTo: reply_to,
     });
 
     if (error) {
