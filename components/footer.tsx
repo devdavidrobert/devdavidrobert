@@ -1,13 +1,24 @@
 import React from "react";
+import Image from "next/image";
 import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
+import logoImg from "@/public/David Robert Logo.png";
 
 export default function Footer() {
   return (
     <footer className="py-8 px-4 border-t border-gray-200 dark:border-gray-800">
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center">
-        <div className="mb-6 md:mb-0">
-          <h3 className="text-xl font-bold text-gray-800 dark:text-white">David Robert</h3>
-          <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">Data Analyst & Software Developer</p>
+        <div className="mb-6 md:mb-0 flex items-center gap-3">
+          <Image
+            src={logoImg}
+            alt="David Robert Logo"
+            width={48}
+            height={48}
+            className="object-contain"
+          />
+          <div>
+            <h3 className="text-xl font-bold text-gray-800 dark:text-white">David Robert</h3>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">Data Analyst & Software Developer</p>
+          </div>
         </div>
         
         <div className="flex space-x-6 mb-6 md:mb-0">
