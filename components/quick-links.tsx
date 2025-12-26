@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { FaUser, FaCode, FaBriefcase, FaCertificate, FaEnvelope, FaLaptopCode } from "react-icons/fa";
+import { FaUser, FaCode, FaBriefcase, FaCertificate, FaEnvelope, FaLaptopCode, FaMusic } from "react-icons/fa";
 
 const quickLinks = [
   {
@@ -26,6 +26,13 @@ const quickLinks = [
     description: "See my technical expertise",
     icon: FaLaptopCode,
     color: "from-green-500 to-emerald-400",
+  },
+  {
+    name: "Music",
+    href: "/music",
+    description: "Listen to my Christian music",
+    icon: FaMusic,
+    color: "from-teal-500 to-cyan-400",
   },
   {
     name: "Experience",
