@@ -1,5 +1,4 @@
 // Email handling via Next.js API route
-import { toast } from "react-hot-toast";
 
 interface EmailParams {
   from_name: string;

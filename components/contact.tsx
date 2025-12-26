@@ -59,10 +59,10 @@ export default function Contact() {
                 <HiMail className="text-primary-600 dark:text-primary-400 text-lg sm:text-xl" />
               </div>
               <a 
-                href="mailto:info@devdavidrobert.com" 
+                href="mailto:devdavidrobert@gmail.com" 
                 className="text-gray-700 dark:text-white/80 hover:text-primary-600 dark:hover:text-primary-400 transition-colors text-sm sm:text-base"
               >
-                info@devdavidrobert.com
+                devdavidrobert@gmail.com
               </a>
             </div>
             
