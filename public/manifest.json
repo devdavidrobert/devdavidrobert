@@ -1,0 +1,27 @@
+{
+  "name": "David Robert | Data Analyst & Software Developer",
+  "short_name": "David Robert",
+  "description": "David Robert is a Data Analyst and Software Developer based in Nairobi, Kenya with 3+ years of experience specializing in React, Next.js, and Python.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/images/david-robert.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["portfolio", "technology", "business"],
+  "lang": "en",
+  "dir": "ltr"
+}
+
