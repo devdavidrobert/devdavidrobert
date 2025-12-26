@@ -129,6 +129,7 @@ const personJsonLd = {
   givenName: "David",
   familyName: "Robert",
   url: siteUrl,
+  telephone: "+254708999688",
   image: {
     "@type": "ImageObject",
     url: `${siteUrl}/images/david-robert.jpg`,
