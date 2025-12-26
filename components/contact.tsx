@@ -8,7 +8,7 @@ import SubmitBtn from "./submit-btn";
 import toast from "react-hot-toast";
 import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
 import { HiMail, HiPhone } from "react-icons/hi";
-import { sendEmail } from "@/lib/emailjs";
+import { sendEmail } from "@/lib/email";
 
 export default function Contact() {
   const { ref } = useSectionInView("Contact");
