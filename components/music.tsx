@@ -445,16 +445,110 @@ function DetailedTrack({
   );
 }
 
+// Music Platforms Component
+function MusicPlatforms({ variant }: { variant?: "primary" | "secondary" }) {
+  const platforms = [
+    {
+      name: "Spotify",
+      icon: (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#1DB954">
+          <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.6-.12-.421.18-.78.6-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.241 1.081zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+        </svg>
+      ),
+      url: "#"
+    },
+    {
+      name: "Apple Music",
+      icon: (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#FC3C44">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+      ),
+      url: "#"
+    },
+    {
+      name: "Amazon Music",
+      icon: (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#FF9900">
+          <path d="M20.574 3.429a1.8 1.8 0 0 0-1.8-1.8H5.226a1.8 1.8 0 0 0-1.8 1.8v17.142a1.8 1.8 0 0 0 1.8 1.8h13.548a1.8 1.8 0 0 0 1.8-1.8V3.429zM12 4.8a7.2 7.2 0 1 1 0 14.4 7.2 7.2 0 0 1 0-14.4zm0 12.6a5.4 5.4 0 1 0 0-10.8 5.4 5.4 0 0 0 0 10.8z"/>
+        </svg>
+      ),
+      url: "#"
+    },
+    {
+      name: "YouTube Music",
+      icon: (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#FF0000">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      ),
+      url: "#"
+    },
+    {
+      name: "Tidal",
+      icon: (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#000000">
+          <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 18.5c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7z"/>
+          <circle cx="12" cy="12" r="3" fill="#000000"/>
+        </svg>
+      ),
+      url: "#"
+    },
+    {
+      name: "Deezer",
+      icon: (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#00C2FF">
+          <path d="M18.81 4.16v3.03H24V4.16h-5.19zM6.27 8v3.029h5.19V8H6.27zm6.27 0v3.029h5.19V8h-5.19zM0 8v3.029h5.19V8H0zm6.27 4.57v3.029h5.19v-3.029H6.27zm6.27 0v3.029h5.19v-3.029h-5.19zM0 12.57v3.029h5.19V12.57H0zm6.27 4.57v3.029h5.19V16.14H6.27zm6.27 0v3.029h5.19V16.14h-5.19zM0 16.14v3.029h5.19V16.14H0z"/>
+        </svg>
+      ),
+      url: "#"
+    },
+  ];
+
+  return (
+    <div className="mb-6">
+      <div className="flex items-center gap-2 mb-3">
+        <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          Available on
+        </h4>
+        <div className={`w-8 h-px ${
+          variant === "primary"
+            ? "bg-primary-500"
+            : "bg-gray-400 dark:bg-gray-500"
+        }`} />
+      </div>
+      <div className="flex flex-wrap gap-3">
+        {platforms.map((platform) => (
+          <a
+            key={platform.name}
+            href={platform.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full text-xs font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-all duration-200 border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600"
+            title={`Listen on ${platform.name}`}
+          >
+            {platform.icon}
+            <span className="hidden sm:inline">{platform.name}</span>
+          </a>
+        ))}
+      </div>
+      <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 italic">
+        Links to streaming platforms will be added soon
+      </p>
+    </div>
+  );
+}
+
 // Album Card Component
-function AlbumCard({ 
-  title, 
-  subtitle, 
+function AlbumCard({
+  title,
+  subtitle,
   trackCount,
   coverImage,
   variant = "primary",
-  children 
-}: { 
-  title: string; 
+  children
+}: {
+  title: string;
   subtitle: string;
   trackCount: number;
   coverImage: string;
@@ -472,7 +566,7 @@ function AlbumCard({
       <div className="mb-8">
         <div className="flex flex-col sm:flex-row gap-6 items-start">
           {/* Album Cover */}
-          <motion.div 
+          <motion.div
             className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-lg overflow-hidden shadow-lg flex-shrink-0 group"
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.2 }}
@@ -491,8 +585,8 @@ function AlbumCard({
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2">
               <div className={`w-1 h-8 rounded-full ${
-                variant === "primary" 
-                  ? "bg-primary-500" 
+                variant === "primary"
+                  ? "bg-primary-500"
                   : "bg-gray-400 dark:bg-gray-500"
               }`} />
               <div>
@@ -510,6 +604,9 @@ function AlbumCard({
           </div>
         </div>
       </div>
+
+      {/* Music Platforms */}
+      <MusicPlatforms variant={variant} />
 
       {/* Tracks Container */}
       <div className="bg-white dark:bg-gray-900/50 rounded-xl border border-gray-100 dark:border-gray-800 p-4 sm:p-6 shadow-sm">
