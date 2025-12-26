@@ -636,9 +636,13 @@ export default function Music() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
       >
-        <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-serif">
-          Beyond software development and data analysis, I express my faith through music—songs 
+        <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-serif mb-4">
+          Beyond software development and data analysis, I express my faith through music—songs
           inspired by biblical truths and stories of hope, redemption, and God's unchanging love.
+        </p>
+        <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-serif">
+          As a pianist, bassist, and producer, I create original worship music using Logic Pro and MainStage,
+          crafting melodies and arrangements that bring Scripture to life through sound.
         </p>
       </motion.div>
 
