@@ -15,7 +15,8 @@ const nextConfig = {
   },
   
   // Set the base path if you're not deploying to the root of the domain
-  // basePath: '',
+  // Example: if deployed to https://domain.com/portfolio/, set basePath: '/portfolio'
+  basePath: '',
   
   // Disable server-side features that won't work on cPanel
   experimental: {},
