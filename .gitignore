@@ -109,6 +109,8 @@ public/*
 !public/CV.pdf
 !public/images/
 !public/favicon.ico
+!public/Peace of God/
+!public/From Shadows to Light/
 
 # Vuepress build output
 .vuepress/dist
