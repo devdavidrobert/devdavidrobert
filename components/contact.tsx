@@ -70,11 +70,11 @@ export default function Contact() {
               <div className="bg-primary-100 p-2 sm:p-3 rounded-full dark:bg-primary-900/30">
                 <HiPhone className="text-primary-600 dark:text-primary-400 text-lg sm:text-xl" />
               </div>
-              <a 
-                href="tel:+254795599339" 
+              <a
+                href="tel:+254708999688"
                 className="text-gray-700 dark:text-white/80 hover:text-primary-600 dark:hover:text-primary-400 transition-colors text-sm sm:text-base"
               >
-                +254 795 599 339
+                +254 708 999 688
               </a>
             </div>
           </div>
