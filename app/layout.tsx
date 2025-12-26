@@ -12,7 +12,7 @@ import type { Metadata, Viewport } from "next";
 
 const siteUrl = "https://www.devdavidrobert.com";
 const siteName = "David Robert | Data Analyst & Full-Stack Developer";
-const siteDescription = "David Robert is a Data Analyst and Full-Stack Developer based in Nairobi, Kenya with 4+ years of experience. Expert in React, Next.js, TypeScript, Python, and data analytics. Open for freelance projects, consulting, and full-time opportunities.";
+const siteDescription = "David Robert is a Data Analyst, Full-Stack Developer, and Christian Music Artist based in Nairobi, Kenya with 4+ years of experience. Expert in React, Next.js, TypeScript, Python, and data analytics. Features original Christian music albums inspired by biblical truths. Open for freelance projects, consulting, and full-time opportunities.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,6 +42,17 @@ export const metadata: Metadata = {
     "SQL Developer Kenya",
     "Portfolio Website",
     "Hire Developer Kenya",
+    "Christian Music Artist",
+    "Christian Music Kenya",
+    "Gospel Music Nairobi",
+    "Worship Music",
+    "Christian Albums",
+    "Biblical Music",
+    "Faith Based Music",
+    "Christian Songs",
+    "Worship Songs Kenya",
+    "Music Ministry",
+    "Praise and Worship",
   ],
   authors: [{ name: "David Robert", url: siteUrl }],
   creator: "David Robert",
@@ -120,6 +131,35 @@ const personJsonLd = {
     "https://twitter.com/devdavidrobert",
   ],
   jobTitle: ["Sales Analyst", "Data Analyst", "Full-Stack Developer"],
+  hasOccupation: [
+    {
+      "@type": "Occupation",
+      name: "Data Analyst",
+      occupationLocation: {
+        "@type": "City",
+        name: "Nairobi",
+        addressCountry: "KE"
+      }
+    },
+    {
+      "@type": "Occupation",
+      name: "Full-Stack Developer",
+      occupationLocation: {
+        "@type": "City",
+        name: "Nairobi",
+        addressCountry: "KE"
+      }
+    },
+    {
+      "@type": "Occupation",
+      name: "Christian Music Artist",
+      occupationLocation: {
+        "@type": "City",
+        name: "Nairobi",
+        addressCountry: "KE"
+      }
+    }
+  ],
   worksFor: {
     "@type": "Organization",
     name: "Kenafric Industries Ltd",
@@ -149,6 +189,14 @@ const personJsonLd = {
     "Tableau",
     "MongoDB",
     "PostgreSQL",
+    "Christian Music",
+    "Music Production",
+    "Songwriting",
+    "Worship Music",
+    "Gospel Music",
+    "Piano",
+    "Music Ministry",
+    "Biblical Inspiration",
   ],
   address: {
     "@type": "PostalAddress",
