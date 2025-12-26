@@ -1,11 +1,11 @@
 import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
 import { LuGraduationCap } from "react-icons/lu";
-import gryntorImg from "@/public/gryntor.png";
-import kenafricbevImg from "@/public/kenafricbev.png";
-import powerupImg from "@/public/powerup.png";
-import kbblVideosImg from "@/public/kbbl-videos.png";
-import deolaImg from "@/public/deola.png";
+import gryntorImg from "@/assets/images/gryntor.png";
+import kenafricbevImg from "@/assets/images/kenafricbev.png";
+import powerupImg from "@/assets/images/powerup.png";
+import kbblVideosImg from "@/assets/images/kbbl-videos.png";
+import deolaImg from "@/assets/images/deola.png";
 
 export const links = [
   {

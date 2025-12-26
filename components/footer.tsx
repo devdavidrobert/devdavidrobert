@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
-import logoImg from "@/public/David Robert Logo.png";
+import logoImg from "@/assets/images/David Robert Logo.png";
 
 export default function Footer() {
   return (

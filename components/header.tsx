@@ -9,7 +9,7 @@ import clsx from "clsx";
 import { useActiveSectionContext } from "@/context/active-section-context";
 import { HiMenuAlt3 } from "react-icons/hi";
 import { IoClose } from "react-icons/io5";
-import logoImg from "@/public/David Robert Logo.png";
+import logoImg from "@/assets/images/David Robert Logo.png";
 
 export default function Header() {
   const { activeSection } = useActiveSectionContext();
