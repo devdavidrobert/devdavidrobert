@@ -193,7 +193,7 @@ const shadowsToLightTracks: Track[] = [
     bibleGrounding: "Luke 15:11-32, Jeremiah 31:3",
     styling: "Ballad with emotive vocals and orchestral elements",
     persona: "A humbled wanderer with a repentant heart",
-    audioFile: "/From Shadows to Light/The Prodigal's Return.mp3"
+    audioFile: "/From Shadows to Light/The Prodigal Return.mp3"
   },
   {
     id: "shadows-to-light-8",
@@ -205,7 +205,7 @@ const shadowsToLightTracks: Track[] = [
     bibleGrounding: "James 1:12, 2 Timothy 4:7-8",
     styling: "Uplifting anthem with powerful vocals and choir harmonies",
     persona: "A victorious warrior sharing their testimony",
-    audioFile: "/From Shadows to Light/Overcomer's Crown.mp3"
+    audioFile: "/From Shadows to Light/Overcomer Crown.mp3"
   },
   {
     id: "shadows-to-light-9",
