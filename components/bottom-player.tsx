@@ -741,51 +741,6 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
     ]
   },
   "shadows-to-light-9": {
-    title: "Light in the Prison",
-    sections: [
-      {
-        type: "Intro",
-        content: "(Driving piano riff with subtle rhythmic pulse; faint metallic echoes fade out as strings hint underneath.)"
-      },
-      {
-        type: "Verse 1",
-        content: "Locked behind these bars of sorrow, midnight weighs me down,\nChains of fear and grief surround me, no escape I've found.\nWalls are cold and closing tighter, silence screams my name,\nEvery hope feels buried deeper in this place of shame.\nYet something stirs within me, a fire refusing night,\nA song that's rising slowly, daring to ignite."
-      },
-      {
-        type: "Pre-Chorus",
-        content: "Though the darkness presses harder, I won't stay silent here,\nI'll lift my voice in worship—Your presence drawing near."
-      },
-      {
-        type: "Chorus",
-        content: "We sing in the prison, at midnight we raise our praise!\nHands lifted high in the darkness, Your name above the chains!\nLight breaks through the shadows when we choose to glorify,\nDoors will shake and open as our worship fills the sky!\nHallelujah in the prison—freedom's coming soon,\nWe're singing 'til the breakthrough, under heaven's moon!"
-      },
-      {
-        type: "Verse 2",
-        content: "Paul and Silas knew this secret, wounded yet they sang,\nEarth began to tremble when their voices rang.\nSo I'll join the midnight chorus, though the night is long,\nEvery note a weapon, turning weak to strong.\nNo cell can hold Your Spirit, no chain can bind Your power,\nPraise becomes the earthquake in this desperate hour."
-      },
-      {
-        type: "Pre-Chorus",
-        content: "The enemy is trembling—he can't stop what we've begun,\nGlory rising higher 'til the victory is won."
-      },
-      {
-        type: "Chorus",
-        content: "We sing in the prison, at midnight we raise our praise!\nHands lifted high in the darkness, Your name above the chains!\nLight breaks through the shadows when we choose to glorify,\nDoors will shake and open as our worship fills the sky!\nHallelujah in the prison—freedom's coming soon,\nWe're singing 'til the breakthrough, under heaven's moon!"
-      },
-      {
-        type: "Bridge",
-        content: "(Piano intensifies rhythmically; vocals bold and declarative)\nSuddenly a shaking—foundations start to move!\nChains are falling, breaking, Your power bursting through!\nDoors fly wide before us, light floods every cell,\nEven guards are listening to the story we will tell...\n(Full strings and percussion explode in)\nSalvation in the prison—Your glory on display!\nWe will keep on singing 'til the night turns into day!"
-      },
-      {
-        type: "Chorus (Final)",
-        content: "We sing in the prison, at midnight we raise our praise!\nHands lifted high—forever Your name we raise!\nLight shattered the shadows, You have glorified Your name,\nDoors are wide before us—nothing ever is the same!\nHallelujah in the prison—freedom's here right now!\nWe're singing hallelujah—every chain is broken down!\n(Ad-libs: \"Praise Him in the prison... Doors are open wide... Freedom, freedom... Hallelujah!\")"
-      },
-      {
-        type: "Outro",
-        content: "(Piano leads joyfully, strings soaring then gently resolving; soft echoes: \"We raise our praise... Hallelujah...\")"
-      }
-    ]
-  },
-  "shadows-to-light-8": {
     title: "Oil of Gladness",
     sections: [
       {
@@ -830,7 +785,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "shadows-to-light-10": {
+  "shadows-to-light-8": {
     title: "Overcomer's Crown",
     sections: [
       {
@@ -872,6 +827,51 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       {
         type: "Outro",
         content: "(Grand piano and soaring strings; layered echoes fading: \"Overcomer's crown... Worship You... Forever... Amen.\")"
+      }
+    ]
+  },
+  "shadows-to-light-10": {
+    title: "Light in the Prison",
+    sections: [
+      {
+        type: "Intro",
+        content: "(Driving piano riff with subtle rhythmic pulse; faint metallic echoes fade out as strings hint underneath.)"
+      },
+      {
+        type: "Verse 1",
+        content: "Locked behind these bars of sorrow, midnight weighs me down,\nChains of fear and grief surround me, no escape I've found.\nWalls are cold and closing tighter, silence screams my name,\nEvery hope feels buried deeper in this place of shame.\nYet something stirs within me, a fire refusing night,\nA song that's rising slowly, daring to ignite."
+      },
+      {
+        type: "Pre-Chorus",
+        content: "Though the darkness presses harder, I won't stay silent here,\nI'll lift my voice in worship—Your presence drawing near."
+      },
+      {
+        type: "Chorus",
+        content: "We sing in the prison, at midnight we raise our praise!\nHands lifted high in the darkness, Your name above the chains!\nLight breaks through the shadows when we choose to glorify,\nDoors will shake and open as our worship fills the sky!\nHallelujah in the prison—freedom's coming soon,\nWe're singing 'til the breakthrough, under heaven's moon!"
+      },
+      {
+        type: "Verse 2",
+        content: "Paul and Silas knew this secret, wounded yet they sang,\nEarth began to tremble when their voices rang.\nSo I'll join the midnight chorus, though the night is long,\nEvery note a weapon, turning weak to strong.\nNo cell can hold Your Spirit, no chain can bind Your power,\nPraise becomes the earthquake in this desperate hour."
+      },
+      {
+        type: "Pre-Chorus",
+        content: "The enemy is trembling—he can't stop what we've begun,\nGlory rising higher 'til the victory is won."
+      },
+      {
+        type: "Chorus",
+        content: "We sing in the prison, at midnight we raise our praise!\nHands lifted high in the darkness, Your name above the chains!\nLight breaks through the shadows when we choose to glorify,\nDoors will shake and open as our worship fills the sky!\nHallelujah in the prison—freedom's coming soon,\nWe're singing 'til the breakthrough, under heaven's moon!"
+      },
+      {
+        type: "Bridge",
+        content: "(Piano intensifies rhythmically; vocals bold and declarative)\nSuddenly a shaking—foundations start to move!\nChains are falling, breaking, Your power bursting through!\nDoors fly wide before us, light floods every cell,\nEven guards are listening to the story we will tell...\n(Full strings and percussion explode in)\nSalvation in the prison—Your glory on display!\nWe will keep on singing 'til the night turns into day!"
+      },
+      {
+        type: "Chorus (Final)",
+        content: "We sing in the prison, at midnight we raise our praise!\nHands lifted high—forever Your name we raise!\nLight shattered the shadows, You have glorified Your name,\nDoors are wide before us—nothing ever is the same!\nHallelujah in the prison—freedom's here right now!\nWe're singing hallelujah—every chain is broken down!\n(Ad-libs: \"Praise Him in the prison... Doors are open wide... Freedom, freedom... Hallelujah!\")"
+      },
+      {
+        type: "Outro",
+        content: "(Piano leads joyfully, strings soaring then gently resolving; soft echoes: \"We raise our praise... Hallelujah...\")"
       }
     ]
   }
