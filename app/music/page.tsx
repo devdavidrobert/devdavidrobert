@@ -148,13 +148,13 @@ const musicAlbumsJsonLd = [
       },
       {
         "@type": "MusicRecording",
-        "name": "The Prodigal's Return",
+        "name": "The Prodigal Return",
         "duration": "PT4M45S",
         "inAlbum": "From Shadows to Light"
       },
       {
         "@type": "MusicRecording",
-        "name": "Overcomer's Crown",
+        "name": "Overcomer Crown",
         "duration": "PT4M20S",
         "inAlbum": "From Shadows to Light"
       },

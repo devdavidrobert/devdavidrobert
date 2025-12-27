@@ -185,7 +185,7 @@ const shadowsToLightTracks: Track[] = [
   },
   {
     id: "shadows-to-light-7",
-    title: "The Prodigal's Return",
+    title: "The Prodigal Return",
     artist: "David Robert",
     album: "From Shadows to Light",
     coverImage: "/From Shadows to Light/cover.jpg",
@@ -197,7 +197,7 @@ const shadowsToLightTracks: Track[] = [
   },
   {
     id: "shadows-to-light-8",
-    title: "Overcomer's Crown",
+    title: "Overcomer Crown",
     artist: "David Robert",
     album: "From Shadows to Light",
     coverImage: "/From Shadows to Light/cover.jpg",

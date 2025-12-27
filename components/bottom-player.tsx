@@ -696,7 +696,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
     ]
   },
   "shadows-to-light-7": {
-    title: "The Prodigal's Return",
+    title: "The Prodigal Return",
     sections: [
       {
         type: "Intro",
@@ -831,7 +831,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
     ]
   },
   "shadows-to-light-10": {
-    title: "Overcomer's Crown",
+    title: "Overcomer Crown",
     sections: [
       {
         type: "Intro",
