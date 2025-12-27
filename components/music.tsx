@@ -774,6 +774,15 @@ export default function Music() {
           </AlbumCard>
         </section>
 
+        {/* Album Divider */}
+        <div className="flex items-center justify-center py-12">
+          <div className="flex items-center gap-4 w-full max-w-xs">
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent" />
+            <div className="w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full" />
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent" />
+          </div>
+        </div>
+
         {/* Second Album */}
         <section id="from-shadows-to-light" data-section-label="From Shadows to Light" className="scroll-mt-28">
           <AlbumCard
