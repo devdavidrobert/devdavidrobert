@@ -417,7 +417,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "valley-of-tears": {
+  "shadows-to-light-1": {
     title: "Valley of Tears",
     sections: [
       {
@@ -458,7 +458,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "chains-broken-free": {
+  "shadows-to-light-2": {
     title: "Chains Broken Free",
     sections: [
       {
@@ -507,7 +507,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "whispers-in-the-storm": {
+  "shadows-to-light-3": {
     title: "Whispers in the Storm",
     sections: [
       {
@@ -556,7 +556,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "rise-from-the-ashes": {
+  "shadows-to-light-4": {
     title: "Rise from the Ashes",
     sections: [
       {
@@ -605,7 +605,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "eternal-anchor": {
+  "shadows-to-light-5": {
     title: "Eternal Anchor",
     sections: [
       {
@@ -650,7 +650,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "wilderness-road": {
+  "shadows-to-light-6": {
     title: "Wilderness Road",
     sections: [
       {
@@ -695,7 +695,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "prodigals-return": {
+  "shadows-to-light-7": {
     title: "The Prodigal's Return",
     sections: [
       {
@@ -740,7 +740,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "light-in-the-prison": {
+  "shadows-to-light-9": {
     title: "Light in the Prison",
     sections: [
       {
@@ -785,7 +785,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "oil-of-gladness": {
+  "shadows-to-light-8": {
     title: "Oil of Gladness",
     sections: [
       {
@@ -830,7 +830,7 @@ const lyricsData: Record<string, { title: string; sections: Array<{ type: string
       }
     ]
   },
-  "overcomers-crown": {
+  "shadows-to-light-10": {
     title: "Overcomer's Crown",
     sections: [
       {
