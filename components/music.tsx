@@ -748,7 +748,7 @@ export default function Music() {
         transition={{ delay: 0.3 }}
       >
         <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-serif mb-4">
-          Beyond software development and data analysis, I express my faith through music—songs
+          Beyond software development and data analysis, I express my faith through music. Songs
           inspired by biblical truths and stories of hope, redemption, and God's unchanging love.
         </p>
         <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-serif">
