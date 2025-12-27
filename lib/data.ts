@@ -6,6 +6,7 @@ import kenafricbevImg from "@/assets/images/kenafricbev.png";
 import powerupImg from "@/assets/images/powerup.png";
 import kbblVideosImg from "@/assets/images/kbbl-videos.png";
 import deolaImg from "@/assets/images/deola.png";
+import kchobwImg from "@/assets/images/kchobw.png";
 
 export const links = [
   {
@@ -138,6 +139,15 @@ export const projectsData = [
     imageUrl: deolaImg,
     githubUrl: "",
     demoUrl: "https://www.deoladigitalsolutions.com"
+  },
+  {
+    title: "Kisii County House of Bishops Welfare",
+    description:
+      "Organizational website for KCHOBW, championing the welfare of bishops in Kisii County. Features mission & vision showcases, core values, program pillars, bishop profiles, and contact integration. Built with modern UI, smooth animations, and responsive design.",
+    tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
+    imageUrl: kchobwImg,
+    githubUrl: "",
+    demoUrl: "https://www.houseofbishopskisii.org"
   }
 ] as const;
 
