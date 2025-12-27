@@ -1,5 +1,6 @@
 import Music from "@/components/music";
 import type { Metadata } from "next";
+import Script from "next/script";
 
 // JSON-LD structured data for music albums
 const musicAlbumsJsonLd = [
@@ -238,15 +239,15 @@ export default function MusicPage() {
   return (
     <>
       {/* JSON-LD structured data for music albums */}
-      <head>
-        {musicAlbumsJsonLd.map((album, index) => (
-          <script
-            key={index}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(album) }}
-          />
-        ))}
-      </head>
+      {musicAlbumsJsonLd.map((album, index) => (
+        <Script
+          key={index}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(album),
+          }}
+        />
+      ))}
       <main className="flex flex-col items-center px-4 sm:px-6 md:px-8 w-full overflow-hidden pt-10">
         <Music />
       </main>

@@ -5,73 +5,118 @@ import Image from "next/image";
 import SectionHeading from "./section-heading";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSectionInView } from "@/lib/hooks";
+import { useMusic, Track } from "@/context/music-context";
 
-const peaceOfGodTracks = [
+const peaceOfGodTracks: Track[] = [
   {
+    id: "peace-of-god-1",
     title: "Peace of God",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "Philippians 4:6-7",
     verse: "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.",
     audioFile: "/Peace of God/Peace of God.mp3"
   },
   {
+    id: "peace-of-god-2",
     title: "Plans for Hope",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "Jeremiah 29:11",
     verse: "'For I know the plans I have for you,' declares the Lord, 'plans to prosper you and not to harm you, plans to give you hope and a future.'",
     audioFile: "/Peace of God/Plan for Hope.mp3"
   },
   {
+    id: "peace-of-god-3",
     title: "Strength in Fear",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "Isaiah 41:10",
     verse: "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.",
     audioFile: "/Peace of God/Strength in Fear.mp3"
   },
   {
+    id: "peace-of-god-4",
     title: "Shepherd's Path",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "Psalm 23:1-4",
     verse: "The Lord is my shepherd, I lack nothing. He makes me lie down in green pastures, he leads me beside quiet waters, he refreshes my soul. He guides me along the right paths for his name's sake. Even though I walk through the darkest valley, I will fear no evil, for you are with me.",
     audioFile: "/Peace of God/Shephard's Path.mp3"
   },
   {
+    id: "peace-of-god-5",
     title: "Trust the Way",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "Proverbs 3:5-6",
     verse: "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.",
     audioFile: "/Peace of God/Trust the Way.mp3"
   },
   {
+    id: "peace-of-god-6",
     title: "Love Endures",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "1 Corinthians 13:4-7",
     verse: "Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs. Love does not delight in evil but rejoices with the truth. It always protects, always trusts, always hopes, always perseveres.",
     audioFile: "/Peace of God/Love Endures.mp3"
   },
   {
+    id: "peace-of-god-7",
     title: "All Things Good",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "Romans 8:28",
     verse: "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.",
     audioFile: "/Peace of God/All Things Good.mp3"
   },
   {
+    id: "peace-of-god-8",
     title: "Through Him",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "Philippians 4:13",
     verse: "I can do all this through him who gives me strength.",
     audioFile: "/Peace of God/Through Him.mp3"
   },
   {
+    id: "peace-of-god-9",
     title: "Strong and Courageous",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "Joshua 1:9",
     verse: "Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",
     audioFile: "/Peace of God/Strong and Courageous.mp3"
   },
   {
+    id: "peace-of-god-10",
     title: "Eternal Love",
+    artist: "David Robert",
+    album: "Peace of God",
+    coverImage: "/Peace of God/cover.jpg",
     inspiration: "John 3:16",
     verse: "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",
     audioFile: "/Peace of God/Eternal Love.mp3"
   }
 ];
 
-const shadowsToLightTracks = [
+const shadowsToLightTracks: Track[] = [
   {
+    id: "shadows-to-light-1",
     title: "Valley of Tears",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "A young mother overwhelmed by loss and isolation wanders through a metaphorical 'valley' of despair. She cries out to God in her darkest night and emerges with renewed strength as dawn breaks.",
     bibleGrounding: "Psalm 23:4, Psalm 30:5",
     styling: "Slow-building acoustic ballad with gentle piano and strings",
@@ -79,7 +124,11 @@ const shadowsToLightTracks = [
     audioFile: "/From Shadows to Light/Valley of Tears.mp3"
   },
   {
+    id: "shadows-to-light-2",
     title: "Chains Broken Free",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "A prisoner's journal following a man trapped in cycles of addiction. Through Scripture and prayer, he experiences liberation and helps others break their own chains.",
     bibleGrounding: "Galatians 5:1, Isaiah 61:1",
     styling: "Mid-tempo rock-infused worship with driving guitars",
@@ -87,7 +136,11 @@ const shadowsToLightTracks = [
     audioFile: "/From Shadows to Light/Chains Broken Free.mp3"
   },
   {
+    id: "shadows-to-light-3",
     title: "Whispers in the Storm",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "A sailor's log during a fierce sea storm. Amid crashing waves, he hears God's quiet voice guiding him to safe harbor, finding peace that surpasses understanding.",
     bibleGrounding: "1 Kings 19:11-12, Philippians 4:6-7",
     styling: "Atmospheric folk with ambient sounds layered over acoustic guitar",
@@ -95,7 +148,11 @@ const shadowsToLightTracks = [
     audioFile: "/From Shadows to Light/Whispers in the Storm.mp3"
   },
   {
+    id: "shadows-to-light-4",
     title: "Rise from the Ashes",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "A business owner whose dreams crumble in failure and betrayal. From the 'ashes' of ruin, she rebuilds by surrendering to God's plan, emerging stronger like a phoenix.",
     bibleGrounding: "Isaiah 61:3, Romans 8:28",
     styling: "Upbeat contemporary Christian pop with synth elements",
@@ -103,7 +160,11 @@ const shadowsToLightTracks = [
     audioFile: "/From Shadows to Light/Rise from the Ashes.mp3"
   },
   {
+    id: "shadows-to-light-5",
     title: "Eternal Anchor",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "An elder's reflection on a lifetime of battles with doubt and hardship, anchoring in God's unchanging love. A vision of heaven's hope closes the journey.",
     bibleGrounding: "Hebrews 6:19, Revelation 21:4",
     styling: "Hymn-like gospel with choir backups and piano",
@@ -111,7 +172,11 @@ const shadowsToLightTracks = [
     audioFile: "/From Shadows to Light/Eternal Anchor.mp3"
   },
   {
+    id: "shadows-to-light-6",
     title: "Wilderness Road",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "A journey through the wilderness represents life's challenges, learning to trust God's guidance even when the path seems unclear.",
     bibleGrounding: "Exodus 13:21-22, Isaiah 43:19",
     styling: "Folk-inspired acoustic with gentle guitar melodies",
@@ -119,7 +184,11 @@ const shadowsToLightTracks = [
     audioFile: "/From Shadows to Light/Wilderness Road.mp3"
   },
   {
+    id: "shadows-to-light-7",
     title: "The Prodigal's Return",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "The story of a wayward soul who leaves home seeking fulfillment, only to find emptiness and return to the loving arms of their Heavenly Father.",
     bibleGrounding: "Luke 15:11-32, Jeremiah 31:3",
     styling: "Ballad with emotive vocals and orchestral elements",
@@ -127,7 +196,11 @@ const shadowsToLightTracks = [
     audioFile: "/From Shadows to Light/The Prodigal's Return.mp3"
   },
   {
+    id: "shadows-to-light-8",
     title: "Overcomer's Crown",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "Celebrating the victory that comes through perseverance in faith, reminding us that our struggles produce strength and eternal reward.",
     bibleGrounding: "James 1:12, 2 Timothy 4:7-8",
     styling: "Uplifting anthem with powerful vocals and choir harmonies",
@@ -135,7 +208,11 @@ const shadowsToLightTracks = [
     audioFile: "/From Shadows to Light/Overcomer's Crown.mp3"
   },
   {
+    id: "shadows-to-light-9",
     title: "Oil of Gladness",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "Finding joy and healing through God's comfort, replacing mourning with gladness and despair with hope.",
     bibleGrounding: "Isaiah 61:3, Psalm 45:7",
     styling: "Worshipful ballad with smooth melodies",
@@ -143,7 +220,11 @@ const shadowsToLightTracks = [
     audioFile: "/From Shadows to Light/Oil of Gladness.mp3"
   },
   {
+    id: "shadows-to-light-10",
     title: "Light in the Prison",
+    artist: "David Robert",
+    album: "From Shadows to Light",
+    coverImage: "/From Shadows to Light/cover.jpg",
     summary: "Even in our darkest moments of confinement, God's light shines through, bringing freedom and hope.",
     bibleGrounding: "Psalm 139:11-12, Isaiah 42:7",
     styling: "Introspective acoustic piece with subtle light instrumentation",
@@ -152,124 +233,58 @@ const shadowsToLightTracks = [
   }
 ];
 
-// Custom Audio Player Component
-function AudioPlayer({ src, trackTitle }: { src: string; trackTitle: string }) {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
+// Track Play Button Component
+function TrackPlayButton({ track, isCurrentlyPlaying }: { track: Track; isCurrentlyPlaying: boolean }) {
+  const { playTrack, togglePlayPause, state } = useMusic();
 
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    const handleTimeUpdate = () => setCurrentTime(audio.currentTime);
-    const handleLoadedMetadata = () => {
-      setDuration(audio.duration);
-      setIsLoaded(true);
-    };
-    const handleEnded = () => setIsPlaying(false);
-
-    audio.addEventListener("timeupdate", handleTimeUpdate);
-    audio.addEventListener("loadedmetadata", handleLoadedMetadata);
-    audio.addEventListener("ended", handleEnded);
-
-    return () => {
-      audio.removeEventListener("timeupdate", handleTimeUpdate);
-      audio.removeEventListener("loadedmetadata", handleLoadedMetadata);
-      audio.removeEventListener("ended", handleEnded);
-    };
-  }, []);
-
-  const togglePlay = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isPlaying) {
-      audio.pause();
+  const handleClick = () => {
+    if (isCurrentlyPlaying) {
+      togglePlayPause();
     } else {
-      audio.play();
+      playTrack(track);
     }
-    setIsPlaying(!isPlaying);
   };
-
-  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const time = parseFloat(e.target.value);
-    audio.currentTime = time;
-    setCurrentTime(time);
-  };
-
-  const formatTime = (time: number) => {
-    if (isNaN(time)) return "0:00";
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
-    return `${minutes}:${seconds.toString().padStart(2, "0")}`;
-  };
-
-  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="flex items-center gap-3 w-full">
-      <audio ref={audioRef} src={src} preload="metadata" />
-      
-      {/* Play/Pause Button */}
-      <button
-        onClick={togglePlay}
-        className="w-10 h-10 flex items-center justify-center rounded-full bg-primary-500 hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-500 text-white transition-all duration-200 flex-shrink-0 shadow-sm hover:shadow-md"
-        aria-label={isPlaying ? `Pause ${trackTitle}` : `Play ${trackTitle}`}
-      >
-        {isPlaying ? (
-          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <rect x="6" y="4" width="4" height="16" rx="1" />
-            <rect x="14" y="4" width="4" height="16" rx="1" />
-          </svg>
-        ) : (
-          <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        )}
-      </button>
-
-      {/* Progress Bar */}
-      <div className="flex-1 flex items-center gap-2">
-        <span className="text-xs text-gray-500 dark:text-gray-400 w-10 text-right font-mono">
-          {formatTime(currentTime)}
-        </span>
-        <div className="flex-1 relative h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-          <div
-            className="absolute left-0 top-0 h-full bg-primary-500 dark:bg-primary-400 rounded-full transition-all duration-100"
-            style={{ width: `${progress}%` }}
-          />
-          <input
-            type="range"
-            min="0"
-            max={duration || 0}
-            value={currentTime}
-            onChange={handleSeek}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            aria-label={`Seek ${trackTitle}`}
-          />
-        </div>
-        <span className="text-xs text-gray-500 dark:text-gray-400 w-10 font-mono">
-          {formatTime(duration)}
-        </span>
-      </div>
-    </div>
+    <button
+      onClick={handleClick}
+      className={`w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200 flex-shrink-0 shadow-sm hover:shadow-md ${
+        isCurrentlyPlaying && state.isPlaying
+          ? "bg-green-500 hover:bg-green-600 text-white"
+          : "bg-primary-500 hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-500 text-white"
+      }`}
+      aria-label={
+        isCurrentlyPlaying && state.isPlaying
+          ? `Pause ${track.title}`
+          : `Play ${track.title}`
+      }
+    >
+      {isCurrentlyPlaying && state.isPlaying ? (
+        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+      ) : (
+        <svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      )}
+    </button>
   );
 }
 
 // Track Item for First Album (With Verse)
-function SimpleTrack({ 
-  track, 
-  index 
-}: { 
-  track: typeof peaceOfGodTracks[0]; 
+function SimpleTrack({
+  track,
+  index
+}: {
+  track: Track;
   index: number;
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const { state, addToQueue } = useMusic();
+
+  const isCurrentlyPlaying = state.currentTrack?.id === track.id;
 
   return (
     <motion.div
@@ -278,39 +293,68 @@ function SimpleTrack({
       transition={{ delay: index * 0.05 }}
       className="group"
     >
-      <div className="border-b border-gray-100 dark:border-gray-800 last:border-0 py-4 -mx-4 px-4 hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors duration-200 rounded-lg">
+      <div className={`border-b border-gray-100 dark:border-gray-800 last:border-0 py-4 -mx-4 px-4 hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors duration-200 rounded-lg ${
+        isCurrentlyPlaying ? "bg-primary-50/30 dark:bg-primary-900/10 border-primary-200 dark:border-primary-800" : ""
+      }`}>
         <div className="flex items-start gap-4">
-          <span className="text-sm font-mono text-gray-400 dark:text-gray-500 w-6 pt-1 text-right flex-shrink-0">
+          <span className={`text-sm font-mono w-6 pt-1 text-right flex-shrink-0 ${
+            isCurrentlyPlaying ? "text-primary-600 dark:text-primary-400" : "text-gray-400 dark:text-gray-500"
+          }`}>
             {String(index + 1).padStart(2, "0")}
           </span>
-          
+
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between mb-3">
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-                <h4 className="font-medium text-gray-900 dark:text-white">
+                <h4 className={`font-medium ${
+                  isCurrentlyPlaying ? "text-primary-700 dark:text-primary-300" : "text-gray-900 dark:text-white"
+                }`}>
                   {track.title}
                 </h4>
                 <span className="text-sm text-gray-500 dark:text-gray-400">
                   {track.inspiration}
                 </span>
               </div>
-              
-              <button
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-all duration-200 ml-2 flex-shrink-0"
-                aria-label={isExpanded ? "Hide verse" : "Show verse"}
-              >
-                <motion.svg
-                  animate={{ rotate: isExpanded ? 180 : 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+
+              <div className="flex items-center gap-2 ml-2">
+                <TrackPlayButton track={track} isCurrentlyPlaying={isCurrentlyPlaying} />
+
+                {/* Now Playing Indicator */}
+                {isCurrentlyPlaying && state.isPlaying && (
+                  <div className="flex gap-1">
+                    <div className="w-1 h-3 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "0ms" }} />
+                    <div className="w-1 h-3 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "150ms" }} />
+                    <div className="w-1 h-3 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "300ms" }} />
+                  </div>
+                )}
+
+                <button
+                  onClick={() => addToQueue(track)}
+                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-all duration-200 flex-shrink-0"
+                  title="Add to queue"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </motion.svg>
-              </button>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                  </svg>
+                </button>
+
+                <button
+                  onClick={() => setIsExpanded(!isExpanded)}
+                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-all duration-200 flex-shrink-0"
+                  aria-label={isExpanded ? "Hide verse" : "Show verse"}
+                >
+                  <motion.svg
+                    animate={{ rotate: isExpanded ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </motion.svg>
+                </button>
+              </div>
             </div>
 
             <AnimatePresence>
@@ -335,8 +379,6 @@ function SimpleTrack({
                 </motion.div>
               )}
             </AnimatePresence>
-
-            <AudioPlayer src={track.audioFile} trackTitle={track.title} />
           </div>
         </div>
       </div>
@@ -345,14 +387,17 @@ function SimpleTrack({
 }
 
 // Track Item for Second Album (Expandable)
-function DetailedTrack({ 
-  track, 
-  index 
-}: { 
-  track: typeof shadowsToLightTracks[0]; 
+function DetailedTrack({
+  track,
+  index
+}: {
+  track: Track;
   index: number;
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const { state, addToQueue } = useMusic();
+
+  const isCurrentlyPlaying = state.currentTrack?.id === track.id;
 
   return (
     <motion.div
@@ -361,39 +406,68 @@ function DetailedTrack({
       transition={{ delay: index * 0.05 }}
       className="group"
     >
-      <div className="border-b border-gray-100 dark:border-gray-800 last:border-0 py-4 -mx-4 px-4 hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors duration-200 rounded-lg">
+      <div className={`border-b border-gray-100 dark:border-gray-800 last:border-0 py-4 -mx-4 px-4 hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors duration-200 rounded-lg ${
+        isCurrentlyPlaying ? "bg-primary-50/30 dark:bg-primary-900/10 border-primary-200 dark:border-primary-800" : ""
+      }`}>
         <div className="flex items-start gap-4">
-          <span className="text-sm font-mono text-gray-400 dark:text-gray-500 w-6 pt-1 text-right flex-shrink-0">
+          <span className={`text-sm font-mono w-6 pt-1 text-right flex-shrink-0 ${
+            isCurrentlyPlaying ? "text-primary-600 dark:text-primary-400" : "text-gray-400 dark:text-gray-500"
+          }`}>
             {String(index + 1).padStart(2, "0")}
           </span>
-          
+
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between mb-3">
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-                <h4 className="font-medium text-gray-900 dark:text-white">
+                <h4 className={`font-medium ${
+                  isCurrentlyPlaying ? "text-primary-700 dark:text-primary-300" : "text-gray-900 dark:text-white"
+                }`}>
                   {track.title}
                 </h4>
                 <span className="text-sm text-gray-500 dark:text-gray-400">
                   {track.bibleGrounding}
                 </span>
               </div>
-              
-              <button
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-all duration-200 ml-2 flex-shrink-0"
-                aria-label={isExpanded ? "Show less" : "Show more"}
-              >
-                <motion.svg
-                  animate={{ rotate: isExpanded ? 180 : 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+
+              <div className="flex items-center gap-2 ml-2">
+                <TrackPlayButton track={track} isCurrentlyPlaying={isCurrentlyPlaying} />
+
+                {/* Now Playing Indicator */}
+                {isCurrentlyPlaying && state.isPlaying && (
+                  <div className="flex gap-1">
+                    <div className="w-1 h-3 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "0ms" }} />
+                    <div className="w-1 h-3 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "150ms" }} />
+                    <div className="w-1 h-3 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "300ms" }} />
+                  </div>
+                )}
+
+                <button
+                  onClick={() => addToQueue(track)}
+                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-all duration-200 flex-shrink-0"
+                  title="Add to queue"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </motion.svg>
-              </button>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                  </svg>
+                </button>
+
+                <button
+                  onClick={() => setIsExpanded(!isExpanded)}
+                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-all duration-200 flex-shrink-0"
+                  aria-label={isExpanded ? "Show less" : "Show more"}
+                >
+                  <motion.svg
+                    animate={{ rotate: isExpanded ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </motion.svg>
+                </button>
+              </div>
             </div>
 
             <AnimatePresence>
@@ -436,8 +510,6 @@ function DetailedTrack({
                 </motion.div>
               )}
             </AnimatePresence>
-
-            <AudioPlayer src={track.audioFile} trackTitle={track.title} />
           </div>
         </div>
       </div>
@@ -546,6 +618,7 @@ function AlbumCard({
   trackCount,
   coverImage,
   variant = "primary",
+  tracks,
   children
 }: {
   title: string;
@@ -553,8 +626,24 @@ function AlbumCard({
   trackCount: number;
   coverImage: string;
   variant?: "primary" | "secondary";
+  tracks: Track[];
   children: React.ReactNode;
 }) {
+  const { playTrack, addToQueue, state } = useMusic();
+
+  const handlePlayAlbum = () => {
+    // Clear current queue and add all tracks from this album
+    if (tracks.length > 0) {
+      playTrack(tracks[0]);
+      // Add remaining tracks to queue
+      tracks.slice(1).forEach(track => addToQueue(track));
+    }
+  };
+
+  const handleAddToQueue = () => {
+    tracks.forEach(track => addToQueue(track));
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -601,6 +690,28 @@ function AlbumCard({
             <p className="text-gray-600 dark:text-gray-300 ml-4 pl-3 border-l-2 border-gray-200 dark:border-gray-700 text-sm sm:text-base mt-3">
               {subtitle}
             </p>
+
+            {/* Album Actions */}
+            <div className="flex items-center gap-3 ml-4 pl-3 mt-4">
+              <button
+                onClick={handlePlayAlbum}
+                className="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-500 text-white text-sm font-medium rounded-full transition-all duration-200 shadow-sm hover:shadow-md"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>Play Album</span>
+              </button>
+              <button
+                onClick={handleAddToQueue}
+                className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-full transition-all duration-200"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                <span>Add to Queue</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -655,9 +766,10 @@ export default function Music() {
             trackCount={peaceOfGodTracks.length}
             coverImage="/Peace of God/cover.jpg"
             variant="primary"
+            tracks={peaceOfGodTracks}
           >
             {peaceOfGodTracks.map((track, index) => (
-              <SimpleTrack key={track.title} track={track} index={index} />
+              <SimpleTrack key={track.id} track={track} index={index} />
             ))}
           </AlbumCard>
         </section>
@@ -670,9 +782,10 @@ export default function Music() {
             trackCount={shadowsToLightTracks.length}
             coverImage="/From Shadows to Light/cover.jpg"
             variant="secondary"
+            tracks={shadowsToLightTracks}
           >
             {shadowsToLightTracks.map((track, index) => (
-              <DetailedTrack key={track.title} track={track} index={index} />
+              <DetailedTrack key={track.id} track={track} index={index} />
             ))}
           </AlbumCard>
         </section>
