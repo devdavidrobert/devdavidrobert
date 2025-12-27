@@ -196,10 +196,10 @@ export default function BottomPlayer() {
             <div className="flex flex-col items-center gap-1 sm:gap-2 flex-1 max-w-md">
               {/* Main Controls */}
               <div className="flex items-center gap-2 sm:gap-4">
-                {/* Shuffle - Hidden on very small screens */}
+                {/* Shuffle - Visible on all screens */}
                 <button
                   onClick={toggleShuffle}
-                  className={`hidden sm:flex p-1 rounded-full transition-colors ${
+                  className={`flex p-1 sm:p-1.5 rounded-full transition-colors touch-manipulation ${
                     state.shuffle
                       ? "text-primary-500 hover:text-primary-600"
                       : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
@@ -253,7 +253,7 @@ export default function BottomPlayer() {
                   </svg>
                 </button>
 
-                {/* Repeat - Hidden on very small screens */}
+                {/* Repeat - Visible on all screens */}
                 <button
                   onClick={() => {
                     const modes = ["off", "all", "one"] as const;
@@ -261,7 +261,7 @@ export default function BottomPlayer() {
                     const nextMode = modes[(currentIndex + 1) % modes.length];
                     setRepeat(nextMode);
                   }}
-                  className={`hidden sm:flex p-1 rounded-full transition-colors ${
+                  className={`flex p-1 sm:p-1.5 rounded-full transition-colors touch-manipulation ${
                     state.repeat !== "off"
                       ? "text-primary-500 hover:text-primary-600"
                       : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
