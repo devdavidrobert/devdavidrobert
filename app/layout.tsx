@@ -10,6 +10,7 @@ import { Toaster } from "react-hot-toast";
 import CustomCursor from "@/components/custom-cursor";
 import ScrollProgress from "@/components/scroll-progress";
 import SectionIndicator from "@/components/section-indicator";
+import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
 
 const siteUrl = "https://www.devdavidrobert.com";
@@ -298,6 +299,7 @@ export default function RootLayout({
               <Toaster position="top-right" />
               <ThemeSwitch />
               <CustomCursor />
+              <Analytics />
             </MusicProvider>
           </ActiveSectionContextProvider>
         </ThemeContextProvider>
