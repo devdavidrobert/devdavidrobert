@@ -896,7 +896,7 @@ function AudioPlayer() {
 }
 
 export default function BottomPlayer() {
-  const { state, togglePlayPause, seekTo, setVolume, nextTrack, previousTrack, toggleShuffle, setRepeat } = useMusic();
+  const { state, playTrack, togglePlayPause, seekTo, setVolume, nextTrack, previousTrack, toggleShuffle, setRepeat } = useMusic();
   const [expandedView, setExpandedView] = useState<'none' | 'queue' | 'lyrics'>('none');
   const [isDragging, setIsDragging] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -1022,6 +1022,7 @@ export default function BottomPlayer() {
                                   return (
                                     <div
                                       key={`${track.id}-${index}`}
+                                      onClick={() => playTrack(track)}
                                       className="px-4 sm:px-6 py-2 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer touch-manipulation rounded-lg mx-2"
                                     >
                                       <div className="w-8 h-8 sm:w-10 sm:h-10 rounded overflow-hidden flex-shrink-0">
