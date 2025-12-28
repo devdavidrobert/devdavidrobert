@@ -846,137 +846,133 @@ const featuredVideos = [
 ];
 */
 
-/*
- // YouTube Video Card Component
-function YouTubeVideoCard({
-  video,
-  index
-}: {
-  video: typeof featuredVideos[0];
-  index: number;
-}) {
-  const [isPlaying, setIsPlaying] = useState(false);
+// YouTube Video Card Component - Commented out
+// function YouTubeVideoCard({
+//   video,
+//   index
+// }: {
+//   video: typeof featuredVideos[0];
+//   index: number;
+// }) {
+//   const [isPlaying, setIsPlaying] = useState(false);
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1 }}
-      className="group"
-    >
-      <div className="relative aspect-video rounded-lg overflow-hidden bg-gray-900 shadow-md">
-        {isPlaying ? (
-          <iframe
-            src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`}
-            title={video.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 w-full h-full"
-          />
-        ) : (
-          <>
-            {/* Thumbnail */}
-            <img
-              src={`https://img.youtube.com/vi/${video.id}/mqdefault.jpg`}
-              alt={video.title}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
+//   return (
+//     <motion.div
+//       initial={{ opacity: 0, y: 20 }}
+//       animate={{ opacity: 1, y: 0 }}
+//       transition={{ delay: index * 0.1 }}
+//       className="group"
+//     >
+//       <div className="relative aspect-video rounded-lg overflow-hidden bg-gray-900 shadow-md">
+//         {isPlaying ? (
+//           <iframe
+//             src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`}
+//             title={video.title}
+//             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+//             allowFullScreen
+//             className="absolute inset-0 w-full h-full"
+//           />
+//         ) : (
+//           <>
+//             Thumbnail
+//             <img
+//               src={`https://img.youtube.com/vi/${video.id}/mqdefault.jpg`}
+//               alt={video.title}
+//               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+//             />
 
-            {/* Play Button Overlay */}
-            <button
-              onClick={() => setIsPlaying(true)}
-              className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors duration-200"
-              aria-label={`Play ${video.title}`}
-            >
-              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 group-hover:scale-110">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-            </button>
-          </>
-        )}
-      </div>
+//             Play Button Overlay
+//             <button
+//               onClick={() => setIsPlaying(true)}
+//               className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors duration-200"
+//               aria-label={`Play ${video.title}`}
+//             >
+//               <div className="w-14 h-14 sm:w-16 sm:h-16 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 group-hover:scale-110">
+//                 <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+//                   <path d="M8 5v14l11-7z" />
+//                 </svg>
+//               </div>
+//             </button>
+//           </>
+//         )}
+//       </div>
 
-      {/* Video Info */}
-      <div className="mt-3">
-        <h4 className="font-medium text-gray-900 dark:text-white text-sm sm:text-base line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-          {video.title}
-        </h4>
-        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-          {video.views}
-        </p>
-      </div>
-    </motion.div>
-  );
-}
-*/
+//       Video Info
+//       <div className="mt-3">
+//         <h4 className="font-medium text-gray-900 dark:text-white text-sm sm:text-base line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+//           {video.title}
+//         </h4>
+//         <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+//           {video.views}
+//         </p>
+//       </div>
+//     </motion.div>
+//   );
+// }
 
-/*
- // YouTube Section Component
-function YouTubeSection() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.2 }}
-      className="mt-16"
-    >
-      {/* Section Header */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <div className="w-1 h-8 rounded-full bg-red-500" />
-            <div>
-              <h3 className="text-xl sm:text-2xl font-display font-bold text-gray-900 dark:text-white">
-                Shepify Entertainment
-              </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                Piano instrumentals & worship covers
-              </p>
-            </div>
-          </div>
+// YouTube Section Component - Commented out
+// function YouTubeSection() {
+//   return (
+//     <motion.div
+//       initial={{ opacity: 0, y: 30 }}
+//       animate={{ opacity: 1, y: 0 }}
+//       transition={{ duration: 0.5, delay: 0.2 }}
+//       className="mt-16"
+//     >
+//       Section Header
+//       <div className="mb-8">
+//         <div className="flex items-center justify-between mb-4">
+//           <div className="flex items-center gap-3">
+//             <div className="w-1 h-8 rounded-full bg-red-500" />
+//             <div>
+//               <h3 className="text-xl sm:text-2xl font-display font-bold text-gray-900 dark:text-white">
+//                 Shepify Entertainment
+//               </h3>
+//               <p className="text-sm text-gray-500 dark:text-gray-400">
+//                 Piano instrumentals & worship covers
+//               </p>
+//             </div>
+//           </div>
 
-          <a
-            href="https://www.youtube.com/@shepifyent"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-full transition-colors duration-200 shadow-sm hover:shadow-md"
-          >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-            <span className="hidden sm:inline">Subscribe</span>
-          </a>
-        </div>
+//           <a
+//             href="https://www.youtube.com/@shepifyent"
+//             target="_blank"
+//             rel="noopener noreferrer"
+//             className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-full transition-colors duration-200 shadow-sm hover:shadow-md"
+//           >
+//             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+//               <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+//             </svg>
+//             <span className="hidden sm:inline">Subscribe</span>
+//           </a>
+//         </div>
 
-        <p className="text-gray-600 dark:text-gray-300 ml-4 pl-3 border-l-2 border-gray-200 dark:border-gray-700 text-sm sm:text-base">
-          Watch piano tutorials, worship instrumentals, and more on my YouTube channel
-        </p>
-      </div>
+//         <p className="text-gray-600 dark:text-gray-300 ml-4 pl-3 border-l-2 border-gray-200 dark:border-gray-700 text-sm sm:text-base">
+//           Watch piano tutorials, worship instrumentals, and more on my YouTube channel
+//         </p>
+//       </div>
 
-      {/* Video Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {featuredVideos.map((video, index) => (
-          <YouTubeVideoCard key={video.id} video={video} index={index} />
-        ))}
-      </div>
+//       Video Grid
+//       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+//         {featuredVideos.map((video, index) => (
+//           <YouTubeVideoCard key={video.id} video={video} index={index} />
+//         ))}
+//       </div>
 
-      {/* View More Link */}
-      <div className="mt-8 text-center">
-        <a
-          href="https://www.youtube.com/@shepifyent/videos"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 text-sm sm:text-base"
-        >
-          View all 35 videos
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
-    </motion.div>
-  );
-}
-*/
+//       View More Link
+//       <div className="mt-8 text-center">
+//         <a
+//           href="https://www.youtube.com/@shepifyent/videos"
+//           target="_blank"
+//           rel="noopener noreferrer"
+//           className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 text-sm sm:text-base"
+//         >
+//           View all 35 videos
+//           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+//             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+//           </svg>
+//         </a>
+//       </div>
+//     </motion.div>
+//   );
+// }
