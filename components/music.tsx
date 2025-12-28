@@ -799,16 +799,19 @@ export default function Music() {
           </AlbumCard>
         </section>
 
-        {/* YouTube Section */}
+        {/* YouTube Section - Commented out */}
+        {/*
         <section id="youtube" data-section-label="YouTube" className="scroll-mt-28">
           <YouTubeSection />
         </section>
+        */}
       </div>
     </motion.section>
   );
 }
 
-// YouTube Featured Videos Data
+/*
+ // YouTube Featured Videos Data
 const featuredVideos = [
   {
     id: "o03OGcYzSjU",
@@ -841,13 +844,15 @@ const featuredVideos = [
     views: "1.3K views",
   },
 ];
+*/
 
-// YouTube Video Card Component
-function YouTubeVideoCard({ 
-  video, 
-  index 
-}: { 
-  video: typeof featuredVideos[0]; 
+/*
+ // YouTube Video Card Component
+function YouTubeVideoCard({
+  video,
+  index
+}: {
+  video: typeof featuredVideos[0];
   index: number;
 }) {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -876,7 +881,7 @@ function YouTubeVideoCard({
               alt={video.title}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
-            
+
             {/* Play Button Overlay */}
             <button
               onClick={() => setIsPlaying(true)}
@@ -892,7 +897,7 @@ function YouTubeVideoCard({
           </>
         )}
       </div>
-      
+
       {/* Video Info */}
       <div className="mt-3">
         <h4 className="font-medium text-gray-900 dark:text-white text-sm sm:text-base line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
@@ -905,8 +910,10 @@ function YouTubeVideoCard({
     </motion.div>
   );
 }
+*/
 
-// YouTube Section Component
+/*
+ // YouTube Section Component
 function YouTubeSection() {
   return (
     <motion.div
@@ -929,7 +936,7 @@ function YouTubeSection() {
               </p>
             </div>
           </div>
-          
+
           <a
             href="https://www.youtube.com/@shepifyent"
             target="_blank"
@@ -942,7 +949,7 @@ function YouTubeSection() {
             <span className="hidden sm:inline">Subscribe</span>
           </a>
         </div>
-        
+
         <p className="text-gray-600 dark:text-gray-300 ml-4 pl-3 border-l-2 border-gray-200 dark:border-gray-700 text-sm sm:text-base">
           Watch piano tutorials, worship instrumentals, and more on my YouTube channel
         </p>
@@ -972,3 +979,4 @@ function YouTubeSection() {
     </motion.div>
   );
 }
+*/
