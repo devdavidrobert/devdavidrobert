@@ -12,6 +12,7 @@ import ScrollProgress from "@/components/scroll-progress";
 import SectionIndicator from "@/components/section-indicator";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 
 const siteUrl = "https://www.devdavidrobert.com";
 const siteName = "David Robert | Data Analyst & Full-Stack Developer";
@@ -111,6 +112,12 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   category: "technology",
+  verification: {
+    google: "your-google-site-verification-code", // Add your Google Search Console verification code
+  },
+  other: {
+    "google-site-verification": "your-google-site-verification-code", // Alternative Google verification
+  },
 };
 
 export const viewport: Viewport = {
@@ -275,6 +282,22 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+
+        {/* Performance optimizations */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://img.youtube.com" />
+        <link rel="preconnect" href="https://www.youtube.com" />
+        <link rel="dns-prefetch" href="//www.google-analytics.com" />
+        <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+
+        {/* Additional SEO meta tags */}
+        <meta name="author" content="David Robert" />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="theme-color" content="#0891b2" />
+        <meta name="msapplication-TileColor" content="#0891b2" />
+        <meta name="application-name" content="David Robert Portfolio" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArray) }}
@@ -300,6 +323,55 @@ export default function RootLayout({
               <ThemeSwitch />
               <CustomCursor />
               <Analytics />
+
+              {/* Breadcrumb Structured Data */}
+              <Script
+                id="breadcrumb-structured-data"
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                      {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": siteUrl
+                      }
+                    ]
+                  })
+                }}
+              />
+
+              {/* Website Structured Data */}
+              <Script
+                id="website-structured-data"
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "WebSite",
+                    "name": siteName,
+                    "url": siteUrl,
+                    "description": siteDescription,
+                    "publisher": {
+                      "@type": "Person",
+                      "name": "David Robert",
+                      "url": siteUrl,
+                      "sameAs": [
+                        "https://www.linkedin.com/in/david-robert-ny/",
+                        "https://github.com/devdavidrobert"
+                      ]
+                    },
+                    "potentialAction": {
+                      "@type": "SearchAction",
+                      "target": `${siteUrl}/search?q={search_term_string}`,
+                      "query-input": "required name=search_term_string"
+                    }
+                  })
+                }}
+              />
             </MusicProvider>
           </ActiveSectionContextProvider>
         </ThemeContextProvider>

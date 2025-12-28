@@ -2,7 +2,7 @@
   "id": "devdavidrobert-portfolio",
   "name": "David Robert | Data Analyst & Full-Stack Developer",
   "short_name": "David Robert",
-  "description": "David Robert is a Data Analyst and Full-Stack Developer based in Nairobi, Kenya with 4+ years of experience. Expert in React, Next.js, TypeScript, Python, and data analytics.",
+  "description": "Professional portfolio of David Robert - Data Analyst, Full-Stack Developer, and Christian Music Artist based in Nairobi, Kenya. 4+ years experience in React, Next.js, TypeScript, Python, and data analytics.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -38,7 +38,7 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["portfolio", "technology", "business", "developer"],
+  "categories": ["portfolio", "technology", "business", "developer", "music", "productivity", "education"],
   "lang": "en",
   "dir": "ltr",
   "prefer_related_applications": false
