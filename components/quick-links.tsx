@@ -13,13 +13,13 @@ const quickLinks = [
     icon: FaUser,
     color: "from-blue-500 to-cyan-400",
   },
-  {
-    name: "Projects",
-    href: "/projects",
-    description: "Explore my portfolio of work",
-    icon: FaCode,
-    color: "from-purple-500 to-pink-400",
-  },
+  // {
+  //   name: "Projects",
+  //   href: "/projects",
+  //   description: "Explore my portfolio of work",
+  //   icon: FaCode,
+  //   color: "from-purple-500 to-pink-400",
+  // },
   {
     name: "Skills",
     href: "/skills",

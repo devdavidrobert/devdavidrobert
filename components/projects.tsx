@@ -7,7 +7,7 @@ import Project from "./project";
 import { useSectionInView } from "@/lib/hooks";
 
 export default function Projects() {
-  const { ref } = useSectionInView("Projects", 0.5);
+  const { ref } = useSectionInView("Home", 0.5);
 
   return (
     <section ref={ref} id="projects" className="scroll-mt-28 mb-28 w-full max-w-[53rem] mx-auto px-4 sm:px-6 md:px-8">

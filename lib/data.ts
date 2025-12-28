@@ -17,10 +17,10 @@ export const links = [
     name: "About",
     href: "/about",
   },
-  {
-    name: "Projects",
-    href: "/projects",
-  },
+  // {
+  //   name: "Projects",
+  //   href: "/projects",
+  // },
   {
     name: "Skills",
     href: "/skills",
@@ -140,15 +140,15 @@ export const projectsData = [
     githubUrl: "",
     demoUrl: "https://www.deoladigitalsolutions.com"
   },
-  // {
-  //   title: "Kisii County House of Bishops Welfare",
-  //   description:
-  //     "Organizational website for KCHOBW, championing the welfare of bishops in Kisii County. Features mission & vision showcases, core values, program pillars, bishop profiles, and contact integration. Built with modern UI, smooth animations, and responsive design.",
-  //   tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
-  //   imageUrl: kchobwImg,
-  //   githubUrl: "",
-  //   demoUrl: "https://www.houseofbishopskisii.org"
-  // }
+  {
+    title: "Kisii County House of Bishops Welfare",
+    description:
+      "Organizational website for KCHOBW, championing the welfare of bishops in Kisii County. Features mission & vision showcases, core values, program pillars, bishop profiles, and contact integration. Built with modern UI, smooth animations, and responsive design.",
+    tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
+    imageUrl: kchobwImg,
+    githubUrl: "",
+    demoUrl: "https://www.houseofbishopskisii.org"
+  }
 ] as const;
 
 export const skillsData = {
