@@ -41,13 +41,13 @@ const quickLinks = [
     icon: FaBriefcase,
     color: "from-orange-500 to-amber-400",
   },
-  {
-    name: "Certifications",
-    href: "/certifications",
-    description: "Check my credentials",
-    icon: FaCertificate,
-    color: "from-red-500 to-rose-400",
-  },
+  // {
+  //   name: "Certifications",
+  //   href: "/certifications",
+  //   description: "Check my credentials",
+  //   icon: FaCertificate,
+  //   color: "from-red-500 to-rose-400",
+  // },
   {
     name: "Contact",
     href: "/contact",

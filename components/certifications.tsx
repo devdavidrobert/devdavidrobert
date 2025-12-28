@@ -53,7 +53,7 @@ const itemVariants = {
 };
 
 export default function Certifications() {
-  const { ref } = useSectionInView("Certifications");
+  const { ref } = useSectionInView("Home");
 
   return (
     <section
