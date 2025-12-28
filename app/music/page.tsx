@@ -476,7 +476,7 @@ const musicAlbumsJsonLd = [
 
 export const metadata: Metadata = {
   title: "Christian Music | Worship Songs & Biblical Albums",
-  description: "Discover David Robert's Christian music ministry featuring two powerful albums: 'Peace of God' (songs inspired by biblical promises) and 'From Shadows to Light' (stories of struggle, redemption, and triumph grounded in Scripture). Each track includes biblical references, personal narratives, and original compositions crafted with Logic Pro and MainStage.",
+  description: "Discover David Robert's music featuring two albums: 'Peace of God' (songs inspired by biblical promises) and 'From Shadows to Light' (stories of struggle, redemption, and triumph grounded in Scripture). Each track includes biblical references, personal narratives, and original compositions crafted with Logic Pro and MainStage.",
   keywords: [
     "David Robert Music",
     "Christian Music Kenya",
@@ -511,7 +511,6 @@ export const metadata: Metadata = {
     "Christian Music Ministry Kenya",
     "Biblical Truth Music",
     "Faith Based Albums",
-    "Christian Artist Nairobi",
     "Worship Music Kenya",
     "Christian Songwriter Nairobi",
     "Biblical Music Production",
