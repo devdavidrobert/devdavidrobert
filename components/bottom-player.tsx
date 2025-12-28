@@ -897,8 +897,7 @@ function AudioPlayer() {
 
 export default function BottomPlayer() {
   const { state, togglePlayPause, seekTo, setVolume, nextTrack, previousTrack, toggleShuffle, setRepeat } = useMusic();
-  const [showQueue, setShowQueue] = useState(false);
-  const [showLyrics, setShowLyrics] = useState(false);
+  const [expandedView, setExpandedView] = useState<'none' | 'queue' | 'lyrics'>('none');
   const [isDragging, setIsDragging] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
   const volumeRef = useRef<HTMLDivElement>(null);
@@ -938,151 +937,171 @@ export default function BottomPlayer() {
       {/* Visual Player - only rendered when there's a track */}
       {state.currentTrack && (
         <>
-          {/* Queue Modal */}
+          {/* Expanded Content */}
           <AnimatePresence>
-        {showQueue && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
-            onClick={() => setShowQueue(false)}
-          >
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="bg-white dark:bg-gray-800 rounded-t-xl sm:rounded-xl w-full sm:max-w-md h-[85vh] sm:max-h-[80vh] overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-semibold text-gray-900 dark:text-white text-lg">Up Next</h3>
-                  <button
-                    onClick={() => setShowQueue(false)}
-                    className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-2 touch-manipulation"
-                  >
-                    <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div className="flex-1 overflow-y-auto">
-                {state.queue.length === 0 ? (
-                  <div className="p-8 sm:p-12 text-center text-gray-500 dark:text-gray-400">
-                    <svg className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-                    </svg>
-                    <p className="text-base sm:text-lg">No songs in queue</p>
-                    <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">Add tracks to start listening</p>
-                  </div>
-                ) : (
-                  state.queue.map((track, index) => (
-                    <div
-                      key={`${track.id}-${index}`}
-                      className={`p-3 sm:p-4 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer touch-manipulation ${
-                        index === state.currentIndex ? "bg-primary-50 dark:bg-primary-900/20" : ""
-                      }`}
-                    >
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded overflow-hidden flex-shrink-0">
-                        <Image
-                          src={track.coverImage}
-                          alt={track.album}
-                          width={48}
-                          height={48}
-                          className="w-full h-full object-cover"
-                        />
+            {expandedView !== 'none' && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: expandedView === 'queue' ? '60vh' : '70vh', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                className="fixed bottom-[72px] sm:bottom-[80px] bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 z-30 overflow-hidden responsive-expanded-panel"
+              >
+                {expandedView === 'queue' && (
+                  <div className="h-full flex flex-col">
+                    <div className="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-semibold text-gray-900 dark:text-white text-lg">Queue</h3>
+                        <button
+                          onClick={() => setExpandedView('none')}
+                          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-2 touch-manipulation"
+                        >
+                          <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                          </svg>
+                        </button>
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <p className={`font-medium truncate text-sm sm:text-base ${index === state.currentIndex ? "text-primary-600 dark:text-primary-400" : "text-gray-900 dark:text-white"}`}>
-                          {track.title}
-                        </p>
-                        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 truncate">
-                          {track.artist} • {track.album}
-                        </p>
-                      </div>
-                      {index === state.currentIndex && state.isPlaying && (
-                        <div className="flex gap-1">
-                          <div className="w-1 h-3 sm:h-4 bg-primary-500 rounded-full animate-pulse" style={{ animationDelay: "0ms" }} />
-                          <div className="w-1 h-3 sm:h-4 bg-primary-500 rounded-full animate-pulse" style={{ animationDelay: "150ms" }} />
-                          <div className="w-1 h-3 sm:h-4 bg-primary-500 rounded-full animate-pulse" style={{ animationDelay: "300ms" }} />
+                    </div>
+                    <div className="flex-1 overflow-y-auto">
+                      {state.queue.length === 0 ? (
+                        <div className="p-8 sm:p-12 text-center text-gray-500 dark:text-gray-400">
+                          <svg className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                          </svg>
+                          <p className="text-base sm:text-lg">No songs in queue</p>
+                          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">Add tracks to start listening</p>
+                        </div>
+                      ) : (
+                        <div className="space-y-6">
+                          {/* Now Playing */}
+                          <div>
+                            <h4 className="px-4 sm:px-6 py-2 text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                              Now Playing
+                            </h4>
+                            <div className="px-4 sm:px-6">
+                              {state.currentTrack && (
+                                <div className="p-3 sm:p-4 flex items-center gap-3 bg-primary-50 dark:bg-primary-900/20 rounded-lg border border-primary-200 dark:border-primary-800">
+                                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded overflow-hidden flex-shrink-0">
+                                    <Image
+                                      src={state.currentTrack.coverImage}
+                                      alt={state.currentTrack.album}
+                                      width={48}
+                                      height={48}
+                                      className="w-full h-full object-cover"
+                                    />
+                                  </div>
+                                  <div className="flex-1 min-w-0">
+                                    <p className="font-medium text-primary-700 dark:text-primary-300 truncate text-sm sm:text-base">
+                                      {state.currentTrack.title}
+                                    </p>
+                                    <p className="text-xs sm:text-sm text-primary-600 dark:text-primary-400 truncate">
+                                      {state.currentTrack.artist} • {state.currentTrack.album}
+                                    </p>
+                                  </div>
+                                  {state.isPlaying && (
+                                    <div className="flex gap-1">
+                                      <div className="w-1 h-3 sm:h-4 bg-primary-500 rounded-full animate-pulse" style={{ animationDelay: "0ms" }} />
+                                      <div className="w-1 h-3 sm:h-4 bg-primary-500 rounded-full animate-pulse" style={{ animationDelay: "150ms" }} />
+                                      <div className="w-1 h-3 sm:h-4 bg-primary-500 rounded-full animate-pulse" style={{ animationDelay: "300ms" }} />
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Up Next */}
+                          {state.queue.length > 1 && (
+                            <div>
+                              <h4 className="px-4 sm:px-6 py-2 text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                Up Next
+                              </h4>
+                              <div className="space-y-1">
+                                {state.queue.map((track, index) => {
+                                  if (index === state.currentIndex) return null; // Skip current track
+                                  return (
+                                    <div
+                                      key={`${track.id}-${index}`}
+                                      className="px-4 sm:px-6 py-2 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer touch-manipulation rounded-lg mx-2"
+                                    >
+                                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded overflow-hidden flex-shrink-0">
+                                        <Image
+                                          src={track.coverImage}
+                                          alt={track.album}
+                                          width={40}
+                                          height={40}
+                                          className="w-full h-full object-cover"
+                                        />
+                                      </div>
+                                      <div className="flex-1 min-w-0">
+                                        <p className="font-medium truncate text-sm sm:text-base text-gray-900 dark:text-white">
+                                          {track.title}
+                                        </p>
+                                        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 truncate">
+                                          {track.artist} • {track.album}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
-                  ))
+                  </div>
                 )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
-      {/* Lyrics Modal */}
-      <AnimatePresence>
-        {showLyrics && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
-            onClick={() => setShowLyrics(false)}
-          >
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-t-xl sm:rounded-2xl w-full sm:max-w-2xl h-[95vh] sm:max-h-[90vh] flex flex-col shadow-2xl border border-white/20 dark:border-gray-700/50"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex-shrink-0 px-6 py-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-gray-500 dark:text-gray-400 text-sm font-medium tracking-wide uppercase">
-                    {state.currentTrack ? getLyricsForTrack(state.currentTrack.id)?.title || state.currentTrack.title : 'Lyrics'}
-                  </h3>
-                  <button
-                    onClick={() => setShowLyrics(false)}
-                    className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors touch-manipulation"
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div className="flex-1 overflow-y-auto px-6 py-8 scroll-smooth min-h-0">
-                <div className="max-w-none">
-                  {state.currentTrack && (() => {
-                    const lyrics = getLyricsForTrack(state.currentTrack.id);
-                    if (!lyrics) return null;
-
-                    return (
-                      <div className="space-y-12">
-                        {lyrics.sections.map((section, index) => (
-                          <div key={index}>
-                            <h4 className="text-gray-400 dark:text-gray-500 text-xs font-medium uppercase tracking-wider mb-6">
-                              {section.type}
-                            </h4>
-                            <p className={`leading-relaxed whitespace-pre-line font-light ${
-                              section.content.includes('(Same as above)') || section.content.includes('Same as above')
-                                ? 'text-gray-600 dark:text-gray-400 text-base italic'
-                                : 'text-gray-900 dark:text-white text-lg'
-                            }`}>
-                              {section.content}
-                            </p>
-                          </div>
-                        ))}
+                {expandedView === 'lyrics' && (
+                  <div className="h-full flex flex-col">
+                    <div className="flex-shrink-0 px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-gray-500 dark:text-gray-400 text-sm font-medium tracking-wide uppercase">
+                          {state.currentTrack ? getLyricsForTrack(state.currentTrack.id)?.title || state.currentTrack.title : 'Lyrics'}
+                        </h3>
+                        <button
+                          onClick={() => setExpandedView('none')}
+                          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors touch-manipulation"
+                        >
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                          </svg>
+                        </button>
                       </div>
-                    );
-                  })()}
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                    </div>
+                    <div className="flex-1 overflow-y-auto px-6 py-8 scroll-smooth min-h-0">
+                      <div className="max-w-none">
+                        {state.currentTrack && (() => {
+                          const lyrics = getLyricsForTrack(state.currentTrack.id);
+                          if (!lyrics) return null;
+
+                          return (
+                            <div className="space-y-12">
+                              {lyrics.sections.map((section, index) => (
+                                <div key={index}>
+                                  <h4 className="text-gray-400 dark:text-gray-500 text-xs font-medium uppercase tracking-wider mb-6">
+                                    {section.type}
+                                  </h4>
+                                  <p className={`leading-relaxed whitespace-pre-line font-light ${
+                                    section.content.includes('(Same as above)') || section.content.includes('Same as above')
+                                      ? 'text-gray-600 dark:text-gray-400 text-base italic'
+                                      : 'text-gray-900 dark:text-white text-lg'
+                                  }`}>
+                                    {section.content}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          );
+                        })()}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
       {/* Bottom Player */}
       <motion.div
@@ -1289,8 +1308,12 @@ export default function BottomPlayer() {
               {/* Lyrics - Show for songs that have lyrics */}
               {state.currentTrack && getLyricsForTrack(state.currentTrack.id) && (
                 <button
-                  onClick={() => setShowLyrics(true)}
-                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1.5 sm:p-2 touch-manipulation"
+                  onClick={() => setExpandedView(expandedView === 'lyrics' ? 'none' : 'lyrics')}
+                  className={`p-1.5 sm:p-2 touch-manipulation transition-colors ${
+                    expandedView === 'lyrics'
+                      ? "text-primary-500"
+                      : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                  }`}
                   title="Lyrics"
                 >
                   <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -1301,8 +1324,12 @@ export default function BottomPlayer() {
 
               {/* Queue */}
               <button
-                onClick={() => setShowQueue(true)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1.5 sm:p-2 touch-manipulation"
+                onClick={() => setExpandedView(expandedView === 'queue' ? 'none' : 'queue')}
+                className={`p-1.5 sm:p-2 touch-manipulation transition-colors ${
+                  expandedView === 'queue'
+                    ? "text-primary-500"
+                    : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                }`}
                 title="Queue"
               >
                 <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">

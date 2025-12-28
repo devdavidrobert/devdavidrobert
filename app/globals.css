@@ -27,3 +27,46 @@ html.dark {
   @apply border;
   border-color: rgba(0, 0, 0, 0.1); /* Equivalent to border-black/10 */
 }
+
+/* Responsive expanded panel styles */
+.responsive-expanded-panel {
+  /* Default: small screens full width */
+  left: 0 !important;
+  right: 0 !important;
+  max-width: 100% !important;
+  transform: none !important;
+}
+
+/* Medium screens and up: right-aligned */
+@media (min-width: 768px) {
+  .responsive-expanded-panel {
+    left: auto !important;
+    right: 1rem !important;
+    max-width: calc(100vw - 2rem) !important; /* Account for right margin */
+  }
+}
+
+/* Large screens: larger max width with right margin */
+@media (min-width: 1024px) {
+  .responsive-expanded-panel {
+    right: 2rem !important;
+    max-width: calc(100vw - 4rem) !important; /* Account for right/left margins */
+  }
+}
+
+/* Extra large screens: even larger max width with right margin */
+@media (min-width: 1280px) {
+  .responsive-expanded-panel {
+    right: 4rem !important;
+    max-width: calc(100vw - 8rem) !important; /* Account for right/left margins */
+  }
+}
+
+/* Small screens in landscape: right-aligned instead of full width */
+@media (max-width: 767px) and (orientation: landscape) {
+  .responsive-expanded-panel {
+    left: auto !important;
+    right: 0.5rem !important;
+    max-width: calc(100vw - 1rem) !important; /* Account for right margin */
+  }
+}
