@@ -185,7 +185,7 @@ const personJsonLd = {
     },
     {
       "@type": "EducationalOrganization",
-      name: "ALX Africa (Holberton School)",
+      name: "ALX",
     },
   ],
   knowsAbout: [
