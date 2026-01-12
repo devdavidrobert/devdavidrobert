@@ -899,6 +899,7 @@ export default function BottomPlayer() {
   const { state, playTrack, togglePlayPause, seekTo, setVolume, nextTrack, previousTrack, toggleShuffle, setRepeat } = useMusic();
   const [expandedView, setExpandedView] = useState<'none' | 'queue' | 'lyrics'>('none');
   const [isDragging, setIsDragging] = useState(false);
+  const [dragTime, setDragTime] = useState<number | null>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const volumeRef = useRef<HTMLDivElement>(null);
 
@@ -909,7 +910,71 @@ export default function BottomPlayer() {
     return `${minutes}:${seconds.toString().padStart(2, "0")}`;
   };
 
+  const calculateProgressTime = (clientX: number): number => {
+    if (!progressRef.current || state.duration === 0) return 0;
+    const rect = progressRef.current.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const percentage = Math.max(0, Math.min(1, x / rect.width));
+    return percentage * state.duration;
+  };
+
+  const handleProgressStart = (clientX: number) => {
+    setIsDragging(true);
+    const time = calculateProgressTime(clientX);
+    setDragTime(time);
+  };
+
+  const handleProgressMove = (clientX: number) => {
+    if (!isDragging) return;
+    const time = calculateProgressTime(clientX);
+    setDragTime(time);
+  };
+
+  const handleProgressEnd = () => {
+    if (isDragging && dragTime !== null) {
+      seekTo(dragTime);
+    }
+    setIsDragging(false);
+    setDragTime(null);
+  };
+
+  const handleProgressMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    handleProgressStart(e.clientX);
+    
+    const handleMouseMove = (e: MouseEvent) => {
+      handleProgressMove(e.clientX);
+    };
+    
+    const handleMouseUp = () => {
+      handleProgressEnd();
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+    
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+  };
+
+  const handleProgressTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    handleProgressStart(touch.clientX);
+  };
+
+  const handleProgressTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    handleProgressMove(touch.clientX);
+  };
+
+  const handleProgressTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    handleProgressEnd();
+  };
+
   const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isDragging) return; // Don't handle click if we just finished dragging
     if (!progressRef.current) return;
     const rect = progressRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -926,7 +991,11 @@ export default function BottomPlayer() {
     setVolume(percentage);
   };
 
-  const progressPercentage = state.duration > 0 ? (state.currentTime / state.duration) * 100 : 0;
+  const progressPercentage = isDragging && dragTime !== null && state.duration > 0
+    ? (dragTime / state.duration) * 100
+    : state.duration > 0
+    ? (state.currentTime / state.duration) * 100
+    : 0;
 
 
   return (
@@ -1114,15 +1183,31 @@ export default function BottomPlayer() {
         <div className="h-1 bg-gray-200 dark:bg-gray-700 relative">
           <div
             className="absolute top-0 left-0 h-full bg-primary-500 dark:bg-primary-400 transition-all duration-100"
-            style={{ width: `${progressPercentage}%` }}
+            style={{ width: `${progressPercentage}%`, transition: isDragging ? 'none' : 'all 0.1s' }}
           />
           <div
             ref={progressRef}
-            className="absolute inset-0 cursor-pointer touch-none"
+            className="absolute inset-0 cursor-pointer touch-none select-none"
             onClick={handleProgressClick}
+            onMouseDown={handleProgressMouseDown}
+            onTouchStart={handleProgressTouchStart}
+            onTouchMove={handleProgressTouchMove}
+            onTouchEnd={handleProgressTouchEnd}
+          />
+          {/* Draggable Dot */}
+          <div
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 sm:w-4 sm:h-4 bg-primary-500 dark:bg-primary-400 rounded-full shadow-lg cursor-grab active:cursor-grabbing hover:scale-110 transition-transform touch-none z-10 border-2 border-white dark:border-gray-900"
+            style={{ 
+              left: `${progressPercentage}%`,
+              transition: isDragging ? 'none' : 'left 0.1s, transform 0.2s'
+            }}
+            onMouseDown={(e) => {
+              e.stopPropagation();
+              handleProgressMouseDown(e);
+            }}
             onTouchStart={(e) => {
-              // Prevent scrolling on touch
-              e.preventDefault();
+              e.stopPropagation();
+              handleProgressTouchStart(e);
             }}
           />
         </div>
@@ -1243,12 +1328,14 @@ export default function BottomPlayer() {
 
               {/* Progress Time - Mobile optimized */}
               <div className="flex items-center gap-1 sm:gap-2 text-xs text-gray-500 dark:text-gray-400 font-mono w-full">
-                <span className="w-8 sm:w-10 text-right text-xs sm:text-sm">{formatTime(state.currentTime)}</span>
+                <span className="w-8 sm:w-10 text-right text-xs sm:text-sm">
+                  {formatTime(isDragging && dragTime !== null ? dragTime : state.currentTime)}
+                </span>
                 <div className="flex-1 relative">
                   <div className="h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-gray-400 dark:bg-gray-500 rounded-full transition-all duration-100"
-                      style={{ width: `${progressPercentage}%` }}
+                      style={{ width: `${progressPercentage}%`, transition: isDragging ? 'none' : 'all 0.1s' }}
                     />
                   </div>
                 </div>
