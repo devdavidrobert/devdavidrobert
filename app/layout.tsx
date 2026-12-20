@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "react-hot-toast";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -73,7 +72,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <Footer />
                 <BottomPlayer />
                 <Toaster position="top-right" />
-                <Analytics />
               </MusicProvider>
             </ActiveSectionContextProvider>
           </MotionProvider>

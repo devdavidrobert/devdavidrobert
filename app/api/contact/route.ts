@@ -40,6 +40,13 @@ export async function POST(request: NextRequest) {
     const safeEmail = escapeHtml(reply_to);
     const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
 
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { error: 'Email service is not configured yet.' },
+        { status: 503 }
+      );
+    }
+
     // Send email using Resend
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { data, error } = await resend.emails.send({
