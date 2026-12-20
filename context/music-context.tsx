@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useReducer, useRef, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useReducer,
+  useRef,
+  useEffect,
+  useCallback,
+} from "react";
 
 export interface Track {
   id: string;
@@ -53,7 +60,7 @@ type MusicAction =
 const initialState: MusicState = {
   currentTrack: null,
   isPlaying: false,
-  volume: 0.7,
+  volume: 0.78,
   currentTime: 0,
   duration: 0,
   queue: [],
@@ -80,34 +87,28 @@ function musicReducer(state: MusicState, action: MusicAction): MusicState {
         autoPlayNext: false,
       };
     case "SET_VOLUME":
-      return {
-        ...state,
-        volume: action.payload,
-      };
+      return { ...state, volume: action.payload };
     case "SET_CURRENT_TIME":
-      return {
-        ...state,
-        currentTime: action.payload,
-      };
+      return { ...state, currentTime: action.payload };
     case "SET_DURATION":
-      return {
-        ...state,
-        duration: action.payload,
-      };
+      return { ...state, duration: action.payload };
     case "SET_QUEUE":
       return {
         ...state,
         queue: action.payload,
         currentIndex: action.payload.length > 0 ? 0 : -1,
       };
-    case "ADD_TO_QUEUE":
+    case "ADD_TO_QUEUE": {
+      const exists = state.queue.findIndex((t) => t.id === action.payload.id);
+      if (exists >= 0) return state;
       const newQueue = [...state.queue, action.payload];
       return {
         ...state,
         queue: newQueue,
         currentIndex: state.currentIndex === -1 ? 0 : state.currentIndex,
       };
-    case "REMOVE_FROM_QUEUE":
+    }
+    case "REMOVE_FROM_QUEUE": {
       const filteredQueue = state.queue.filter((_, index) => index !== action.payload);
       let newIndex = state.currentIndex;
       if (action.payload < state.currentIndex) {
@@ -123,6 +124,7 @@ function musicReducer(state: MusicState, action: MusicAction): MusicState {
         currentIndex: newIndex,
         currentTrack: newIndex >= 0 ? filteredQueue[newIndex] : null,
       };
+    }
     case "SET_CURRENT_INDEX":
       return {
         ...state,
@@ -130,21 +132,13 @@ function musicReducer(state: MusicState, action: MusicAction): MusicState {
         currentTrack: action.payload >= 0 ? state.queue[action.payload] : null,
       };
     case "TOGGLE_SHUFFLE":
-      return {
-        ...state,
-        shuffle: !state.shuffle,
-      };
+      return { ...state, shuffle: !state.shuffle };
     case "SET_REPEAT":
-      return {
-        ...state,
-        repeat: action.payload,
-      };
-    case "PLAY_NEXT":
+      return { ...state, repeat: action.payload };
+    case "PLAY_NEXT": {
       if (state.queue.length === 0) return state;
-
       let nextIndex = state.currentIndex;
       if (state.shuffle) {
-        // In shuffle mode, pick a random track (excluding current if repeat is off)
         if (state.repeat === "off" && state.queue.length > 1) {
           do {
             nextIndex = Math.floor(Math.random() * state.queue.length);
@@ -155,10 +149,9 @@ function musicReducer(state: MusicState, action: MusicAction): MusicState {
       } else {
         nextIndex = state.currentIndex + 1;
         if (nextIndex >= state.queue.length) {
-          nextIndex = state.repeat === "all" ? 0 : state.currentIndex;
+          nextIndex = state.repeat === "all" ? 0 : 0;
         }
       }
-
       return {
         ...state,
         currentIndex: nextIndex,
@@ -166,12 +159,11 @@ function musicReducer(state: MusicState, action: MusicAction): MusicState {
         isLoading: true,
         autoPlayNext: true,
       };
-    case "PLAY_PREVIOUS":
+    }
+    case "PLAY_PREVIOUS": {
       if (state.queue.length === 0) return state;
-
       let prevIndex = state.currentIndex;
       if (state.shuffle) {
-        // In shuffle mode, pick a random track
         prevIndex = Math.floor(Math.random() * state.queue.length);
       } else {
         prevIndex = state.currentIndex - 1;
@@ -179,7 +171,6 @@ function musicReducer(state: MusicState, action: MusicAction): MusicState {
           prevIndex = state.repeat === "all" ? state.queue.length - 1 : 0;
         }
       }
-
       return {
         ...state,
         currentIndex: prevIndex,
@@ -187,20 +178,13 @@ function musicReducer(state: MusicState, action: MusicAction): MusicState {
         isLoading: true,
         autoPlayNext: true,
       };
+    }
     case "SET_LOADING":
-      return {
-        ...state,
-        isLoading: action.payload,
-      };
+      return { ...state, isLoading: action.payload };
     case "SET_AUTO_PLAY":
-      return {
-        ...state,
-        autoPlayNext: action.payload,
-      };
+      return { ...state, autoPlayNext: action.payload };
     case "RESET_PLAYER":
-      return {
-        ...initialState,
-      };
+      return { ...initialState };
     default:
       return state;
   }
@@ -210,6 +194,8 @@ interface MusicContextType {
   state: MusicState;
   dispatch: React.Dispatch<MusicAction>;
   audioRef: React.RefObject<HTMLAudioElement | null>;
+  analyserRef: React.RefObject<AnalyserNode | null>;
+  getFrequencyData: (target: Uint8Array<ArrayBuffer>) => boolean;
   playTrack: (track: Track) => void;
   togglePlayPause: () => void;
   seekTo: (time: number) => void;
@@ -228,9 +214,50 @@ const MusicContext = createContext<MusicContextType | undefined>(undefined);
 export function MusicProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(musicReducer, initialState);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const volumeRef = useRef<number>(initialState.volume);
   const lastTimeUpdateRef = useRef<number>(0);
 
-  // Audio event listeners
+  const ensureAnalyser = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    try {
+      if (!audioCtxRef.current) {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.82;
+        const source = ctx.createMediaElementSource(audio);
+        source.connect(analyser);
+        analyser.connect(ctx.destination);
+        audioCtxRef.current = ctx;
+        sourceRef.current = source;
+        analyserRef.current = analyser;
+      }
+      if (audioCtxRef.current.state === "suspended") {
+        audioCtxRef.current.resume().catch(() => {});
+      }
+    } catch {
+      // If browser rejects media element source graph (e.g. CORS on CDN audio), fallback waveform animation still runs
+    }
+  }, []);
+
+  const getFrequencyData = useCallback((target: Uint8Array<ArrayBuffer>) => {
+    const analyser = analyserRef.current;
+    if (!analyser || !state.isPlaying) return false;
+    try {
+      analyser.getByteTimeDomainData(target);
+      return true;
+    } catch {
+      return false;
+    }
+  }, [state.isPlaying]);
+
+  // Audio element events
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -240,7 +267,6 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     };
 
     const handleTimeUpdate = () => {
-      // Throttle time updates to avoid too many dispatches
       const now = Date.now();
       if (now - lastTimeUpdateRef.current > 100) {
         dispatch({ type: "SET_CURRENT_TIME", payload: audio.currentTime });
@@ -250,11 +276,9 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
     const handleEnded = () => {
       if (state.repeat === "one") {
-        // Replay current track
         audio.currentTime = 0;
-        audio.play().catch(e => console.error('Error replaying track:', e));
+        audio.play().catch(() => {});
       } else {
-        // Play next track
         dispatch({ type: "PLAY_NEXT" });
       }
     };
@@ -268,17 +292,9 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       dispatch({ type: "SET_PLAYING", payload: false });
     };
 
-    const handleLoadStart = () => {
-      dispatch({ type: "SET_LOADING", payload: true });
-    };
-
-    const handleCanPlay = () => {
-      dispatch({ type: "SET_LOADING", payload: false });
-    };
-
-    const handleError = (e: Event) => {
-      console.error('Audio error:', audio.error?.code, audio.error?.message);
-    };
+    const handleLoadStart = () => dispatch({ type: "SET_LOADING", payload: true });
+    const handleCanPlay = () => dispatch({ type: "SET_LOADING", payload: false });
+    const handleError = () => dispatch({ type: "SET_LOADING", payload: false });
 
     audio.addEventListener("loadedmetadata", handleLoadedMetadata);
     audio.addEventListener("timeupdate", handleTimeUpdate);
@@ -301,17 +317,16 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     };
   }, [state.repeat]);
 
-  // Update audio volume when volume changes (but don't change src here as it's handled by playTrack)
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-
     audio.volume = state.volume;
+    volumeRef.current = state.volume;
   }, [state.volume]);
 
-  const playTrack = async (track: Track) => {
+  const playTrack = useCallback(async (track: Track) => {
+    ensureAnalyser();
     dispatch({ type: "SET_CURRENT_TRACK", payload: track });
-    // If track is already in queue, set current index, otherwise add to queue and set as current
     const existingIndex = state.queue.findIndex((t) => t.id === track.id);
     if (existingIndex >= 0) {
       dispatch({ type: "SET_CURRENT_INDEX", payload: existingIndex });
@@ -320,142 +335,143 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       dispatch({ type: "SET_CURRENT_INDEX", payload: state.queue.length });
     }
 
-    // Set loading state
-    dispatch({ type: "SET_LOADING", payload: true });
-
-    // Wait for the audio element to be ready, then play
-    const audio = audioRef.current;
-    if (audio) {
-      // Set the source and load
-      audio.src = track.audioFile;
-      audio.volume = state.volume;
-      audio.load();
-
-      // Try to play once canplay fires or after a timeout
-      const tryPlay = async () => {
-        try {
-          await audio.play();
-        } catch (error) {
-          console.error('Audio play failed for track:', track.title, error);
-        }
-      };
-
-      // If already can play, play immediately
-      if (audio.readyState >= 3) { // HAVE_FUTURE_DATA or HAVE_ENOUGH_DATA
-        tryPlay();
-      } else {
-        // Wait for canplay event or timeout
-        const onCanPlay = () => {
-          audio.removeEventListener('canplay', onCanPlay);
-          tryPlay();
-        };
-        audio.addEventListener('canplay', onCanPlay);
-
-        // Fallback timeout
-        setTimeout(() => {
-          audio.removeEventListener('canplay', onCanPlay);
-          tryPlay();
-        }, 2000); // Increased timeout
-      }
-    }
-  };
-
-  const togglePlayPause = async () => {
     const audio = audioRef.current;
     if (!audio) return;
 
+    audio.src = track.audioFile;
+    audio.volume = volumeRef.current;
+    audio.load();
+
+    const tryPlay = async () => {
+      try {
+        await audio.play();
+      } catch {
+        dispatch({ type: "SET_LOADING", payload: false });
+      }
+    };
+
+    if (audio.readyState >= 3) {
+      tryPlay();
+    } else {
+      const onCanPlay = () => {
+        audio.removeEventListener("canplay", onCanPlay);
+        tryPlay();
+      };
+      audio.addEventListener("canplay", onCanPlay);
+      setTimeout(() => {
+        audio.removeEventListener("canplay", onCanPlay);
+        tryPlay();
+      }, 1800);
+    }
+  }, [ensureAnalyser, state.queue]);
+
+  const togglePlayPause = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    ensureAnalyser();
     if (state.isPlaying) {
       audio.pause();
     } else {
       try {
         await audio.play();
-        console.log('Audio started playing successfully');
-      } catch (error) {
-        console.error('Audio play failed:', error);
-        // This is likely due to browser autoplay policy
-        // We could show a user message here or handle it differently
+      } catch {
+        dispatch({ type: "SET_LOADING", payload: false });
       }
     }
-  };
+  }, [ensureAnalyser, state.isPlaying]);
 
-  const seekTo = (time: number) => {
+  const seekTo = useCallback((time: number) => {
     const audio = audioRef.current;
-    if (!audio) return;
-    audio.currentTime = time;
-  };
+    if (!audio || !Number.isFinite(time)) return;
+    audio.currentTime = Math.max(0, Math.min(audio.duration || time, time));
+    dispatch({ type: "SET_CURRENT_TIME", payload: audio.currentTime });
+  }, []);
 
-  const setVolume = (volume: number) => {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.volume = volume;
+  const setVolume = useCallback((volume: number) => {
+    const clamped = Math.max(0, Math.min(1, volume));
+    if (audioRef.current) audioRef.current.volume = clamped;
+    dispatch({ type: "SET_VOLUME", payload: clamped });
+  }, []);
+
+  const nextTrack = useCallback(() => dispatch({ type: "PLAY_NEXT" }), []);
+  const previousTrack = useCallback(() => dispatch({ type: "PLAY_PREVIOUS" }), []);
+  const addToQueue = useCallback((track: Track) => dispatch({ type: "ADD_TO_QUEUE", payload: track }), []);
+  const removeFromQueue = useCallback((index: number) => dispatch({ type: "REMOVE_FROM_QUEUE", payload: index }), []);
+  const clearQueue = useCallback(() => dispatch({ type: "SET_QUEUE", payload: [] }), []);
+  const toggleShuffle = useCallback(() => dispatch({ type: "TOGGLE_SHUFFLE" }), []);
+  const setRepeat = useCallback((mode: "off" | "all" | "one") => dispatch({ type: "SET_REPEAT", payload: mode }), []);
+
+  // Media Session API — lock-screen metadata and working hardware controls
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator) || !state.currentTrack) return;
+    const track = state.currentTrack;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: track.title,
+        artist: track.artist,
+        album: track.album,
+        artwork: [
+          { src: track.coverImage, sizes: "512x512", type: "image/jpeg" },
+        ],
+      });
+      navigator.mediaSession.playbackState = state.isPlaying ? "playing" : "paused";
+
+      navigator.mediaSession.setActionHandler("play", () => togglePlayPause());
+      navigator.mediaSession.setActionHandler("pause", () => togglePlayPause());
+      navigator.mediaSession.setActionHandler("previoustrack", () => previousTrack());
+      navigator.mediaSession.setActionHandler("nexttrack", () => nextTrack());
+      navigator.mediaSession.setActionHandler("seekto", (details) => {
+        if (typeof details.seekTime === "number") seekTo(details.seekTime);
+      });
+    } catch {
+      // Gracefully ignore unsupported MediaSession handlers
     }
-    dispatch({ type: "SET_VOLUME", payload: volume });
-  };
+  }, [state.currentTrack, state.isPlaying, togglePlayPause, previousTrack, nextTrack, seekTo]);
 
-  const nextTrack = () => {
-    dispatch({ type: "PLAY_NEXT" });
-  };
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator) || state.duration <= 0) return;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: state.duration,
+        playbackRate: 1,
+        position: Math.min(state.currentTime, state.duration),
+      });
+    } catch {
+      // Ignore position state errors on browsers without full support
+    }
+  }, [state.currentTime, state.duration]);
 
-  const previousTrack = () => {
-    dispatch({ type: "PLAY_PREVIOUS" });
-  };
-
-  // Handle auto-playing when track changes from next/previous actions
+  // Handle auto-play on next/previous
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !state.currentTrack || !state.autoPlayNext) return;
-
+    ensureAnalyser();
     audio.src = state.currentTrack.audioFile;
-    audio.volume = state.volume;
+    audio.volume = volumeRef.current;
     audio.load();
 
-    // Try to play once canplay fires or after a timeout
     const tryPlay = async () => {
       try {
         await audio.play();
-      } catch (error) {
-        console.error('Auto-play failed for track:', state.currentTrack?.title, error);
+      } catch {
+        dispatch({ type: "SET_LOADING", payload: false });
       }
     };
 
-    // If already can play, play immediately
     if (audio.readyState >= 3) {
       tryPlay();
     } else {
-      // Wait for canplay event or timeout
       const onCanPlay = () => {
-        audio.removeEventListener('canplay', onCanPlay);
+        audio.removeEventListener("canplay", onCanPlay);
         tryPlay();
       };
-      audio.addEventListener('canplay', onCanPlay);
-
-      // Fallback timeout
+      audio.addEventListener("canplay", onCanPlay);
       setTimeout(() => {
-        audio.removeEventListener('canplay', onCanPlay);
+        audio.removeEventListener("canplay", onCanPlay);
         tryPlay();
-      }, 2000);
+      }, 1800);
     }
-  }, [state.currentTrack, state.autoPlayNext]);
-
-  const addToQueue = (track: Track) => {
-    dispatch({ type: "ADD_TO_QUEUE", payload: track });
-  };
-
-  const removeFromQueue = (index: number) => {
-    dispatch({ type: "REMOVE_FROM_QUEUE", payload: index });
-  };
-
-  const clearQueue = () => {
-    dispatch({ type: "SET_QUEUE", payload: [] });
-  };
-
-  const toggleShuffle = () => {
-    dispatch({ type: "TOGGLE_SHUFFLE" });
-  };
-
-  const setRepeat = (mode: "off" | "all" | "one") => {
-    dispatch({ type: "SET_REPEAT", payload: mode });
-  };
+  }, [state.currentTrack, state.autoPlayNext, ensureAnalyser]);
 
   return (
     <MusicContext.Provider
@@ -463,6 +479,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         state,
         dispatch,
         audioRef,
+        analyserRef,
+        getFrequencyData,
         playTrack,
         togglePlayPause,
         seekTo,

@@ -4,6 +4,7 @@ import powerupImg from "@/assets/images/powerup.png";
 import kbblVideosImg from "@/assets/images/kbbl-videos.png";
 import deolaImg from "@/assets/images/deola.png";
 import kchobwImg from "@/assets/images/kchobw.png";
+import kicchiImg from "@/assets/images/kicchi.jpg";
 
 export const links = [
   {
@@ -15,6 +16,7 @@ export const links = [
     href: "/about",
   },
   { name: "Projects", href: "/projects" },
+  { name: "Data", href: "/data-work" },
   { name: "Notes", href: "/notes" },
   {
     name: "Skills",
@@ -24,10 +26,6 @@ export const links = [
     name: "Experience",
     href: "/experience",
   },
-  // {
-  //   name: "Certifications",
-  //   href: "/certifications",
-  // },
   {
     name: "Contact",
     href: "/contact",
@@ -144,5 +142,14 @@ export const projectsData = [
     imageUrl: kchobwImg,
     githubUrl: "",
     demoUrl: "https://www.houseofbishopskisii.org"
+  },
+  {
+    title: "KICCHI CARE Reform & Reintegration CBO",
+    description:
+      "Official website for a Kisii County coalition supporting child care reform, alternative care, and safe family reintegration. Built around strict child safeguarding standards under Article 9 of its constitution — keeping resident child counts, school names, and identifiable photographs completely off the public site.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    imageUrl: kicchiImg,
+    githubUrl: "",
+    demoUrl: "https://www.kicchi.org/"
   }
 ] as const;

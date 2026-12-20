@@ -3,20 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import ThemeSwitch from "./theme-switch";
-
-const navigation = [
-  { name: "Work", href: "/projects" },
-  { name: "Skills", href: "/skills" },
-  { name: "Experience", href: "/experience" },
-  { name: "Notes", href: "/notes" },
-  { name: "About", href: "/about" },
-  { name: "Contact", href: "/contact" },
-];
+import { useLocale } from "@/context/locale-context";
+import { copy } from "@/lib/i18n";
 
 export default function Header() {
   const pathname = usePathname();
+  const { locale } = useLocale();
+  const t = copy[locale].nav;
   const [open, setOpen] = useState(false);
+
+  const navItems = [
+    { name: t.work, href: "/projects" },
+    { name: t.lab, href: "/data-work" },
+    { name: t.music, href: "/music" },
+    { name: t.notes, href: "/notes" },
+    { name: t.about, href: "/about" },
+  ];
 
   useEffect(() => {
     if (!open) return;
@@ -27,26 +29,56 @@ export default function Header() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
+  const isActive = (href: string) => {
+    if (pathname === href || pathname.startsWith(href + "/")) return true;
+    if (
+      href === "/about" &&
+      (pathname.startsWith("/experience") || pathname.startsWith("/skills") || pathname.startsWith("/now"))
+    ) {
+      return true;
+    }
+    return false;
+  };
+
   return (
     <header className="site-header">
       <div className="site-nav">
-        <Link className="wordmark" href="/" onClick={() => setOpen(false)} aria-label="DR. David Robert home">
-          <span className="wordmark-symbol" aria-hidden="true">DR.</span>
-          <span className="wordmark-name">David Robert</span>
+        <Link className="wordmark" href="/" onClick={() => setOpen(false)}>
+          David Robert
         </Link>
-        <nav className={open ? "navigation is-open" : "navigation"} aria-label="Main navigation" id="main-navigation">
-          {navigation.map(({ name, href }) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)}
-              aria-current={pathname === href || pathname.startsWith(href + "/") ? "page" : undefined}
-              className={name === "Contact" ? "nav-contact" : undefined}>
+
+        <nav
+          className={open ? "navigation is-open" : "navigation"}
+          aria-label="Main navigation"
+          id="main-navigation"
+        >
+          {navItems.map(({ name, href }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              aria-current={isActive(href) ? "page" : undefined}
+            >
               {name}
             </Link>
           ))}
         </nav>
-        <div className="nav-controls">
-          <ThemeSwitch />
-          <button type="button" className="menu-toggle" aria-controls="main-navigation"
-            aria-expanded={open} onClick={() => setOpen(!open)}>
+
+        <div className="header-action">
+          <Link
+            href="/contact"
+            className="nav-contact"
+            onClick={() => setOpen(false)}
+          >
+            {t.contact}
+          </Link>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-controls="main-navigation"
+            aria-expanded={open}
+            onClick={() => setOpen((prev) => !prev)}
+          >
             {open ? "Close" : "Menu"}
           </button>
         </div>

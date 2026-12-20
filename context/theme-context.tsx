@@ -3,42 +3,49 @@
 import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
-type ThemeContextType = { theme: Theme; toggleTheme: () => void };
+type ThemeContextType = { theme: Theme; toggleTheme: () => void; setTheme: (t: Theme) => void };
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
 const eventName = "portfolio-theme-change";
 
 function subscribe(callback: () => void) {
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
   window.addEventListener("storage", callback);
   window.addEventListener(eventName, callback);
-  media.addEventListener("change", callback);
   return () => {
     window.removeEventListener("storage", callback);
     window.removeEventListener(eventName, callback);
-    media.removeEventListener("change", callback);
   };
 }
 
 function getTheme(): Theme {
   const saved = window.localStorage.getItem("theme");
   if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  // Default to deep night-teal "Night Studio" as part of the From Shadows to Light theme
+  return "dark";
 }
 
 export default function ThemeContextProvider({ children }: { children: React.ReactNode }) {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => "light" as Theme);
+  const theme = useSyncExternalStore(subscribe, getTheme, () => "dark" as Theme);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  function toggleTheme() {
-    window.localStorage.setItem("theme", theme === "light" ? "dark" : "light");
+  function setTheme(next: Theme) {
+    window.localStorage.setItem("theme", next);
     window.dispatchEvent(new Event(eventName));
   }
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
+  function toggleTheme() {
+    setTheme(theme === "light" ? "dark" : "light");
+  }
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme() {

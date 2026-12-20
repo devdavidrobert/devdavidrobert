@@ -1,31 +1,34 @@
-// Email handling via Next.js API route
-
 interface EmailParams {
   from_name: string;
   reply_to: string;
   message: string;
+  website?: string;
 }
 
 export const sendEmail = async (params: EmailParams) => {
   try {
-    const response = await fetch('/api/contact', {
-      method: 'POST',
+    const response = await fetch("/api/contact", {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json'
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify(params)
+      body: JSON.stringify(params),
     });
 
+    const payload = await response.json().catch(() => ({}));
+
     if (response.ok) {
-      const data = await response.json();
-      return { success: true, data };
-    } else {
-      const errorData = await response.json();
-      console.error('API error:', errorData);
-      return { success: false, error: errorData.error || 'Failed to send email. Please try again.' };
+      return { success: true };
     }
-  } catch (error) {
-    console.error('Error sending email:', error);
-    return { success: false, error: 'Failed to send email. Please try again later.' };
+
+    return {
+      success: false,
+      error: payload.error || "Failed to send email. Please try again.",
+    };
+  } catch {
+    return {
+      success: false,
+      error: "Failed to send email. Please try again later.",
+    };
   }
 };

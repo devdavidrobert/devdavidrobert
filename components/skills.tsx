@@ -21,9 +21,9 @@ const practices = [
   },
   {
     title: "Analyze sales performance",
-    description: "Use spreadsheets and reporting tools to compile sales data, monitor trends and support forecasting.",
-    evidence: "Sales Analyst experience",
-    href: "/experience",
+    description: "Compile sales data, monitor target-vs-actual variance, channel mix, and trends to support commercial decisions.",
+    evidence: "Interactive sample dashboard",
+    href: "/data-work",
   },
 ];
 
