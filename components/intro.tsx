@@ -1,103 +1,28 @@
-"use client";
-
 import Image from "next/image";
-import React from "react";
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { BsArrowRight, BsLinkedin } from "react-icons/bs";
-import { FaGithubSquare } from "react-icons/fa";
+import gryntor from "@/assets/images/gryntor.png";
 
 export default function Intro() {
   return (
-    <section
-      id="home"
-      className="mb-28 max-w-[50rem] w-full text-center sm:mb-0 scroll-mt-[100rem] px-4 sm:px-8 md:px-12"
-    >
-      <div className="flex items-center justify-center">
-        <div className="relative">
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              type: "tween",
-              duration: 0.2,
-            }}
-          >
-            <Image
-              src="/images/david-robert.jpg"
-              alt="David Robert portrait - developer and Christian music artist"
-              width="192"
-              height="192"
-              quality="95"
-              priority={true}
-              className="h-24 w-24 rounded-full object-cover border-[0.35rem] border-white shadow-xl"
-            />
-          </motion.div>
-
-          <motion.span
-            className="absolute bottom-0 right-0 text-4xl"
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              type: "spring",
-              stiffness: 125,
-              delay: 0.1,
-              duration: 0.7,
-            }}
-          >
-            👋
-          </motion.span>
+    <section className="hero" data-analytics-section="Introduction" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="eyebrow"><span className="status-dot" /> David Robert · Nairobi, Kenya</p>
+        <h1 id="hero-title">Digital products and data insights for growing teams.</h1>
+        <p className="hero-description">
+          I build responsive web experiences and turn sales data into clear, useful insights for employers and clients.
+        </p>
+        <div className="hero-actions">
+          <Link className="button-primary" href="/projects">Explore my work <span aria-hidden="true">↗</span></Link>
+          <Link className="button-secondary" href="/contact">Get in touch <span aria-hidden="true">→</span></Link>
         </div>
       </div>
-
-      <motion.h1
-        className="mb-10 mt-4 px-2 sm:px-4 text-xl sm:text-2xl md:text-3xl lg:text-4xl font-medium !leading-[1.5] font-display"
-        initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        <span className="font-bold">Hello, I'm David Robert.</span> I'm a{" "}
-        <span className="font-bold">Christian music artist</span> 🎶 and{" "}
-        <span className="font-bold">software developer</span> from Nairobi, Kenya.
-        <br className="hidden sm:block" />
-        I create uplifting worship music that draws hearts closer to Jesus, while building{" "}
-        <span className="italic">modern web apps & sites</span>. My focus is{" "}
-        <span className="underline">React (Next.js)</span>, TypeScript, and full-stack development.
-      </motion.h1>
-
-      <motion.div
-        className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 px-2 sm:px-4 text-base sm:text-lg font-medium flex-wrap"
-        initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          delay: 0.1,
-        }}
-      >
-        <Link
-          href="/contact"
-          className="group bg-primary-600 text-white px-5 sm:px-7 py-2 sm:py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-primary-700 active:scale-105 transition w-full sm:w-auto justify-center mb-2 sm:mb-0"
-        >
-          Contact me here{" "}
-          <BsArrowRight className="opacity-70 group-hover:translate-x-1 transition" />
-        </Link>
-
-        <a
-          className="bg-white p-4 text-gray-700 hover:text-gray-950 flex items-center gap-2 rounded-full focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
-          href="https://www.linkedin.com/in/david-robert-ny/"  // ← update if your real LinkedIn is different
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <BsLinkedin />
-        </a>
-
-        <a
-          className="bg-white p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
-          href="https://github.com/devdavidrobert"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <FaGithubSquare />
-        </a>
-      </motion.div>
+      <figure className="hero-figure">
+        <div className="figure-label"><span>Selected work</span><span>01 / 03</span></div>
+        <div className="hero-image">
+          <Image src={gryntor} alt="Gryntor Technologies website showing its homepage" priority sizes="(max-width: 800px) 90vw, 42vw" />
+        </div>
+        <figcaption><span>Gryntor Technologies</span><span>Corporate website</span></figcaption>
+      </figure>
     </section>
   );
 }

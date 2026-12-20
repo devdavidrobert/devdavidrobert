@@ -255,7 +255,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         audio.play().catch(e => console.error('Error replaying track:', e));
       } else {
         // Play next track
-        nextTrack();
+        dispatch({ type: "PLAY_NEXT" });
       }
     };
 

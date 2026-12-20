@@ -1,70 +1,48 @@
 "use client";
 
-import React, { useEffect, useState, createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
-
-type ThemeContextProviderProps = {
-  children: React.ReactNode;
-};
-
-type ThemeContextType = {
-  theme: Theme;
-  toggleTheme: () => void;
-};
+type ThemeContextType = { theme: Theme; toggleTheme: () => void };
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
+const eventName = "portfolio-theme-change";
 
-export default function ThemeContextProvider({
-  children,
-}: ThemeContextProviderProps) {
-  const [theme, setTheme] = useState<Theme>("light");
-
-  const toggleTheme = () => {
-    if (theme === "light") {
-      setTheme("dark");
-      window.localStorage.setItem("theme", "dark");
-      document.documentElement.classList.add("dark");
-    } else {
-      setTheme("light");
-      window.localStorage.setItem("theme", "light");
-      document.documentElement.classList.remove("dark");
-    }
+function subscribe(callback: () => void) {
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  window.addEventListener("storage", callback);
+  window.addEventListener(eventName, callback);
+  media.addEventListener("change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(eventName, callback);
+    media.removeEventListener("change", callback);
   };
+}
+
+function getTheme(): Theme {
+  const saved = window.localStorage.getItem("theme");
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+export default function ThemeContextProvider({ children }: { children: React.ReactNode }) {
+  const theme = useSyncExternalStore(subscribe, getTheme, () => "light" as Theme);
 
   useEffect(() => {
-    const localTheme = window.localStorage.getItem("theme") as Theme | null;
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
-    if (localTheme) {
-      setTheme(localTheme);
+  function toggleTheme() {
+    window.localStorage.setItem("theme", theme === "light" ? "dark" : "light");
+    window.dispatchEvent(new Event(eventName));
+  }
 
-      if (localTheme === "dark") {
-        document.documentElement.classList.add("dark");
-      }
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      setTheme("dark");
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
-
-  return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        toggleTheme,
-      }}
-    >
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {
   const context = useContext(ThemeContext);
-
-  if (context === null) {
-    throw new Error("useTheme must be used within a ThemeContextProvider");
-  }
-
+  if (!context) throw new Error("useTheme must be used within ThemeContextProvider");
   return context;
 }

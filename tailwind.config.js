@@ -1,32 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx}",
-    "./pages/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./app/**/*.{js,ts,jsx,tsx}", "./components/**/*.{js,ts,jsx,tsx}", "./context/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Custom colors
         primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-          950: '#082f49',
+          50: "#effaf6", 100: "#d8f2e9", 200: "#afe4d4", 300: "#88d4c2",
+          400: "#55b7a4", 500: "#278d7d", 600: "#196b61", 700: "#185c57",
+          800: "#174b48", 900: "#163c3a", 950: "#102824",
         },
       },
       fontFamily: {
-        sans: ['Proxima Nova', 'system-ui', 'sans-serif'],
-        serif: ['Lyon Text', 'AGaramond Pro', 'Georgia', 'serif'],
-        display: ['Lyon Display', 'Proxima Nova', 'system-ui', 'sans-serif'],
+        sans: ["system-ui", "sans-serif"],
+        serif: ["Georgia", "Times New Roman", "serif"],
+        display: ["Georgia", "Times New Roman", "serif"],
       },
     },
   },

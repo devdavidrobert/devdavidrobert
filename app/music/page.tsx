@@ -557,6 +557,7 @@ export default function MusicPage() {
       {musicAlbumsJsonLd.map((album, index) => (
         <Script
           key={index}
+          id={"music-album-" + index}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(album),

@@ -3,23 +3,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Explore David Robert's portfolio of projects including enterprise websites, web applications, data analytics dashboards, and software solutions built with React, Next.js, TypeScript, and Python.",
-  alternates: {
-    canonical: "https://www.devdavidrobert.com/projects",
-  },
-  openGraph: {
-    title: "Projects | David Robert Portfolio",
-    description: "Explore David Robert's portfolio of projects including enterprise websites, web applications, data analytics dashboards, and software solutions built with React, Next.js, TypeScript, and Python.",
-    url: "https://www.devdavidrobert.com/projects",
-    type: "website",
-  },
+  description: "Case studies of David Robert's web development projects, from corporate websites to interactive applications.",
+  alternates: { canonical: "/projects" },
+  openGraph: { title: "Projects | David Robert", url: "/projects" },
 };
 
 export default function ProjectsPage() {
-  return (
-    <main className="flex flex-col items-center px-4 sm:px-6 md:px-8 w-full overflow-hidden pt-10">
-      <Projects />
-    </main>
-  );
+  return <main><Projects /></main>;
 }
-

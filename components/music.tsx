@@ -165,7 +165,7 @@ const shadowsToLightTracks: Track[] = [
     artist: "David Robert",
     album: "From Shadows to Light",
     coverImage: "/From Shadows to Light/cover.jpg",
-    summary: "An elder's reflection on a lifetime of battles with doubt and hardship, anchoring in God's unchanging love. A vision of heaven's hope closes the journey.",
+    summary: "An elder's reflection on a lifetime of battles with doubt and hardship, anchoring in God&apos;s unchanging love. A vision of heaven's hope closes the journey.",
     bibleGrounding: "Hebrews 6:19, Revelation 21:4",
     styling: "Hymn-like gospel with choir backups and piano",
     persona: "A wise elder imparting legacy wisdom",
@@ -749,7 +749,7 @@ export default function Music() {
       >
         <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-serif mb-4">
           Beyond software development and data analysis, I express my faith through music. Songs
-          inspired by biblical truths and stories of hope, redemption, and God's unchanging love.
+          inspired by biblical truths and stories of hope, redemption, and God&apos;s unchanging love.
         </p>
         <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-serif">
           As a pianist, bassist, and producer, I create original worship music using Logic Pro and MainStage,
