@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -20,16 +20,18 @@ const fraunces = Fraunces({
   axes: ["opsz", "SOFT"],
 });
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  weight: ["400", "500", "600"],
 });
 
 const siteUrl = "https://www.devdavidrobert.com";
@@ -71,8 +73,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#071417" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f1e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#060e11" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f3ed" },
   ],
 };
 
@@ -103,7 +105,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body>
@@ -133,9 +135,9 @@ export default function RootLayout({
                     position="bottom-center"
                     toastOptions={{
                       style: {
-                        borderRadius: "0.5rem",
+                        borderRadius: "0.75rem",
                         border: "1px solid var(--line-strong)",
-                        background: "var(--surface)",
+                        background: "var(--surface-elevated)",
                         color: "var(--ink)",
                         fontSize: "0.88rem",
                       },

@@ -1,9 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { BsPauseFill, BsPlayFill } from "react-icons/bs";
-import HeroWaveform from "./hero-waveform";
+import { useEffect, useState } from "react";
+import { BsChevronDown, BsChevronUp, BsPauseFill, BsPlayFill, BsVolumeMute, BsVolumeUp } from "react-icons/bs";
+import type { HorizonMood, PrismMode } from "./three/hero-prism-scene";
 import { triggerCommandPalette } from "./command-palette";
 import { useLocale } from "@/context/locale-context";
 import { useTheme } from "@/context/theme-context";
@@ -14,26 +16,76 @@ import { caseStudies } from "@/lib/case-studies";
 import { albums, shadowsToLightTracks } from "@/lib/music";
 import { getVerseOfTheDay } from "@/lib/now";
 
+const HeroPrismScene = dynamic(() => import("./three/hero-prism-scene"), {
+  ssr: false,
+  loading: () => (
+    <div
+      className="hero-canvas-layer"
+      style={{
+        background:
+          "radial-gradient(ellipse 60% 55% at 68% 46%, rgba(240,163,82,0.18), transparent 68%), radial-gradient(ellipse 50% 45% at 50% 60%, rgba(99,199,180,0.12), transparent 70%)",
+      }}
+      aria-hidden="true"
+    />
+  ),
+});
+
 const miniPeakBars = [34, 48, 42, 58, 52, 66, 61, 78, 72, 85, 89, 100];
+
+const marqueeItems = [
+  "Software Engineering",
+  "Interactive 3D",
+  "Sales Operations",
+  "Browser SQL Lab",
+  "Worship Music",
+  "English & Kiswahili",
+  "Nairobi, Kenya",
+];
 
 export default function HomeBento() {
   const { locale, toggleLocale } = useLocale();
   const { theme, toggleTheme } = useTheme();
   const { state, playTrack, togglePlayPause } = useMusic();
 
+  const [prismMode, setPrismMode] = useState<PrismMode>("sculpture");
+  const [mood, setMood] = useState<HorizonMood>("night");
+  const [dockCollapsed, setDockCollapsed] = useState(false);
+  const [chimeOn, setChimeOn] = useState(true);
+
   const t = copy[locale];
   const hero = t.hero;
   const bento = t.bento;
   const featuredAlbum = albums.find((a) => a.id === "from-shadows-to-light") ?? albums[1];
   const primaryProject = projectsData[0];
-  const secondProject = projectsData[3]; // KBBL Bilingual Video Platform — showcases Nairobi/SW identity
+  const secondProject = projectsData[3];
+  const thirdProject = projectsData[6]; // KICCHI CARE
   const verse = getVerseOfTheDay();
 
   const primaryStudy = caseStudies[primaryProject.title];
   const secondStudy = caseStudies[secondProject.title];
+  const thirdStudy = caseStudies[thirdProject.title];
 
   const isAlbumPlaying =
     state.isPlaying && state.currentTrack?.album === featuredAlbum.title;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey
+      ) {
+        return;
+      }
+      if (e.key.toLowerCase() === "h") {
+        setDockCollapsed((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const handlePlayAlbum = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -41,47 +93,20 @@ export default function HomeBento() {
       togglePlayPause();
     } else {
       playTrack(shadowsToLightTracks[0]);
+      setPrismMode("sound");
     }
   };
 
   return (
     <main className="home-page">
-      {/* Studio Utility Strip — lives below the clean 3-zone header */}
-      <div className="studio-controls-bar" aria-label="Studio preferences">
-        <span>{hero.eyebrow}</span>
-        <div className="studio-controls-group">
-          <button
-            type="button"
-            className="control-btn"
-            onClick={toggleLocale}
-            aria-label="Toggle language between English and Kiswahili"
-          >
-            {locale === "en" ? "EN / SW" : "SW / EN"}
-          </button>
-          <button
-            type="button"
-            className="control-btn"
-            onClick={toggleTheme}
-            aria-label="Toggle between Night Studio and Dawn mode"
-          >
-            {theme === "dark" ? "Dawn mode" : "Night studio"}
-          </button>
-          <button
-            type="button"
-            className="control-btn"
-            onClick={triggerCommandPalette}
-            aria-label="Open command palette"
-          >
-            <span>{t.nav.commandHint}</span>
-            <span className="control-kbd">⌘K</span>
-          </button>
-        </div>
-      </div>
+      {/* Full-Viewport Interactive 3D Hero Stage */}
+      <section className="hero-stage" aria-labelledby="hero-title">
+        <HeroPrismScene mode={prismMode} mood={mood} soundChimeEnabled={chimeOn} />
+        <div className="hero-vignette" aria-hidden="true" />
 
-      {/* Hero: Fraunces display type + dual-meaning sales chart / sound waveform */}
-      <section className="hero-section" aria-labelledby="hero-title">
-        <div className="hero-grid">
-          <div>
+        <div className="hero-overlay">
+          <div className="hero-copy">
+            <p className="hero-kicker">{hero.eyebrow}</p>
             <h1 id="hero-title" className="hero-title">
               {hero.title}
             </h1>
@@ -94,13 +119,162 @@ export default function HomeBento() {
                 {hero.secondaryCta}
               </Link>
             </div>
+            <p className="hero-scene-hint">
+              {locale === "sw"
+                ? "Buruta kuzungusha sanamu ya 3D · Bonyeza H kuficha vidhibiti"
+                : "Drag anywhere to orbit the 3D sculpture · Press H to hide controls"}
+            </p>
           </div>
+        </div>
 
-          <HeroWaveform />
+        {/* Collapsible Bottom Control Dock (zero viewport clutter) */}
+        <div className="prism-dock-wrap">
+          <button
+            type="button"
+            className="prism-dock-toggle"
+            onClick={() => setDockCollapsed((prev) => !prev)}
+            aria-expanded={!dockCollapsed}
+          >
+            {dockCollapsed ? <BsChevronUp aria-hidden="true" /> : <BsChevronDown aria-hidden="true" />}
+            <span>{dockCollapsed ? "Show Controls" : "Hide Controls"}</span>
+          </button>
+
+          <div
+            className={`prism-dock${dockCollapsed ? " is-collapsed" : ""}`}
+            role="toolbar"
+            aria-label="3D sculpture controls"
+          >
+            <div className="dock-group" role="group" aria-label="Sculpture mode">
+              <button
+                type="button"
+                className={`dock-btn${prismMode === "sculpture" ? " is-active" : ""}`}
+                onClick={() => setPrismMode("sculpture")}
+                aria-pressed={prismMode === "sculpture"}
+              >
+                {locale === "sw" ? "Sanamu" : "Sculpture"}
+              </button>
+              <button
+                type="button"
+                className={`dock-btn${prismMode === "data" ? " is-active" : ""}`}
+                onClick={() => setPrismMode("data")}
+                aria-pressed={prismMode === "data"}
+              >
+                {locale === "sw" ? "Mauzo" : "Sales Data"}
+              </button>
+              <button
+                type="button"
+                className={`dock-btn is-warm${prismMode === "sound" ? " is-active" : ""}`}
+                onClick={() => setPrismMode("sound")}
+                aria-pressed={prismMode === "sound"}
+              >
+                {locale === "sw" ? "Sauti" : "Sound Wave"}
+              </button>
+            </div>
+
+            <div className="dock-divider" aria-hidden="true" />
+
+            <div className="dock-group" role="group" aria-label="Lighting mood">
+              {(["night", "twilight", "dawn"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className={`dock-btn${mood === m ? " is-active" : ""}`}
+                  onClick={() => setMood(m)}
+                  aria-pressed={mood === m}
+                >
+                  {m === "night" ? "Night" : m === "twilight" ? "Twilight" : "Dawn"}
+                </button>
+              ))}
+            </div>
+
+            <div className="dock-divider" aria-hidden="true" />
+
+            <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
+              <button
+                type="button"
+                className={`dock-action${isAlbumPlaying ? " is-active" : ""}`}
+                onClick={handlePlayAlbum}
+              >
+                {isAlbumPlaying ? <BsPauseFill aria-hidden="true" /> : <BsPlayFill aria-hidden="true" />}
+                <span>{isAlbumPlaying ? hero.pauseSample : hero.playSample}</span>
+              </button>
+              <button
+                type="button"
+                className="dock-action"
+                onClick={() => setChimeOn((prev) => !prev)}
+                aria-pressed={chimeOn}
+                aria-label={chimeOn ? "Mute chord chimes" : "Enable chord chimes"}
+                title={chimeOn ? "Chime on" : "Chime muted"}
+              >
+                {chimeOn ? <BsVolumeUp aria-hidden="true" /> : <BsVolumeMute aria-hidden="true" />}
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Bento Grid */}
+      {/* Editorial Marquee Divider */}
+      <div className="marquee-strip" aria-hidden="true">
+        <div className="marquee-track">
+          {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, idx) => (
+            <span key={`${item}-${idx}`}>
+              {item}
+              <span className="marquee-sep"> · </span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 4-Column Proof Strip */}
+      <section className="proof-strip" aria-label="Studio snapshot">
+        <div className="proof-item">
+          <p className="proof-num">07</p>
+          <p className="proof-label">
+            {locale === "sw" ? "Tovuti na miradi iliyokamilika" : "Shipped web platforms & case studies"}
+          </p>
+        </div>
+        <div className="proof-item">
+          <p className="proof-num">192</p>
+          <p className="proof-label">
+            {locale === "sw" ? "Safu za data kwenye maabara ya SQL" : "Interactive rows in the live SQL lab"}
+          </p>
+        </div>
+        <div className="proof-item">
+          <p className="proof-num">20</p>
+          <p className="proof-label">
+            {locale === "sw" ? "Nyimbo za ibada kwenye albamu mbili" : "Original worship tracks across two albums"}
+          </p>
+        </div>
+        <div className="proof-item">
+          <p className="proof-num">EN / SW</p>
+          <p className="proof-label">
+            {locale === "sw" ? "Kamilifu kwa Kiingereza na Kiswahili" : "Bilingual English & Kiswahili experience"}
+          </p>
+        </div>
+      </section>
+
+      {/* Quiet Studio Preference Strip */}
+      <div className="home-prefs-bar" aria-label="Studio preferences">
+        <span>
+          {locale === "sw"
+            ? "Chagua lugha, mandhari ya mwanga, au ruka haraka popote."
+            : "Switch language, lighting theme, or jump straight to any project, query, or track."}
+        </span>
+        <div className="studio-controls-group">
+          <button type="button" className="control-btn" onClick={toggleLocale}>
+            {locale === "en" ? "Kiswahili (SW)" : "English (EN)"}
+          </button>
+          <button type="button" className="control-btn" onClick={toggleTheme}>
+            {theme === "dark" ? "Morning paper" : "Night studio"}
+          </button>
+          <button type="button" className="control-btn" onClick={triggerCommandPalette}>
+            <span>{t.nav.commandHint}</span>
+            <span className="control-kbd">⌘K</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Curated Bento Showcase */}
       <section className="bento-section" aria-labelledby="bento-heading">
         <div className="section-top">
           <div>
@@ -113,11 +287,8 @@ export default function HomeBento() {
         </div>
 
         <div className="bento-grid">
-          {/* Case Study 1 — Large featured bento tile */}
-          <Link
-            href={`/projects/${primaryStudy.slug}`}
-            className="bento-card bento-span-7"
-          >
+          {/* Case Study 01 — Featured 7-col tile */}
+          <Link href={`/projects/${primaryStudy.slug}`} className="bento-card bento-span-7">
             <div>
               <div className="bento-meta">
                 <span>{bento.caseStudyLabel} 01</span>
@@ -139,19 +310,21 @@ export default function HomeBento() {
               />
             </div>
             <div className="bento-footer">
-              <span style={{ fontFamily: "var(--mono)", fontSize: "0.76rem", color: "var(--muted)" }}>
-                {primaryProject.tags.join(" · ")}
-              </span>
+              <span className="bento-stack">{primaryProject.tags.join(" · ")}</span>
               <span className="text-link">{bento.viewCaseStudy} →</span>
             </div>
           </Link>
 
-          {/* Interactive SQL Lab Card */}
+          {/* Interactive SQL Lab & 3D Skyline Card */}
           <Link href="/data-work" className="bento-card bento-span-5">
             <div>
               <p className="eyebrow">{bento.labKicker}</p>
               <h3 className="bento-title">{bento.labTitle}</h3>
-              <p className="bento-body">{bento.labBody}</p>
+              <p className="bento-body">
+                {locale === "sw"
+                  ? "Endesha maswali ya SQL moja kwa moja kwenye kivinjari na uchunguze mji wa mauzo ya 3D."
+                  : "Run live SQL queries in the browser, explore KPI variance dashboards, and orbit the 3D regional sales skyline."}
+              </p>
             </div>
 
             <div>
@@ -164,26 +337,13 @@ export default function HomeBento() {
                   />
                 ))}
               </div>
-              <p
-                style={{
-                  marginTop: "0.85rem",
-                  fontFamily: "var(--mono)",
-                  fontSize: "0.76rem",
-                  color: "var(--muted)",
-                  padding: "0.65rem 0.85rem",
-                  borderRadius: "0.5rem",
-                  background: "var(--paper)",
-                  border: "1px solid var(--line)",
-                }}
-              >
+              <p className="sql-preview-box">
                 SELECT region, SUM(actual_kes_k) FROM sales GROUP BY region;
               </p>
             </div>
 
             <div className="bento-footer">
-              <span style={{ fontFamily: "var(--mono)", fontSize: "0.76rem", color: "var(--muted)" }}>
-                192 rows · KES
-              </span>
+              <span className="bento-stack">SQL · 3D Skyline · KES</span>
               <span className="text-link">{bento.labCta} →</span>
             </div>
           </Link>
@@ -194,9 +354,9 @@ export default function HomeBento() {
               <div className="album-spotlight-cover">
                 <Image
                   src="/images/cover-shadows-to-light.jpg"
-                  alt="From Shadows to Light dawn artwork"
+                  alt="From Shadows to Light album artwork"
                   fill
-                  sizes="120px"
+                  sizes="148px"
                 />
               </div>
               <div>
@@ -220,9 +380,7 @@ export default function HomeBento() {
                   {bento.musicOpen} →
                 </Link>
               </div>
-              <span style={{ fontFamily: "var(--mono)", fontSize: "0.76rem", color: "var(--muted)" }}>
-                10 tracks · Piano &amp; Worship
-              </span>
+              <span className="bento-stack">10 tracks · 3D Vinyl Stage</span>
             </div>
           </div>
 
@@ -233,23 +391,18 @@ export default function HomeBento() {
               <blockquote className="verse-quote">
                 “{locale === "sw" ? verse.textSw : verse.text}”
               </blockquote>
-              <p style={{ fontFamily: "var(--mono)", fontSize: "0.78rem", color: "var(--muted)" }}>
-                {verse.reference}
-              </p>
+              <p className="bento-stack">{verse.reference}</p>
             </div>
             <div className="bento-footer">
-              <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>{verse.trackTitle}</span>
+              <span style={{ fontSize: "0.82rem", color: "var(--muted)" }}>{verse.trackTitle}</span>
               <Link href={`/music/${verse.albumId}`} className="text-link">
                 Listen →
               </Link>
             </div>
           </div>
 
-          {/* Case Study 2 — KBBL Bilingual Platform */}
-          <Link
-            href={`/projects/${secondStudy.slug}`}
-            className="bento-card bento-span-6"
-          >
+          {/* Case Study 02 — KBBL Bilingual Video Platform */}
+          <Link href={`/projects/${secondStudy.slug}`} className="bento-card bento-span-6">
             <div>
               <div className="bento-meta">
                 <span>{bento.caseStudyLabel} 02</span>
@@ -268,9 +421,7 @@ export default function HomeBento() {
               />
             </div>
             <div className="bento-footer">
-              <span style={{ fontFamily: "var(--mono)", fontSize: "0.76rem", color: "var(--muted)" }}>
-                {secondProject.tags.join(" · ")}
-              </span>
+              <span className="bento-stack">{secondProject.tags.join(" · ")}</span>
               <span className="text-link">{bento.viewCaseStudy} →</span>
             </div>
           </Link>
@@ -284,9 +435,7 @@ export default function HomeBento() {
                   {bento.nowTitle}
                 </Link>
               </h3>
-              <p className="bento-body">
-                {bento.notesBody}
-              </p>
+              <p className="bento-body">{bento.notesBody}</p>
             </div>
             <Link href="/now" className="bento-media" aria-label={bento.nowCta}>
               <Image
@@ -305,6 +454,42 @@ export default function HomeBento() {
               </Link>
             </div>
           </article>
+
+          {/* Full-width Editorial Spotlight — KICCHI CARE */}
+          <Link href={`/projects/${thirdStudy.slug}`} className="bento-card bento-span-12">
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                gap: "1.75rem",
+                alignItems: "center",
+              }}
+            >
+              <div>
+                <div className="bento-meta">
+                  <span>{bento.caseStudyLabel} 03</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{thirdStudy.role}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Safeguarding-First Web</span>
+                </div>
+                <h3 className="bento-title">{thirdProject.title}</h3>
+                <p className="bento-body">{thirdProject.description}</p>
+              </div>
+              <div className="bento-media" style={{ aspectRatio: "16 / 9" }}>
+                <Image
+                  src={thirdProject.imageUrl}
+                  alt={`${thirdProject.title} preview`}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 45vw"
+                />
+              </div>
+            </div>
+            <div className="bento-footer">
+              <span className="bento-stack">{thirdProject.tags.join(" · ")}</span>
+              <span className="text-link">{bento.viewCaseStudy} →</span>
+            </div>
+          </Link>
         </div>
       </section>
     </main>

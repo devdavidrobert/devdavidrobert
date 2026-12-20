@@ -1,7 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { BsChevronDown, BsChevronUp, BsPauseFill, BsPlayFill, BsPlus } from "react-icons/bs";
 import AlbumWaveform from "./album-waveform";
@@ -9,6 +9,11 @@ import { useMusic, type Track } from "@/context/music-context";
 import { useLocale } from "@/context/locale-context";
 import { shepifyYouTubeUrl, type Album } from "@/lib/music";
 import { copy } from "@/lib/i18n";
+
+const MusicVinyl3D = dynamic(() => import("./three/music-vinyl-3d"), {
+  ssr: false,
+  loading: () => <div className="vinyl-stage" aria-hidden="true" />,
+});
 
 function TrackRow({ track, index }: { track: Track; index: number }) {
   const [expanded, setExpanded] = useState(index === 0);
@@ -126,10 +131,7 @@ export default function AlbumPageView({ album }: { album: Album }) {
         ← {t.backToMusic}
       </Link>
 
-      <div className="album-header" style={{ marginTop: "2rem" }}>
-        <div className="album-cover">
-          <Image src={coverSrc} alt={`${album.title} album cover`} fill sizes="200px" priority />
-        </div>
+      <section className="music-hero-3d" style={{ marginTop: "1.75rem" }}>
         <div>
           <p className="album-meta">
             {album.year} · {album.tracks.length} {t.tracksLabel} · {album.genre}
@@ -159,7 +161,8 @@ export default function AlbumPageView({ album }: { album: Album }) {
             </a>
           </div>
         </div>
-      </div>
+        <MusicVinyl3D coverImage={coverSrc} albumTitle={album.title} />
+      </section>
 
       <AlbumWaveform albumTitle={album.title} />
 

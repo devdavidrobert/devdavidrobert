@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { BsPauseFill, BsPlayFill, BsPlus } from "react-icons/bs";
@@ -7,6 +8,11 @@ import { useMusic } from "@/context/music-context";
 import { useLocale } from "@/context/locale-context";
 import { albums, shepifyYouTubeUrl, type Album } from "@/lib/music";
 import { copy } from "@/lib/i18n";
+
+const MusicVinyl3D = dynamic(() => import("./three/music-vinyl-3d"), {
+  ssr: false,
+  loading: () => <div className="vinyl-stage" aria-hidden="true" />,
+});
 
 function coverForAlbum(album: Album): string {
   if (album.id === "from-shadows-to-light") return "/images/cover-shadows-to-light.jpg";
@@ -19,13 +25,44 @@ export default function Music() {
   const { locale } = useLocale();
   const t = copy[locale].music;
 
+  const activeCover =
+    state.currentTrack?.album === "Peace of God"
+      ? "/images/cover-peace-of-god.jpg"
+      : "/images/cover-shadows-to-light.jpg";
+
+  const activeTitle = state.currentTrack?.album ?? "From Shadows to Light";
+
   return (
     <div className="music-page">
-      <div className="page-intro">
-        <p className="eyebrow eyebrow-warm">{t.eyebrow}</p>
-        <h1 className="page-heading">{t.heading}</h1>
-        <p>{t.intro}</p>
-      </div>
+      {/* 3D Vinyl Turntable Hero */}
+      <section className="music-hero-3d" aria-label="Discography showcase">
+        <div className="page-intro" style={{ marginBottom: 0 }}>
+          <p className="eyebrow eyebrow-warm">{t.eyebrow}</p>
+          <h1 className="page-heading">{t.heading}</h1>
+          <p>{t.intro}</p>
+          <div className="hero-actions" style={{ marginTop: "1.5rem" }}>
+            <button
+              type="button"
+              className="button-primary button-warm"
+              onClick={() => {
+                if (state.isPlaying) {
+                  togglePlayPause();
+                } else {
+                  playTrack(albums[1].tracks[0]);
+                  albums[1].tracks.slice(1).forEach((tr) => addToQueue(tr));
+                }
+              }}
+            >
+              {state.isPlaying ? <BsPauseFill aria-hidden="true" /> : <BsPlayFill aria-hidden="true" />}
+              <span>{state.isPlaying ? "Pause playback" : t.playAlbum}</span>
+            </button>
+            <a className="button-secondary" href={shepifyYouTubeUrl} target="_blank" rel="noopener noreferrer">
+              Shepify YouTube ↗
+            </a>
+          </div>
+        </div>
+        <MusicVinyl3D coverImage={activeCover} albumTitle={activeTitle} />
+      </section>
 
       <aside className="music-disclosure" aria-label={t.disclosureTitle}>
         <strong>{t.disclosureTitle}:</strong> {t.disclosureBody}{" "}
@@ -54,7 +91,7 @@ export default function Music() {
                   position: "relative",
                   width: "100%",
                   aspectRatio: "1 / 1",
-                  borderRadius: "0.75rem",
+                  borderRadius: "0.85rem",
                   overflow: "hidden",
                   border: "1px solid var(--line)",
                   display: "block",
@@ -64,7 +101,7 @@ export default function Music() {
                   src={coverForAlbum(album)}
                   alt={`${album.title} artwork`}
                   fill
-                  sizes="160px"
+                  sizes="180px"
                   style={{ objectFit: "cover" }}
                 />
               </Link>
@@ -77,7 +114,7 @@ export default function Music() {
                     {album.title}
                   </Link>
                 </h2>
-                <p style={{ color: "var(--muted)", fontSize: "0.92rem", lineHeight: 1.55 }}>
+                <p style={{ color: "var(--muted)", fontSize: "0.92rem", lineHeight: 1.55, margin: 0 }}>
                   {album.subtitle}
                 </p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem", marginTop: "0.5rem" }}>
@@ -85,7 +122,7 @@ export default function Music() {
                     type="button"
                     onClick={handlePlay}
                     className={`button-primary${isAlbumPlaying ? " button-warm" : ""}`}
-                    style={{ padding: "0.55rem 1rem", minHeight: "2.45rem", fontSize: "0.85rem" }}
+                    style={{ padding: "0.5rem 1rem", minHeight: "2.35rem", fontSize: "0.84rem" }}
                   >
                     {isAlbumPlaying ? <BsPauseFill aria-hidden="true" /> : <BsPlayFill aria-hidden="true" />}
                     <span>{isAlbumPlaying ? "Pause" : t.playAlbum}</span>
@@ -94,7 +131,7 @@ export default function Music() {
                     type="button"
                     onClick={() => album.tracks.forEach((tr) => addToQueue(tr))}
                     className="button-secondary"
-                    style={{ padding: "0.55rem 0.9rem", minHeight: "2.45rem", fontSize: "0.85rem" }}
+                    style={{ padding: "0.5rem 0.9rem", minHeight: "2.35rem", fontSize: "0.84rem" }}
                     aria-label={`${t.queueAlbum} ${album.title}`}
                   >
                     <BsPlus aria-hidden="true" />
@@ -110,7 +147,6 @@ export default function Music() {
         })}
       </div>
 
-      {/* Quick highlight tracklist for From Shadows to Light */}
       <section aria-labelledby="featured-tracklist-heading">
         <div className="section-top">
           <div>

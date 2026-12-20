@@ -1,10 +1,20 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import SalesDashboard from "./sales-dashboard";
 import { runSalesSql, sqlPresets } from "@/lib/sql-engine";
 import { useLocale } from "@/context/locale-context";
 import { copy } from "@/lib/i18n";
+
+const SalesCity3D = dynamic(() => import("./three/sales-city-3d"), {
+  ssr: false,
+  loading: () => (
+    <div className="skyline-stage" style={{ display: "grid", placeItems: "center", color: "var(--muted)" }}>
+      <span>Loading 3D sales skyline…</span>
+    </div>
+  ),
+});
 
 function formatNumber(val: string | number): string {
   if (typeof val === "number") {
@@ -17,7 +27,7 @@ export default function SqlLab() {
   const { locale } = useLocale();
   const t = copy[locale].lab;
 
-  const [tab, setTab] = useState<"sql" | "dashboard">("sql");
+  const [tab, setTab] = useState<"sql" | "skyline" | "dashboard">("sql");
   const [activePreset, setActivePreset] = useState(sqlPresets[0].id);
   const [queryText, setQueryText] = useState(sqlPresets[0].sql);
   const [executedQuery, setExecutedQuery] = useState(sqlPresets[0].sql);
@@ -26,7 +36,6 @@ export default function SqlLab() {
 
   const activePresetMeta = sqlPresets.find((p) => p.id === activePreset);
 
-  // Detect label column and numeric value columns for automatic SVG charting
   const chartSpec = useMemo(() => {
     if (result.error || result.rows.length === 0 || result.columns.length < 2) return null;
     const labelCol = result.columns.find((c) => typeof result.rows[0][c] === "string");
@@ -81,58 +90,71 @@ export default function SqlLab() {
     URL.revokeObjectURL(url);
   };
 
+  const renderTabBar = () => (
+    <div className="segmented-bar" role="tablist" aria-label="Data lab views" style={{ marginBottom: "2rem" }}>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={tab === "sql"}
+        className={`segmented-btn${tab === "sql" ? " is-active" : ""}`}
+        onClick={() => setTab("sql")}
+      >
+        {t.tabSql}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={tab === "skyline"}
+        className={`segmented-btn${tab === "skyline" ? " is-active" : ""}`}
+        onClick={() => setTab("skyline")}
+      >
+        3D Skyline
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={tab === "dashboard"}
+        className={`segmented-btn${tab === "dashboard" ? " is-active" : ""}`}
+        onClick={() => setTab("dashboard")}
+      >
+        {t.tabDashboard}
+      </button>
+    </div>
+  );
+
   if (tab === "dashboard") {
     return (
       <div>
         <div className="content-page" style={{ paddingBottom: 0 }}>
-          <div className="segmented-bar" role="tablist" aria-label="Data lab views">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={false}
-              className="segmented-btn"
-              onClick={() => setTab("sql")}
-            >
-              {t.tabSql}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={true}
-              className="segmented-btn is-active"
-              onClick={() => setTab("dashboard")}
-            >
-              {t.tabDashboard}
-            </button>
-          </div>
+          {renderTabBar()}
         </div>
         <SalesDashboard />
       </div>
     );
   }
 
+  if (tab === "skyline") {
+    return (
+      <div className="content-page">
+        {renderTabBar()}
+        <div className="page-intro">
+          <p className="eyebrow">Interactive 3D · 4 Territories × 12 Months</p>
+          <h1 className="page-heading">Regional sales skyline</h1>
+          <p>
+            Every tower represents one region in one month of the synthetic East African beverage dataset. Orbit freely, hover any column to inspect actual vs target KES figures, and switch metrics in real time.
+          </p>
+        </div>
+        <SalesCity3D />
+        <aside className="dashboard-note">
+          <strong>Synthetic showcase:</strong> All territory values are illustrative figures generated in <code>lib/sales-sample.ts</code> for public demonstration. Switch to <strong>Mini SQL Lab</strong> to query the exact same 192 rows with SQL.
+        </aside>
+      </div>
+    );
+  }
+
   return (
     <div className="content-page">
-      <div className="segmented-bar" role="tablist" aria-label="Data lab views" style={{ marginBottom: "1.75rem" }}>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={true}
-          className="segmented-btn is-active"
-          onClick={() => setTab("sql")}
-        >
-          {t.tabSql}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={false}
-          className="segmented-btn"
-          onClick={() => setTab("dashboard")}
-        >
-          {t.tabDashboard}
-        </button>
-      </div>
+      {renderTabBar()}
 
       <div className="page-intro">
         <p className="eyebrow">{t.eyebrow}</p>
@@ -234,9 +256,8 @@ export default function SqlLab() {
         )}
       </div>
 
-      {/* Auto-generated SVG Visualization */}
       {chartSpec && (
-        <section className="chart-card" style={{ marginBottom: "1.5rem" }} aria-label="Query visualization">
+        <section className="chart-card" aria-label="Query visualization">
           <div className="chart-header">
             <h2>{activePresetMeta?.label ?? "Query output"}</h2>
             <div className="chart-legend">
@@ -289,7 +310,6 @@ export default function SqlLab() {
 
             {chartSpec.type === "line" ? (
               <g>
-                {/* Target/secondary line */}
                 {chartSpec.secondaryCol && (
                   <polyline
                     fill="none"
@@ -298,17 +318,13 @@ export default function SqlLab() {
                     strokeDasharray="5 4"
                     points={result.rows
                       .map((row, idx) => {
-                        const x =
-                          66 +
-                          (idx / Math.max(1, result.rows.length - 1)) * (650 - 66);
-                        const y =
-                          204 - (Number(row[chartSpec.secondaryCol!] ?? 0) / chartSpec.maxVal) * 172;
+                        const x = 66 + (idx / Math.max(1, result.rows.length - 1)) * (650 - 66);
+                        const y = 204 - (Number(row[chartSpec.secondaryCol!] ?? 0) / chartSpec.maxVal) * 172;
                         return `${x},${y}`;
                       })
                       .join(" ")}
                   />
                 )}
-                {/* Primary line */}
                 <polyline
                   fill="none"
                   stroke="var(--accent)"
@@ -316,32 +332,19 @@ export default function SqlLab() {
                   strokeLinejoin="round"
                   points={result.rows
                     .map((row, idx) => {
-                      const x =
-                        66 +
-                        (idx / Math.max(1, result.rows.length - 1)) * (650 - 66);
-                      const y =
-                        204 - (Number(row[chartSpec.primaryCol] ?? 0) / chartSpec.maxVal) * 172;
+                      const x = 66 + (idx / Math.max(1, result.rows.length - 1)) * (650 - 66);
+                      const y = 204 - (Number(row[chartSpec.primaryCol] ?? 0) / chartSpec.maxVal) * 172;
                       return `${x},${y}`;
                     })
                     .join(" ")}
                 />
                 {result.rows.map((row, idx) => {
-                  const x =
-                    66 +
-                    (idx / Math.max(1, result.rows.length - 1)) * (650 - 66);
-                  const y =
-                    204 - (Number(row[chartSpec.primaryCol] ?? 0) / chartSpec.maxVal) * 172;
+                  const x = 66 + (idx / Math.max(1, result.rows.length - 1)) * (650 - 66);
+                  const y = 204 - (Number(row[chartSpec.primaryCol] ?? 0) / chartSpec.maxVal) * 172;
                   return (
                     <g key={idx}>
                       <circle cx={x} cy={y} r="3.5" fill="var(--accent)" />
-                      <text
-                        x={x}
-                        y="228"
-                        textAnchor="middle"
-                        fontSize="11"
-                        fill="var(--muted)"
-                        fontFamily="var(--mono)"
-                      >
+                      <text x={x} y="228" textAnchor="middle" fontSize="11" fill="var(--muted)" fontFamily="var(--mono)">
                         {String(row[chartSpec.labelCol]).slice(0, 10)}
                       </text>
                     </g>
@@ -364,41 +367,13 @@ export default function SqlLab() {
                   <g key={idx}>
                     {chartSpec.secondaryCol ? (
                       <>
-                        <rect
-                          x={center - barW - 2}
-                          y={204 - h1}
-                          width={barW}
-                          height={h1}
-                          rx="3"
-                          fill="var(--accent)"
-                        />
-                        <rect
-                          x={center + 2}
-                          y={204 - h2}
-                          width={barW}
-                          height={h2}
-                          rx="3"
-                          fill="var(--warm)"
-                        />
+                        <rect x={center - barW - 2} y={204 - h1} width={barW} height={h1} rx="3" fill="var(--accent)" />
+                        <rect x={center + 2} y={204 - h2} width={barW} height={h2} rx="3" fill="var(--warm)" />
                       </>
                     ) : (
-                      <rect
-                        x={center - barW / 2}
-                        y={204 - h1}
-                        width={barW}
-                        height={h1}
-                        rx="3"
-                        fill="var(--accent)"
-                      />
+                      <rect x={center - barW / 2} y={204 - h1} width={barW} height={h1} rx="3" fill="var(--accent)" />
                     )}
-                    <text
-                      x={center}
-                      y="228"
-                      textAnchor="middle"
-                      fontSize="11"
-                      fill="var(--ink)"
-                      fontFamily="var(--mono)"
-                    >
+                    <text x={center} y="228" textAnchor="middle" fontSize="11" fill="var(--ink)" fontFamily="var(--mono)">
                       {String(row[chartSpec.labelCol]).slice(0, 14)}
                     </text>
                   </g>
@@ -409,7 +384,6 @@ export default function SqlLab() {
         </section>
       )}
 
-      {/* Results Table */}
       {!result.error && result.rows.length > 0 && (
         <section className="chart-card" aria-label="Query results table">
           <div className="data-table-wrap">
@@ -427,10 +401,7 @@ export default function SqlLab() {
                 {result.rows.slice(0, 40).map((row, rIdx) => (
                   <tr key={rIdx}>
                     {result.columns.map((col) => (
-                      <td
-                        key={col}
-                        className={typeof row[col] === "number" ? "num" : undefined}
-                      >
+                      <td key={col} className={typeof row[col] === "number" ? "num" : undefined}>
                         {formatNumber(row[col])}
                       </td>
                     ))}
@@ -443,7 +414,7 @@ export default function SqlLab() {
       )}
 
       <aside className="dashboard-note">
-        <strong>About Mini SQL:</strong> To stay lightweight on Kenyan mobile data (no multi-megabyte WASM bundle on first visit), this runner executes a fast TypeScript Mini SQL subset over the 192-row synthetic East African beverage dataset. Supported clauses: <code>SELECT</code>, <code>FROM sales</code>, <code>WHERE</code> (<code>=</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>LIKE</code>, <code>AND</code>/<code>OR</code>), <code>GROUP BY</code>, <code>ORDER BY</code>, <code>LIMIT</code>, <code>AS</code>, and <code>SUM</code>/<code>AVG</code>/<code>COUNT</code>/<code>MIN</code>/<code>MAX</code>/<code>ROUND</code>. Joins, <code>HAVING</code>, subqueries, and window functions are not supported here.
+        <strong>About Mini SQL:</strong> To stay lightweight on Kenyan mobile data (no multi-megabyte WASM bundle on first visit), this runner executes a fast TypeScript Mini SQL subset over the 192-row synthetic East African beverage dataset. Supported clauses: <code>SELECT</code>, <code>FROM sales</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>ORDER BY</code>, <code>LIMIT</code>, <code>AS</code>, and <code>SUM</code>/<code>AVG</code>/<code>COUNT</code>/<code>MIN</code>/<code>MAX</code>/<code>ROUND</code>.
       </aside>
     </div>
   );
