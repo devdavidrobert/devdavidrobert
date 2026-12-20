@@ -8,15 +8,17 @@ import { useMusic } from "@/context/music-context";
 import { useLocale } from "@/context/locale-context";
 import { albums, shepifyYouTubeUrl, type Album } from "@/lib/music";
 import { copy } from "@/lib/i18n";
+import shadowsCoverImg from "@/assets/images/cover-shadows-to-light.jpg";
+import peaceCoverImg from "@/assets/images/cover-peace-of-god.jpg";
 
 const MusicVinyl3D = dynamic(() => import("./three/music-vinyl-3d"), {
   ssr: false,
   loading: () => <div className="vinyl-stage" aria-hidden="true" />,
 });
 
-function coverForAlbum(album: Album): string {
-  if (album.id === "from-shadows-to-light") return "/images/cover-shadows-to-light.jpg";
-  if (album.id === "peace-of-god") return "/images/cover-peace-of-god.jpg";
+function coverForAlbum(album: Album) {
+  if (album.id === "from-shadows-to-light") return shadowsCoverImg;
+  if (album.id === "peace-of-god") return peaceCoverImg;
   return album.coverImage;
 }
 
@@ -27,8 +29,8 @@ export default function Music() {
 
   const activeCover =
     state.currentTrack?.album === "Peace of God"
-      ? "/images/cover-peace-of-god.jpg"
-      : "/images/cover-shadows-to-light.jpg";
+      ? peaceCoverImg.src
+      : shadowsCoverImg.src;
 
   const activeTitle = state.currentTrack?.album ?? "From Shadows to Light";
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLocale } from "@/context/locale-context";
 import { copy } from "@/lib/i18n";
 import { nowItems, getVerseOfTheDay } from "@/lib/now";
+import studioDawnImg from "@/assets/images/studio-nairobi-dawn.jpg";
 
 export default function NowView() {
   const { locale } = useLocale();
@@ -23,7 +24,7 @@ export default function NowView() {
 
       <div className="case-hero-image" style={{ aspectRatio: "16 / 8", marginTop: 0 }}>
         <Image
-          src="/images/studio-nairobi-dawn.jpg"
+          src={studioDawnImg}
           alt="Minimalist home music and workspace studio in Nairobi at dawn"
           fill
           priority

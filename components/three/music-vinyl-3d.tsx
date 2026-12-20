@@ -176,9 +176,14 @@ export default function MusicVinyl3D({
     platterGroup.add(label);
 
     const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin("anonymous");
     let labelTex: THREE.Texture | null = null;
+    const safeCoverUrl =
+      coverImage.includes("%") || coverImage.startsWith("data:")
+        ? coverImage
+        : encodeURI(coverImage);
     loader.load(
-      coverImage,
+      safeCoverUrl,
       (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = renderer.capabilities.getMaxAnisotropy();

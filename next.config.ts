@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  images: { qualities: [75, 90, 95] },
+  images: { unoptimized: true, qualities: [75, 90, 95] },
   async redirects() {
     return [
       {

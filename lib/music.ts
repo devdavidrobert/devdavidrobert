@@ -7,11 +7,11 @@ const audioBaseUrl = (process.env.NEXT_PUBLIC_AUDIO_BASE_URL || "").replace(/\/+
  * making it straightforward to serve MP3s from Cloudflare R2, Vercel Blob, or Bunny CDN.
  */
 export function resolveMediaUrl(path: string): string {
-  if (!audioBaseUrl) return path;
   const encodedPath = path
     .split("/")
     .map((segment) => (segment ? encodeURIComponent(segment) : ""))
     .join("/");
+  if (!audioBaseUrl) return encodedPath;
   return `${audioBaseUrl}${encodedPath.startsWith("/") ? "" : "/"}${encodedPath}`;
 }
 

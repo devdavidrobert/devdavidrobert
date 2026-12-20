@@ -1102,7 +1102,9 @@ article.bento-card:hover {
 .project-image {
   position: relative;
   display: block;
-  min-height: 290px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 260px;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--line);

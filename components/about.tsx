@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/context/locale-context";
 import { copy } from "@/lib/i18n";
+import davidPortraitImg from "@/assets/images/david-robert.jpg";
 
 export default function About() {
   const { locale } = useLocale();
@@ -37,12 +38,11 @@ export default function About() {
         </div>
         <div className="about-portrait-wrap">
           <Image
-            src="/images/david-robert.jpg"
+            src={davidPortraitImg}
             alt="Portrait of David Robert"
-            width={698}
-            height={698}
             sizes="(max-width: 850px) 70vw, 30vw"
             className="about-portrait"
+            priority
           />
         </div>
       </div>

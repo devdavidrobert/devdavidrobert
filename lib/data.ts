@@ -1,6 +1,6 @@
 import gryntorImg from "@/assets/images/gryntor.png";
 import kenafricbevImg from "@/assets/images/kenafricbev.png";
-import powerupImg from "@/assets/images/powerup.png";
+import powerupImg from "@/assets/images/powerup.jpg";
 import kbblVideosImg from "@/assets/images/kbbl-videos.png";
 import deolaImg from "@/assets/images/deola.png";
 import kchobwImg from "@/assets/images/kchobw.png";

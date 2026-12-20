@@ -9,6 +9,8 @@ import { useMusic, type Track } from "@/context/music-context";
 import { useLocale } from "@/context/locale-context";
 import { shepifyYouTubeUrl, type Album } from "@/lib/music";
 import { copy } from "@/lib/i18n";
+import shadowsCoverImg from "@/assets/images/cover-shadows-to-light.jpg";
+import peaceCoverImg from "@/assets/images/cover-peace-of-god.jpg";
 
 const MusicVinyl3D = dynamic(() => import("./three/music-vinyl-3d"), {
   ssr: false,
@@ -114,9 +116,9 @@ export default function AlbumPageView({ album }: { album: Album }) {
 
   const coverSrc =
     album.id === "from-shadows-to-light"
-      ? "/images/cover-shadows-to-light.jpg"
+      ? shadowsCoverImg.src
       : album.id === "peace-of-god"
-        ? "/images/cover-peace-of-god.jpg"
+        ? peaceCoverImg.src
         : album.coverImage;
 
   const handlePlayAlbum = () => {

@@ -15,6 +15,8 @@ import { projectsData } from "@/lib/data";
 import { caseStudies } from "@/lib/case-studies";
 import { albums, shadowsToLightTracks } from "@/lib/music";
 import { getVerseOfTheDay } from "@/lib/now";
+import shadowsCoverImg from "@/assets/images/cover-shadows-to-light.jpg";
+import studioDawnImg from "@/assets/images/studio-nairobi-dawn.jpg";
 
 const HeroPrismScene = dynamic(() => import("./three/hero-prism-scene"), {
   ssr: false,
@@ -353,7 +355,7 @@ export default function HomeBento() {
             <div className="album-spotlight-row">
               <div className="album-spotlight-cover">
                 <Image
-                  src="/images/cover-shadows-to-light.jpg"
+                  src={shadowsCoverImg}
                   alt="From Shadows to Light album artwork"
                   fill
                   sizes="148px"
@@ -439,7 +441,7 @@ export default function HomeBento() {
             </div>
             <Link href="/now" className="bento-media" aria-label={bento.nowCta}>
               <Image
-                src="/images/studio-nairobi-dawn.jpg"
+                src={studioDawnImg}
                 alt="Quiet upright piano and wooden studio desk catching amber dawn light in Nairobi"
                 fill
                 sizes="(max-width: 900px) 100vw, 45vw"
