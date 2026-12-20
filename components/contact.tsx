@@ -2,10 +2,15 @@
 
 import { useState } from "react";
 import { sendEmail } from "@/lib/email";
+import { useLocale } from "@/context/locale-context";
+import { copy } from "@/lib/i18n";
 
 const email = "devdavidrobert@gmail.com";
 
 export default function Contact() {
+  const { locale } = useLocale();
+  const t = copy[locale].contact;
+
   const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -21,22 +26,22 @@ export default function Contact() {
   return (
     <div className="content-page">
       <div className="page-intro">
-        <p className="eyebrow">Contact</p>
-        <h1 className="page-heading">Start a conversation</h1>
-        <p>For web projects, data analysis or career opportunities, send me a message or email me directly.</p>
+        <p className="eyebrow">{t.eyebrow}</p>
+        <h1 className="page-heading">{t.heading}</h1>
+        <p>{t.intro}</p>
       </div>
       <div className="contact-grid">
         <div className="contact-fallback">
-          <h2>Email</h2>
+          <h2>{t.email}</h2>
           <a href={"mailto:" + email}>{email}</a>
           <p className="mt-4">
             <a href="https://www.linkedin.com/in/david-robert-ny/" target="_blank" rel="noopener noreferrer">
-              Connect on LinkedIn
+              LinkedIn ↗
             </a>
           </p>
           <p className="mt-2">
             <a href="https://github.com/devdavidrobert" target="_blank" rel="noopener noreferrer">
-              GitHub profile
+              GitHub ↗
             </a>
           </p>
         </div>
@@ -75,7 +80,7 @@ export default function Contact() {
             />
           </div>
 
-          <label htmlFor="name">Name</label>
+          <label htmlFor="name">{t.name}</label>
           <input
             id="name"
             name="name"
@@ -85,7 +90,7 @@ export default function Contact() {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
           />
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">{t.email}</label>
           <input
             id="email"
             name="email"
@@ -96,7 +101,7 @@ export default function Contact() {
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
           />
-          <label htmlFor="message">Message</label>
+          <label htmlFor="message">{t.message}</label>
           <textarea
             id="message"
             name="message"
@@ -107,14 +112,14 @@ export default function Contact() {
             onChange={(e) => setForm({ ...form, message: e.target.value })}
           />
           <button className="button-primary" type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending…" : "Send message"}
+            {status === "sending" ? t.sending : t.send}
           </button>
           <div aria-live="polite" className="contact-fallback">
-            {status === "sent" && <p>Message sent. Thank you for getting in touch.</p>}
+            {status === "sent" && <p>{t.sent}</p>}
             {status === "error" && (
               <p>
                 {errorMessage ? `${errorMessage} ` : "Delivery failed. "}
-                Your message is still here. <a href={mailto}>Open it in your email app</a> or try again.
+                <a href={mailto}>Open it in your email app</a>
               </p>
             )}
           </div>

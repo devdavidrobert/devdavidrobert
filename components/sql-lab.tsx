@@ -443,7 +443,7 @@ export default function SqlLab() {
       )}
 
       <aside className="dashboard-note">
-        <strong>Why no heavy WASM download?</strong> To stay under the Nairobi mobile-data performance budget (~150 KB first load), this interactive SQL runner parses and aggregates directly in TypeScript over the 192-row synthetic East African beverage dataset — instant execution with zero megabyte download.
+        <strong>About Mini SQL:</strong> To stay lightweight on Kenyan mobile data (no multi-megabyte WASM bundle on first visit), this runner executes a fast TypeScript Mini SQL subset over the 192-row synthetic East African beverage dataset. Supported clauses: <code>SELECT</code>, <code>FROM sales</code>, <code>WHERE</code> (<code>=</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>LIKE</code>, <code>AND</code>/<code>OR</code>), <code>GROUP BY</code>, <code>ORDER BY</code>, <code>LIMIT</code>, <code>AS</code>, and <code>SUM</code>/<code>AVG</code>/<code>COUNT</code>/<code>MIN</code>/<code>MAX</code>/<code>ROUND</code>. Joins, <code>HAVING</code>, subqueries, and window functions are not supported here.
       </aside>
     </div>
   );

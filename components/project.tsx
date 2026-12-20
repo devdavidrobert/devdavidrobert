@@ -1,7 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { projectsData } from "@/lib/data";
 import { caseStudies } from "@/lib/case-studies";
+import { useLocale } from "@/context/locale-context";
+import { copy } from "@/lib/i18n";
 
 type ProjectProps = (typeof projectsData)[number] & { index?: number };
 
@@ -14,6 +18,9 @@ export default function Project({
   index = 0,
 }: ProjectProps) {
   const study = caseStudies[title];
+  const { locale } = useLocale();
+  const t = copy[locale].work;
+
   return (
     <article className="project-card" id={study.slug}>
       <Link href={`/projects/${study.slug}`} className="project-image" aria-label={`Read ${title} case study`}>
@@ -25,7 +32,9 @@ export default function Project({
         />
       </Link>
       <div className="project-content">
-        <p className="project-index">Case study {String(index + 1).padStart(2, "0")}</p>
+        <p className="project-index">
+          {copy[locale].bento.caseStudyLabel} {String(index + 1).padStart(2, "0")}
+        </p>
         <h3>
           <Link href={`/projects/${study.slug}`} style={{ color: "inherit", textDecoration: "none" }}>
             {title}
@@ -38,31 +47,31 @@ export default function Project({
         </div>
         <dl className="project-details">
           <div>
-            <dt>Problem</dt>
+            <dt>{t.problem}</dt>
             <dd>{study.problem}</dd>
           </div>
           <div>
-            <dt>Outcome</dt>
+            <dt>{t.outcome}</dt>
             <dd>{study.outcome}</dd>
           </div>
           <div>
-            <dt>What I’d change</dt>
+            <dt>{t.nextTime}</dt>
             <dd>{study.reflection}</dd>
           </div>
         </dl>
         <p className="project-stack-line">{tags.join(" · ")}</p>
         <div className="project-links">
           <Link href={`/projects/${study.slug}`} className="text-link">
-            Read full case study →
+            {copy[locale].bento.viewCaseStudy} →
           </Link>
           {demoUrl && (
             <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-              Visit live site ↗
+              {t.visitLive} ↗
             </a>
           )}
           {githubUrl && (
             <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-              Source code ↗
+              {t.viewCode} ↗
             </a>
           )}
         </div>

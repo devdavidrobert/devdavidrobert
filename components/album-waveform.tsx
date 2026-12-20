@@ -19,8 +19,14 @@ export default function AlbumWaveform({ albumTitle }: { albumTitle: string }) {
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = Boolean(
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    );
+    const staticOnly = prefersReduced || (saveData && !isAlbumActive);
     const freqBuffer = new Uint8Array(new ArrayBuffer(128));
     let rafId = 0;
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -34,6 +40,7 @@ export default function AlbumWaveform({ albumTitle }: { albumTitle: string }) {
     window.addEventListener("resize", resize);
 
     const draw = () => {
+      rafId = 0;
       const rect = canvas.getBoundingClientRect();
       const w = rect.width;
       const h = rect.height;
@@ -45,7 +52,7 @@ export default function AlbumWaveform({ albumTitle }: { albumTitle: string }) {
       const live = isAlbumActive && getFrequencyData(freqBuffer);
       const isDark = theme === "dark";
 
-      if (!prefersReduced) {
+      if (!staticOnly) {
         phaseRef.current += isAlbumActive ? 0.08 : 0.015;
       }
 
@@ -75,15 +82,50 @@ export default function AlbumWaveform({ albumTitle }: { albumTitle: string }) {
         ctx.fillRect(x, y, barW, bh);
       }
 
-      if (!prefersReduced) {
+      if (!staticOnly && isVisible && isTabVisible) {
         rafId = requestAnimationFrame(draw);
       }
     };
 
+    const schedule = () => {
+      if (!staticOnly && isVisible && isTabVisible && !rafId) {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    const handleVisibility = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) schedule();
+      else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = entries[0]?.isIntersecting ?? true;
+              if (isVisible) schedule();
+              else if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+            },
+            { threshold: 0.05 }
+          )
+        : null;
+
+    observer?.observe(canvas);
+    document.addEventListener("visibilitychange", handleVisibility);
+
     draw();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("resize", resize);
     };
   }, [isAlbumActive, getFrequencyData, theme]);

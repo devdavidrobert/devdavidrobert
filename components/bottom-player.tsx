@@ -71,7 +71,7 @@ export default function BottomPlayer() {
 
   return (
     <>
-      <audio ref={audioRef} preload="metadata" style={{ display: "none" }} />
+      <audio ref={audioRef} crossOrigin="anonymous" preload="metadata" style={{ display: "none" }} />
 
       {state.currentTrack && (
         <>

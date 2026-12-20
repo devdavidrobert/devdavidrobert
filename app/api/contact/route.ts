@@ -4,14 +4,14 @@ import { Resend } from "resend";
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_MESSAGE_LENGTH = 5000;
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_WINDOW_SEC = 10 * 60;
+const RATE_LIMIT_WINDOW_MS = RATE_LIMIT_WINDOW_SEC * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 
-// In-memory sliding-window limiter for single-instance hosting.
-// Swap for a shared store (e.g. Upstash Redis) in multi-instance serverless deployments.
+// In-memory fallback for local development when Upstash Redis isn't configured.
 const requestLog = new Map<string, number[]>();
 
-function isRateLimited(clientKey: string): boolean {
+function isMemoryRateLimited(clientKey: string): boolean {
   const now = Date.now();
   const windowStart = now - RATE_LIMIT_WINDOW_MS;
   const recent = (requestLog.get(clientKey) ?? []).filter((ts) => ts > windowStart);
@@ -24,7 +24,6 @@ function isRateLimited(clientKey: string): boolean {
   recent.push(now);
   requestLog.set(clientKey, recent);
 
-  // Opportunistic cleanup so the map stays bounded
   if (requestLog.size > 500) {
     for (const [key, timestamps] of requestLog.entries()) {
       const fresh = timestamps.filter((ts) => ts > windowStart);
@@ -34,6 +33,60 @@ function isRateLimited(clientKey: string): boolean {
   }
 
   return false;
+}
+
+async function isRateLimited(clientKey: string): Promise<boolean> {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/+$/, "");
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  if (!upstashUrl || !upstashToken) {
+    return isMemoryRateLimited(clientKey);
+  }
+
+  try {
+    const key = `contact_rl:${clientKey}`;
+    const res = await fetch(`${upstashUrl}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${upstashToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([
+        ["INCR", key],
+        ["EXPIRE", key, RATE_LIMIT_WINDOW_SEC, "NX"],
+      ]),
+    });
+
+    if (!res.ok) return isMemoryRateLimited(clientKey);
+    const data = (await res.json()) as Array<{ result?: number }>;
+    const count = Number(data?.[0]?.result ?? 0);
+    return count > RATE_LIMIT_MAX_REQUESTS;
+  } catch {
+    return isMemoryRateLimited(clientKey);
+  }
+}
+
+async function verifyTurnstile(token: unknown, remoteIp: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (typeof token !== "string" || !token.trim()) return false;
+
+  try {
+    const formData = new URLSearchParams();
+    formData.set("secret", secret);
+    formData.set("response", token);
+    if (remoteIp && remoteIp !== "unknown") formData.set("remoteip", remoteIp);
+
+    const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: formData,
+    });
+    if (!verifyRes.ok) return false;
+    const payload = (await verifyRes.json()) as { success?: boolean };
+    return Boolean(payload.success);
+  } catch {
+    return false;
+  }
 }
 
 function getClientKey(request: NextRequest): string {
@@ -55,7 +108,6 @@ function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (char) => htmlEntities[char]);
 }
 
-// Strip CR/LF and control characters so email headers cannot be injected
 function sanitizeHeaderValue(text: string): string {
   return text.replace(/[\r\n\u0000-\u001F\u007F]+/g, " ").trim();
 }
@@ -63,7 +115,7 @@ function sanitizeHeaderValue(text: string): string {
 export async function POST(request: NextRequest) {
   try {
     const clientKey = getClientKey(request);
-    if (isRateLimited(clientKey)) {
+    if (await isRateLimited(clientKey)) {
       return NextResponse.json(
         { error: "Too many messages sent. Please wait a few minutes and try again." },
         { status: 429 }
@@ -75,11 +127,19 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
     }
 
-    const { from_name, reply_to, message, website } = body as Record<string, unknown>;
+    const { from_name, reply_to, message, website, turnstile_token } = body as Record<string, unknown>;
 
     // Honeypot: silently accept automated bot submissions without sending mail
     if (typeof website === "string" && website.trim().length > 0) {
       return NextResponse.json({ message: "Email sent successfully" }, { status: 200 });
+    }
+
+    const turnstileOk = await verifyTurnstile(turnstile_token, clientKey);
+    if (!turnstileOk) {
+      return NextResponse.json(
+        { error: "Bot verification failed. Please refresh and try again." },
+        { status: 403 }
+      );
     }
 
     if (

@@ -3,6 +3,8 @@ import { notes } from "@/lib/notes";
 import { caseStudies } from "@/lib/case-studies";
 import { albums } from "@/lib/music";
 
+const lastModified = new Date("2026-12-20");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.devdavidrobert.com";
   return [
@@ -19,5 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/notes",
     ...notes.map((note) => "/notes/" + note.slug),
-  ].map((path) => ({ url: base + path }));
+  ].map((path) => ({
+    url: base + path,
+    lastModified,
+  }));
 }

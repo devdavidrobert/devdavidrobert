@@ -6,12 +6,12 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "David Robert | Software Developer & Data Analyst",
     short_name: "David Robert",
     description:
-      "Portfolio of David Robert — Software Developer & Data Analyst based in Nairobi, Kenya.",
+      "Portfolio of David Robert — Software Developer, Data Analyst, and worship music artist based in Nairobi, Kenya.",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#f6f3eb",
-    theme_color: "#185c57",
+    background_color: "#071417",
+    theme_color: "#145e58",
     orientation: "portrait-primary",
     lang: "en",
     dir: "ltr",
@@ -22,6 +22,12 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         src: "/android-chrome-192x192.png",
         sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/android-chrome-512x512.png",
+        sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
