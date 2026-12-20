@@ -43,7 +43,7 @@ export const experiencesData = [
     title: "Sales Operations Coordinator",
     location: "Kenafric Beverages and Bottling Ltd, Nairobi County, Kenya",
     description:
-      "Coordinate sales reporting and performance tracking. Monitor customer, competitor and market trends to support sales planning. Share insights with sales and marketing teams and support demand and revenue forecasting.",
+      "Maintain accurate CRM records and produce reports on pipeline, performance, targets, conversion and forecasts. Coordinate orders, quotes and contracts, including pricing checks and delivery follow-ups. Support sales reviews, commission calculations and quota tracking, and help resolve discrepancies. Document processes, identify workflow improvements, onboard representatives and maintain sales materials. Coordinate with sales, finance, marketing and operations to keep information consistent.",
     date: "July 2026 - Present",
   },
   {
