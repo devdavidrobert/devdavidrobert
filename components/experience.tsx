@@ -6,7 +6,7 @@ export default function Experience() {
       <div className="page-intro">
         <p className="eyebrow">Professional background</p>
         <h1 className="page-heading">Experience</h1>
-        <p>Roles across sales analysis, credit analysis, operations and software engineering.</p>
+        <p>Roles across sales operations, credit analysis, operations and software engineering.</p>
       </div>
       <div className="experience-list">
         {experiencesData.map(item => (
@@ -15,7 +15,7 @@ export default function Experience() {
             <div>
               <h2>{item.title}</h2>
               <p className="experience-location">{item.location}</p>
-              <p>{item.description}</p>
+              {item.description && <p>{item.description}</p>}
             </div>
           </article>
         ))}

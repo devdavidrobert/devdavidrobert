@@ -40,11 +40,17 @@ export const links = [
 
 export const experiencesData = [
   {
+    title: "Sales Operations Coordinator",
+    location: "Kenafric Beverages and Bottling Ltd, Nairobi County, Kenya",
+    description: "",
+    date: "July 2026 - Present",
+  },
+  {
     title: "Sales Analyst",
-    location: "Kenafric Industries Ltd, Nairobi County, Kenya",
+    location: "Kenafric Beverages and Bottling Ltd, Nairobi County, Kenya",
     description:
       "Compile, analyze, and report sales data to provide actionable insights. Monitor competitive activity, customer trends, and market dynamics. Forecast demand, revenue, and expenses to guide sales strategies.",
-    date: "November 2024 - Present",
+    date: "November 2024 - July 2026",
   },
   {
     title: "Software Engineering Student",

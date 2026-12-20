@@ -50,7 +50,7 @@ const person = {
   name: "David Robert",
   url: siteUrl,
   image: siteUrl + "/images/david-robert.jpg",
-  jobTitle: ["Software Developer", "Data Analyst"],
+  jobTitle: "Sales Operations Coordinator",
   address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
   sameAs: [
     "https://github.com/devdavidrobert",

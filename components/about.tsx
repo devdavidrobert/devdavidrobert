@@ -8,7 +8,7 @@ export default function About() {
         <div className="page-intro">
           <p className="eyebrow">About</p>
           <h1 className="page-heading">David Robert</h1>
-          <p>Software developer, data analyst and Christian music artist based in Nairobi, Kenya.</p>
+          <p>Sales Operations Coordinator, software developer, data analyst and Christian music artist based in Nairobi, Kenya.</p>
         </div>
         <div className="about-copy">
           <p>I build responsive websites and interactive applications. My analytical work includes sales reporting, customer trends and forecasting.</p>

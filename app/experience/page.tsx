@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: "David Robert's professional experience in sales analysis, credit analysis, operations and software engineering.",
+  description: "David Robert's professional experience in sales operations, credit analysis, operations and software engineering.",
   alternates: { canonical: "/experience" },
   openGraph: { title: "Experience | David Robert", url: "/experience" },
 };
