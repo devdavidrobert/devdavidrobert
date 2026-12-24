@@ -10,17 +10,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@types/three": "^0.187.0",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.5.0",
     "next": "^16.1.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-hot-toast": "^2.5.2",
-    "react-icons": "^5.5.0",
-    "react-intersection-observer": "^10.0.0",
-    "resend": "^6.6.0",
-    "three": "^0.187.0"
+    "resend": "^6.6.0"
   },
   "devDependencies": {
     "@types/node": "^22.19.3",

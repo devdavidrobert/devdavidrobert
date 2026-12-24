@@ -20,7 +20,6 @@ function subscribe(callback: () => void) {
 function getTheme(): Theme {
   const saved = window.localStorage.getItem("theme");
   if (saved === "light" || saved === "dark") return saved;
-  // Default to deep night-teal "Night Studio" as part of the From Shadows to Light theme
   return "dark";
 }
 

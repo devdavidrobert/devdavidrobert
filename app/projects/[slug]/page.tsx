@@ -43,7 +43,7 @@ export default async function CaseStudyPage({ params }: Props) {
         ← All case studies
       </Link>
 
-      <div className="page-intro" style={{ marginTop: "2rem" }}>
+      <div className="page-intro case-intro">
         <p className="eyebrow">
           {study.role} · {study.timeline}
         </p>
@@ -100,16 +100,13 @@ export default async function CaseStudyPage({ params }: Props) {
           <p>{study.outcome}</p>
         </div>
         <div className="case-block">
-          <p className="eyebrow eyebrow-warm">04</p>
+          <p className="eyebrow">04</p>
           <h2>What I’d change next time</h2>
           <p>{study.reflection}</p>
         </div>
       </section>
 
-      <div
-        className="dashboard-note"
-        style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "1rem" }}
-      >
+      <div className="case-footer-note">
         <span>
           <strong>Stack:</strong> {project.tags.join(" · ")}
         </span>

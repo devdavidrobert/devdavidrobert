@@ -2,15 +2,10 @@
 
 import { useState } from "react";
 import { sendEmail } from "@/lib/email";
-import { useLocale } from "@/context/locale-context";
-import { copy } from "@/lib/i18n";
 
 const email = "devdavidrobert@gmail.com";
 
 export default function Contact() {
-  const { locale } = useLocale();
-  const t = copy[locale].contact;
-
   const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -26,20 +21,20 @@ export default function Contact() {
   return (
     <div className="content-page">
       <div className="page-intro">
-        <p className="eyebrow">{t.eyebrow}</p>
-        <h1 className="page-heading">{t.heading}</h1>
-        <p>{t.intro}</p>
+        <p className="eyebrow">Contact</p>
+        <h1 className="page-heading">Start a conversation</h1>
+        <p>For web builds, data reporting, or software roles, send a note below or reach out directly by email.</p>
       </div>
       <div className="contact-grid">
         <div className="contact-fallback">
-          <h2>{t.email}</h2>
+          <h2>Email</h2>
           <a href={"mailto:" + email}>{email}</a>
-          <p className="mt-4">
+          <p className="contact-social-first">
             <a href="https://www.linkedin.com/in/david-robert-ny/" target="_blank" rel="noopener noreferrer">
               LinkedIn ↗
             </a>
           </p>
-          <p className="mt-2">
+          <p className="contact-social">
             <a href="https://github.com/devdavidrobert" target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
@@ -66,7 +61,6 @@ export default function Contact() {
             }
           }}
         >
-          {/* Honeypot field hidden from human visitors */}
           <div className="honeypot-field" aria-hidden="true">
             <label htmlFor="website">Website</label>
             <input
@@ -80,7 +74,7 @@ export default function Contact() {
             />
           </div>
 
-          <label htmlFor="name">{t.name}</label>
+          <label htmlFor="name">Name</label>
           <input
             id="name"
             name="name"
@@ -90,7 +84,7 @@ export default function Contact() {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
           />
-          <label htmlFor="email">{t.email}</label>
+          <label htmlFor="email">Email</label>
           <input
             id="email"
             name="email"
@@ -101,7 +95,7 @@ export default function Contact() {
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
           />
-          <label htmlFor="message">{t.message}</label>
+          <label htmlFor="message">Message</label>
           <textarea
             id="message"
             name="message"
@@ -112,10 +106,10 @@ export default function Contact() {
             onChange={(e) => setForm({ ...form, message: e.target.value })}
           />
           <button className="button-primary" type="submit" disabled={status === "sending"}>
-            {status === "sending" ? t.sending : t.send}
+            {status === "sending" ? "Sending…" : "Send message"}
           </button>
           <div aria-live="polite" className="contact-fallback">
-            {status === "sent" && <p>{t.sent}</p>}
+            {status === "sent" && <p>Message sent. Thank you for reaching out — I’ll reply soon.</p>}
             {status === "error" && (
               <p>
                 {errorMessage ? `${errorMessage} ` : "Delivery failed. "}

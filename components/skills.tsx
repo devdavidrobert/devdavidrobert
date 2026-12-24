@@ -1,70 +1,49 @@
-"use client";
-
 import Link from "next/link";
-import { useLocale } from "@/context/locale-context";
 
 const practices = [
   {
     title: "Build responsive websites",
-    titleSw: "Kujenga tovuti zinazofaa kila skrini",
     description:
-      "Use React, Next.js, TypeScript and Tailwind CSS to organize service and product information across screen sizes.",
-    descriptionSw:
-      "Kutumia React, Next.js, TypeScript na Tailwind CSS kupanga taarifa za huduma na bidhaa kwa simu na kompyuta.",
+      "Use React, Next.js, TypeScript, and Tailwind CSS to organize service and product information across screen sizes.",
     evidence: "Gryntor Technologies",
     href: "/projects/gryntor-technologies",
   },
   {
-    title: "Create interactive experiences",
-    titleSw: "Kuunda mifumo shirikishi",
+    title: "Recover and relaunch web presence",
     description:
-      "Use React and TypeScript for interactive flows, including a promotional spin wheel and trivia application.",
-    descriptionSw:
-      "Kutumia React na TypeScript kujenga michezo ya kampeni na mtiririko shirikishi wa watumiaji.",
-    evidence: "Steam Energy Spin & Win Quiz",
-    href: "/projects/steam-energy-quiz",
+      "Rebuild outdated sites with clear service pages, SEO metadata, reliable hosting, and direct contact flows.",
+    evidence: "Deola Digital Solutions",
+    href: "/projects/deola-digital-solutions",
   },
   {
-    title: "Publish multilingual content",
-    titleSw: "Kuchapisha maudhui ya lugha mbili",
+    title: "Design privacy-conscious public sites",
     description:
-      "Build responsive video interfaces with language selection and integrated playback.",
-    descriptionSw:
-      "Kujenga mifumo ya video yenye uchaguzi rahisi kati ya Kiingereza na Kiswahili.",
-    evidence: "KBBL Educational Video Platform",
-    href: "/projects/kbbl-video-platform",
+      "Structure community and organizational websites around clear governance and safeguarding requirements.",
+    evidence: "KICCHI CARE Reform & Reintegration CBO",
+    href: "/projects/kicchi-care",
   },
   {
     title: "Analyze sales performance",
-    titleSw: "Kuchambua utendaji wa mauzo",
     description:
       "Compile sales data, monitor target-vs-actual variance, channel mix, and trends to support commercial decisions.",
-    descriptionSw:
-      "Kukusanya data ya mauzo, kufuatilia tofauti dhidi ya malengo, na kuelekeza maamuzi ya kibiashara.",
-    evidence: "Interactive Mini SQL Lab",
-    href: "/data-work",
+    evidence: "Experience timeline",
+    href: "/experience",
   },
 ];
 
 export default function Skills() {
-  const { locale } = useLocale();
-
   return (
     <div className="content-page">
       <div className="page-intro">
-        <p className="eyebrow">{locale === "sw" ? "Vitendo" : "Practice"}</p>
-        <h1 className="page-heading">{locale === "sw" ? "Ujuzi katika matumizi" : "Skills in use"}</h1>
-        <p>
-          {locale === "sw"
-            ? "Jinsi ninavyotumia ujuzi wa uhandisi wa programu na uchambuzi wa data kwenye miradi halisi."
-            : "Explore how I apply development and analysis skills to projects and professional work."}
-        </p>
+        <p className="eyebrow">Practice</p>
+        <h1 className="page-heading">Skills in use</h1>
+        <p>Explore how I apply development and analysis skills to projects and professional work.</p>
       </div>
       <div className="practice-grid">
         {practices.map((item) => (
           <article className="practice-card" key={item.title}>
-            <h2>{locale === "sw" ? item.titleSw : item.title}</h2>
-            <p>{locale === "sw" ? item.descriptionSw : item.description}</p>
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
             <p className="practice-evidence">
               <Link className="text-link" href={item.href}>
                 {item.evidence} →

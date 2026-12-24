@@ -1,6 +1,6 @@
 # David Robert · Portfolio
 
-A Next.js portfolio for David Robert, a software developer and data analyst based in Nairobi, Kenya. The site presents selected web projects, professional experience, practical skills, short notes and music.
+A Next.js portfolio for David Robert, a software developer and data analyst based in Nairobi, Kenya. It showcases web projects, case studies, professional experience, practical skills, and short engineering notes.
 
 ## Getting started
 
@@ -15,23 +15,17 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Contact form
 
-The contact form sends messages through the Next.js contact route using Resend. Set `RESEND_API_KEY` in `.env.local` for local use and in the Vercel project environment for deployment. Visitors can also email [devdavidrobert@gmail.com](mailto:devdavidrobert@gmail.com) directly.
+The contact form sends messages through `app/api/contact/route.ts` using Resend. Set `RESEND_API_KEY` in `.env.local` for local use and in your deployment environment. Visitors can also email [devdavidrobert@gmail.com](mailto:devdavidrobert@gmail.com) directly.
 
 ## Project structure
 
 ```text
-app/                    Next.js routes, layout, styles and sitemap
-  api/contact/          Contact endpoint
-  notes/                Notes index and individual articles
-assets/images/          Project screenshots and logo
+app/                    Next.js routes, layout, styles, sitemap, and contact API
+assets/images/          Portrait and project screenshots
 components/             Page sections and shared interface components
-context/                Theme, navigation and music state
-lib/                    Project data, case studies, notes and utilities
-public/                 Images, audio and other static files
-types/                  TypeScript declarations
+context/                Light/dark theme state
+lib/                    Project data, case studies, notes, and email helper
 ```
-
-Edit project details in `lib/data.ts` and `lib/case-studies.ts`. Notes live in `lib/notes.ts`. Global styles are in `app/globals.css`.
 
 ## Commands
 
@@ -45,10 +39,4 @@ npm run typecheck  # TypeScript
 
 ## Deployment
 
-Connect the repository to [Vercel](https://vercel.com), configure the contact form environment variable and deploy with the Next.js preset. The canonical URL is [www.devdavidrobert.com](https://www.devdavidrobert.com). The application redirects the configured Vercel hostname and the apex domain to the canonical host. Configure the same domains in the Vercel project for those redirects to receive traffic. Enable Vercel Web Analytics to collect page views and the homepage section events.
-
-## Contact
-
-- [Website](https://www.devdavidrobert.com)
-- [Email](mailto:devdavidrobert@gmail.com)
-- [LinkedIn](https://www.linkedin.com/in/david-robert-ny/)
+Deploy on [Vercel](https://vercel.com) with the Next.js preset. The canonical URL is [www.devdavidrobert.com](https://www.devdavidrobert.com).

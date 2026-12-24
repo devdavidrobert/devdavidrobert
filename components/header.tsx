@@ -3,22 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useLocale } from "@/context/locale-context";
-import { copy } from "@/lib/i18n";
+
+const navItems = [
+  { name: "Work", href: "/projects" },
+  { name: "About", href: "/about" },
+  { name: "Experience", href: "/experience" },
+  { name: "Notes", href: "/notes" },
+];
 
 export default function Header() {
   const pathname = usePathname();
-  const { locale } = useLocale();
-  const t = copy[locale].nav;
   const [open, setOpen] = useState(false);
-
-  const navItems = [
-    { name: t.work, href: "/projects" },
-    { name: t.lab, href: "/data-work" },
-    { name: t.music, href: "/music" },
-    { name: t.notes, href: "/notes" },
-    { name: t.about, href: "/about" },
-  ];
 
   useEffect(() => {
     if (!open) return;
@@ -31,12 +26,7 @@ export default function Header() {
 
   const isActive = (href: string) => {
     if (pathname === href || pathname.startsWith(href + "/")) return true;
-    if (
-      href === "/about" &&
-      (pathname.startsWith("/experience") || pathname.startsWith("/skills") || pathname.startsWith("/now"))
-    ) {
-      return true;
-    }
+    if (href === "/about" && pathname.startsWith("/skills")) return true;
     return false;
   };
 
@@ -70,7 +60,7 @@ export default function Header() {
             className="nav-contact"
             onClick={() => setOpen(false)}
           >
-            {t.contact}
+            Contact
           </Link>
           <button
             type="button"

@@ -1,40 +1,7 @@
 import gryntorImg from "@/assets/images/gryntor.png";
-import kenafricbevImg from "@/assets/images/kenafricbev.png";
-import powerupImg from "@/assets/images/powerup.jpg";
-import kbblVideosImg from "@/assets/images/kbbl-videos.png";
 import deolaImg from "@/assets/images/deola.png";
 import kchobwImg from "@/assets/images/kchobw.png";
 import kicchiImg from "@/assets/images/kicchi.jpg";
-
-export const links = [
-  {
-    name: "Home",
-    href: "/",
-  },
-  {
-    name: "About",
-    href: "/about",
-  },
-  { name: "Projects", href: "/projects" },
-  { name: "Data", href: "/data-work" },
-  { name: "Notes", href: "/notes" },
-  {
-    name: "Skills",
-    href: "/skills",
-  },
-  {
-    name: "Experience",
-    href: "/experience",
-  },
-  {
-    name: "Contact",
-    href: "/contact",
-  },
-  {
-    name: "Music",
-    href: "/music",
-  },
-] as const;
 
 export const experiencesData = [
   {
@@ -96,34 +63,7 @@ export const projectsData = [
     tags: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
     imageUrl: gryntorImg,
     githubUrl: "",
-    demoUrl: "https://www.gryntor.com"
-  },
-  {
-    title: "Kenafric Beverages & Bottling",
-    description:
-      "Corporate website for Kenya's leading beverage company and makers of Steam Energy Drink. Features dynamic hero sections, product showcases, business partnership information, career opportunities, and multi-media integration including promotional videos.",
-    tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
-    imageUrl: kenafricbevImg,
-    githubUrl: "",
-    demoUrl: "https://www.kenafricbev.com"
-  },
-  {
-    title: "Steam Energy Spin & Win Quiz",
-    description:
-      "Interactive gamified quiz application for Steam Energy Drink promotional campaigns. Features a spin-the-wheel mechanic, trivia questions, prize distribution system, and social media integration for engagement and brand awareness.",
-    tags: ["React", "TypeScript", "Firebase", "Tailwind CSS"],
-    imageUrl: powerupImg,
-    githubUrl: "https://github.com/devdavidrobert/powerupgameon",
-    demoUrl: "https://powerupgameon.vercel.app"
-  },
-  {
-    title: "KBBL Educational Video Platform",
-    description:
-      "Bilingual video interface for watching promotional and educational content. Supports English and Kiswahili languages, features clean UX design, video player integration, and mobile-responsive layout for optimal viewing experience.",
-    tags: ["React", "TypeScript", "Tailwind CSS", "Video.js"],
-    imageUrl: kbblVideosImg,
-    githubUrl: "",
-    demoUrl: "https://kbbl-learn-more-videos.vercel.app"
+    demoUrl: "https://www.gryntor.com",
   },
   {
     title: "Deola Digital Solutions",
@@ -132,7 +72,7 @@ export const projectsData = [
     tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
     imageUrl: deolaImg,
     githubUrl: "",
-    demoUrl: "https://www.deoladigitalsolutions.com"
+    demoUrl: "https://www.deoladigitalsolutions.com",
   },
   {
     title: "Kisii County House of Bishops Welfare",
@@ -141,7 +81,7 @@ export const projectsData = [
     tags: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
     imageUrl: kchobwImg,
     githubUrl: "",
-    demoUrl: "https://www.houseofbishopskisii.org"
+    demoUrl: "https://www.houseofbishopskisii.org",
   },
   {
     title: "KICCHI CARE Reform & Reintegration CBO",
@@ -150,6 +90,6 @@ export const projectsData = [
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     imageUrl: kicchiImg,
     githubUrl: "",
-    demoUrl: "https://www.kicchi.org/"
-  }
+    demoUrl: "https://www.kicchi.org/",
+  },
 ] as const;

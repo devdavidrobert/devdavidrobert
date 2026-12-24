@@ -1,37 +1,32 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useLocale } from "@/context/locale-context";
-import { copy } from "@/lib/i18n";
 import davidPortraitImg from "@/assets/images/david-robert.jpg";
 
 export default function About() {
-  const { locale } = useLocale();
-  const t = copy[locale].about;
-
   return (
     <div className="content-page">
       <div className="about-layout">
         <div>
           <div className="page-intro">
-            <p className="eyebrow">{t.eyebrow}</p>
-            <h1 className="page-heading">{t.heading}</h1>
-            <p>{t.lead}</p>
+            <p className="eyebrow">About</p>
+            <h1 className="page-heading">David Robert</h1>
+            <p>
+              Software Developer &amp; Data Analyst based in Nairobi, Kenya — currently Sales Operations Coordinator at Kenafric Beverages and Bottling Ltd.
+            </p>
           </div>
           <div className="about-copy">
-            <p>{t.p1}</p>
-            <p>{t.p2}</p>
-            <p>{t.p3}</p>
+            <p>
+              I build fast, responsive web applications with Next.js, React, and TypeScript. In my analytical work, I turn raw CRM and sales spreadsheets into reporting that commercial teams actually act on.
+            </p>
+            <p>
+              My path ran through retail shop management, systems design, and credit analysis before software and sales analytics. Seeing work from the ground floor shapes how I design tools and explain numbers.
+            </p>
             <div className="hero-actions">
               <Link className="button-primary" href="/projects">
-                {copy[locale].hero.primaryCta} →
+                Explore work →
               </Link>
-              <Link className="button-secondary" href="/music">
-                {copy[locale].nav.music} →
-              </Link>
-              <Link className="button-secondary" href="/now">
-                {t.nowLink} →
+              <Link className="button-secondary" href="/contact">
+                Contact →
               </Link>
             </div>
           </div>
@@ -47,33 +42,29 @@ export default function About() {
         </div>
       </div>
 
-      <section className="about-sublinks" aria-label={locale === "sw" ? "Historia na ujuzi" : "Background and practice"}>
+      <section className="about-sublinks" aria-label="Background and practice">
         <div className="practice-grid">
           <article className="practice-card">
-            <p className="eyebrow">{locale === "sw" ? "Historia" : "Background"}</p>
-            <h2>{copy[locale].footer.experience}</h2>
+            <p className="eyebrow">Background</p>
+            <h2>Experience</h2>
             <p>
-              {locale === "sw"
-                ? "Kazi za uendeshaji wa mauzo, uchambuzi wa mauzo, uchambuzi wa mikopo, mifumo ya kazi, na usimamizi wa maduka."
-                : "Roles spanning sales operations, sales analysis, credit analysis, systems design, and retail management."}
+              Roles spanning sales operations, sales analysis, credit analysis, systems design, and retail management.
             </p>
             <p className="practice-evidence">
               <Link className="text-link" href="/experience">
-                {t.experienceLink} →
+                Experience timeline →
               </Link>
             </p>
           </article>
           <article className="practice-card">
-            <p className="eyebrow">{locale === "sw" ? "Vitendo" : "Practice"}</p>
-            <h2>{copy[locale].footer.skills}</h2>
+            <p className="eyebrow">Practice</p>
+            <h2>Skills</h2>
             <p>
-              {locale === "sw"
-                ? "Jinsi uhandisi wa wavuti, miingiliano shirikishi, na ripoti za mauzo zinavyokutana katika kazi halisi."
-                : "How web engineering, interactive interfaces, and commercial reporting come together across real work."}
+              How web engineering, interactive interfaces, and commercial reporting come together across real work.
             </p>
             <p className="practice-evidence">
               <Link className="text-link" href="/skills">
-                {t.skillsLink} →
+                Skills in practice →
               </Link>
             </p>
           </article>

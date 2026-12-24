@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Meet David Robert, a Sales Operations Coordinator, software developer, data analyst and Christian music artist based in Nairobi.",
+  description: "Meet David Robert, a Sales Operations Coordinator, software developer, and data analyst based in Nairobi.",
   alternates: { canonical: "/about" },
   openGraph: { title: "About David Robert", url: "/about" },
 };
