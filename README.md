@@ -1,29 +1,29 @@
 <div align="center">
-  <img src="./docs/portfolio-banner.svg" alt="David Robert — Software developer and data analyst" width="100%" />
-
-  <h1>Hi, I’m David Robert 👋</h1>
-  <p>Software developer · Data analyst · Sales operations professional</p>
-  <p>Based in Nairobi, Kenya 🇰🇪</p>
+  <img src="./docs/portfolio-banner.svg" alt="David Robert, software developer and data analyst in Nairobi, Kenya" width="100%" />
 
   <p>
     <a href="https://www.devdavidrobert.com"><strong>Portfolio ↗</strong></a>
-    &nbsp;·&nbsp;
-    <a href="https://www.linkedin.com/in/david-robert-ny/">LinkedIn</a>
-    &nbsp;·&nbsp;
-    <a href="mailto:devdavidrobert@gmail.com">Email</a>
+    &nbsp; · &nbsp;
+    <a href="https://www.linkedin.com/in/david-robert-ny/"><strong>LinkedIn ↗</strong></a>
+    &nbsp; · &nbsp;
+    <a href="mailto:devdavidrobert@gmail.com"><strong>Email ↗</strong></a>
   </p>
 </div>
 
 ## About me
 
-I build responsive web applications and turn sales data into reporting that helps teams make decisions. I currently work as a Sales Operations Coordinator at Kenafric Beverages and Bottling Ltd.
+Hi, I’m David Robert. I build responsive web applications and turn sales data into reporting that helps teams make decisions.
 
-My background includes retail management, systems and process improvement, credit analysis, and sales analytics. That experience shapes how I approach software and data problems.
+I work as a **Sales Operations Coordinator** at Kenafric Beverages and Bottling Ltd. My background spans retail management, systems and process improvement, credit analysis, and sales analytics. That experience shapes how I approach software and data problems.
 
-## What I work with
+## Areas of practice
 
-- **Web development** — Next.js, React, TypeScript, JavaScript, Tailwind CSS
-- **Programming** — Python, Java, C++, HTML, CSS
+<img src="./docs/practice-areas.svg" alt="Web development with Next.js, React and TypeScript; data analytics with reporting, forecasting and CRM; sales operations with processes, targets and coordination" width="100%" />
+
+## Tools and technologies
+
+- **Web** — Next.js, React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS
+- **Programming** — Python, Java, C++
 - **Analytics** — Sales reporting, CRM data, forecasting, target tracking
 - **Operations** — Process improvement, sales coordination, cross-functional reporting
 
@@ -31,5 +31,4 @@ My background includes retail management, systems and process improvement, credi
 
 I’m happy to connect about web development, data reporting, and software opportunities.
 
-- [LinkedIn](https://www.linkedin.com/in/david-robert-ny/)
-- [Email](mailto:devdavidrobert@gmail.com)
+[Visit my portfolio ↗](https://www.devdavidrobert.com) · [Connect on LinkedIn ↗](https://www.linkedin.com/in/david-robert-ny/) · [Send an email ↗](mailto:devdavidrobert@gmail.com)
