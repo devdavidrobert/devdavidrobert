@@ -22,46 +22,7 @@ My background spans retail management, systems and process improvement, credit a
 
 <br /><br />
 
-## `02` · Selected work
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <sub><code>01</code> &nbsp;·&nbsp; 2024 · Web build</sub><br />
-      <h3>Gryntor Technologies</h3>
-      Enterprise website for a Kenyan technology solutions company—structured service paths, responsive layout, SEO optimization, and direct client inquiry flows.<br /><br />
-      <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind CSS</code><br /><br />
-      <a href="https://www.gryntor.com"><strong>Live site ↗</strong></a> &nbsp;·&nbsp; <a href="https://www.devdavidrobert.com/projects/gryntor-technologies">Case study ↗</a>
-    </td>
-    <td width="50%" valign="top">
-      <sub><code>02</code> &nbsp;·&nbsp; 2024 · Recovery &amp; redesign</sub><br />
-      <h3>Deola Digital Solutions</h3>
-      Website recovery, redesign, and managed hosting for a digital marketing agency—focused service pages, portfolio showcases, SEO metadata, and lead capture.<br /><br />
-      <code>Next.js</code> <code>React</code> <code>Tailwind CSS</code> <code>Framer Motion</code><br /><br />
-      <a href="https://www.deoladigitalsolutions.com"><strong>Live site ↗</strong></a> &nbsp;·&nbsp; <a href="https://www.devdavidrobert.com/projects/deola-digital-solutions">Case study ↗</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <sub><code>03</code> &nbsp;·&nbsp; 2025 · Community organization</sub><br />
-      <h3>KICCHI CARE Reform &amp; Reintegration CBO</h3>
-      Safeguarding-first public site for a Kisii County coalition supporting child care reform and family reintegration, aligned with Article 9 of its constitution.<br /><br />
-      <code>Next.js</code> <code>React</code> <code>TypeScript</code> <code>Tailwind CSS</code><br /><br />
-      <a href="https://www.kicchi.org/"><strong>Live site ↗</strong></a> &nbsp;·&nbsp; <a href="https://www.devdavidrobert.com/projects/kicchi-care">Case study ↗</a>
-    </td>
-    <td width="50%" valign="top">
-      <sub><code>04</code> &nbsp;·&nbsp; 2024 · Organizational site</sub><br />
-      <h3>Kisii County House of Bishops Welfare</h3>
-      Organizational website communicating mission and vision, welfare program pillars, leadership profiles, and accessible partner contact details.<br /><br />
-      <code>Next.js</code> <code>React</code> <code>Tailwind CSS</code> <code>Framer Motion</code><br /><br />
-      <a href="https://www.houseofbishopskisii.org"><strong>Live site ↗</strong></a> &nbsp;·&nbsp; <a href="https://www.devdavidrobert.com/projects/kisii-house-of-bishops">Case study ↗</a>
-    </td>
-  </tr>
-</table>
-
-<p align="right"><a href="https://www.devdavidrobert.com/projects"><strong>Explore all projects on my portfolio →</strong></a></p>
-
-## `03` · Tools &amp; technologies
+## `02` · Tools &amp; technologies
 
 | Domain | Stack &amp; capabilities |
 | :--- | :--- |
@@ -72,32 +33,7 @@ My background spans retail management, systems and process improvement, credit a
 
 <br />
 
-## `04` · Experience
-
-| Role | Organization | Period |
-| :--- | :--- | :--- |
-| **Sales Operations Coordinator** | Kenafric Beverages and Bottling Ltd · Nairobi | Jul 2026 – Present |
-| **Sales Analyst** | Kenafric Beverages and Bottling Ltd · Nairobi | Nov 2024 – Jul 2026 |
-| **Software Engineering Student** | alx_africa | Aug 2023 – Present |
-| **Credit Analyst** | Bboxx · Nairobi | Jan 2024 – Nov 2024 |
-| **Systems and Process Officer** | Bboxx · Nairobi | May 2022 – Jan 2024 |
-| **Shop Manager** | Bboxx · Kisii | Feb 2021 – May 2022 |
-| **Online Writer** | Self Employed | Dec 2019 – Present |
-
-<details>
-  <summary><strong>View role highlights</strong></summary>
-  <br />
-  <ul>
-    <li><strong>Sales Operations Coordinator</strong> — Maintain CRM accuracy, produce pipeline and forecast reporting, coordinate quotes and contracts, support quota and commission reviews, and keep sales, finance, marketing, and operations aligned.</li>
-    <li><strong>Sales Analyst</strong> — Compiled and analyzed sales data to surface actionable insights, tracked competitive activity and customer trends, and forecasted demand, revenue, and expenses.</li>
-    <li><strong>Software Engineering Student (alx_africa)</strong> — Building depth in Python, Java, C++, JavaScript, data structures, algorithms, and web development using Scrum and Kanban workflows.</li>
-    <li><strong>Bboxx (Credit, Systems &amp; Retail)</strong> — Progressed from managing daily Kisii shop operations to designing field process frameworks across teams, then analyzing repayment patterns and portfolio performance.</li>
-  </ul>
-</details>
-
-<br />
-
-### Field notes
+## `03` · Field notes
 
 - **[Turning sales reports into useful context](https://www.devdavidrobert.com/notes/sales-reporting)** — `Sales analytics` · `4 min read` · `Nov 2024`
   A practical view of tying trends, forecast assumptions, and target variance back to real decisions.
