@@ -1,29 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ThemeContextProvider from "@/context/theme-context";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
+const fraunces = localFont({
+  src: "../assets/fonts/fraunces-latin.woff2",
   variable: "--font-display",
+  weight: "100 900",
   display: "swap",
-  axes: ["opsz", "SOFT"],
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const plusJakarta = localFont({
+  src: "../assets/fonts/plus-jakarta-sans-latin.woff2",
   variable: "--font-sans",
+  weight: "200 800",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "../assets/fonts/jetbrains-mono-latin.woff2",
   variable: "--font-mono",
+  weight: "100 800",
   display: "swap",
-  weight: ["400", "500", "600"],
 });
 
 const siteUrl = "https://www.devdavidrobert.com";
@@ -60,8 +60,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b1114" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#151a2e" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f5ef" },
   ],
 };
 
@@ -92,7 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body>

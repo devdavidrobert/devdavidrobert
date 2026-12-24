@@ -5,135 +5,83 @@ import { caseStudies } from "@/lib/case-studies";
 import { notes } from "@/lib/notes";
 import davidPortraitImg from "@/assets/images/david-robert.jpg";
 
+function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+  return (
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {diagonal ? <path d="M6 18 18 6M8 6h10v10" /> : <path d="M4 12h15m-6-6 6 6-6 6" />}
+    </svg>
+  );
+}
+
 export default function HomeBento() {
   const featured = [projectsData[0], projectsData[1], projectsData[3]];
-  const recentNotes = notes.slice(0, 3);
 
   return (
     <main className="home-page">
-      {/* Split Editorial Hero */}
-      <section className="hero-split" aria-labelledby="hero-title">
-        <div className="hero-split-copy">
-          <p className="eyebrow">Nairobi, Kenya · Software Development &amp; Data Analysis</p>
-          <h1 id="hero-title" className="hero-title">
-            Building clear web products and practical sales reporting.
-          </h1>
-          <p className="hero-description">
-            I’m David Robert, a Sales Operations Coordinator, software developer, and data analyst. I build fast Next.js websites and turn commercial data into reporting teams can act on.
+      <section className="studio-hero" aria-labelledby="hero-title">
+        <div className="studio-copy">
+          <p className="location-label"><span className="location-dot" /> Nairobi, Kenya</p>
+          <h1 id="hero-title">Building for the web.<br /><em>Making data useful.</em></h1>
+          <p className="studio-description">
+            I’m David Robert, a software developer and data analyst. I build digital experiences and turn sales data into clear, actionable reporting.
           </p>
-          <div className="hero-actions">
-            <Link className="button-primary" href="/projects">
-              View selected work
-            </Link>
-            <Link className="button-secondary" href="/contact">
-              Get in touch
-            </Link>
+          <div className="studio-actions">
+            <Link className="studio-primary" href="/projects">Explore my work <Arrow /></Link>
+            <Link className="studio-secondary" href="/contact">Get in touch <Arrow diagonal /></Link>
           </div>
         </div>
 
-        <div className="hero-portrait-frame">
-          <Image
-            src={davidPortraitImg}
-            alt="Portrait of David Robert"
-            fill
-            priority
-            sizes="(max-width: 900px) 100vw, 40vw"
-            className="hero-portrait-img"
-          />
+        <div className="portrait-art" aria-label="David Robert portrait">
+          <div className="portrait-grid" aria-hidden="true" />
+          <svg className="portrait-orbits" aria-hidden="true" viewBox="0 0 420 390" fill="none">
+            <ellipse cx="210" cy="190" rx="198" ry="153" transform="rotate(-27 210 190)" />
+            <ellipse cx="210" cy="190" rx="198" ry="129" transform="rotate(-27 210 190)" />
+            <ellipse cx="210" cy="190" rx="198" ry="105" transform="rotate(-27 210 190)" />
+          </svg>
+          <span className="portrait-index" aria-hidden="true">FIG. 01</span>
+          <span className="portrait-spark" aria-hidden="true">✳</span>
+          <div className="portrait-arch">
+            <Image src={davidPortraitImg} alt="David Robert" fill priority sizes="(max-width: 760px) 70vw, 340px" />
+          </div>
+          <div className="portrait-caption"><span>DAVID ROBERT</span><span>DR / 01</span></div>
         </div>
       </section>
 
-      {/* Clean Snapshot Row below Hero */}
-      <section className="proof-strip" aria-label="Portfolio summary">
-        <div className="proof-item">
-          <p className="proof-num">04</p>
-          <p className="proof-label">Shipped web projects and case studies</p>
-        </div>
-        <div className="proof-item">
-          <p className="proof-num">05+</p>
-          <p className="proof-label">Years across retail operations, systems, and analytics</p>
-        </div>
-        <div className="proof-item">
-          <p className="proof-num">01</p>
-          <p className="proof-label">Field note on sales reporting</p>
-        </div>
-        <div className="proof-item">
-          <p className="proof-num">NBO</p>
-          <p className="proof-label">Based in Nairobi, working across Kenya</p>
-        </div>
-      </section>
+      <div className="discipline-strip" aria-label="Areas of practice">
+        <span className="strip-intro">Areas of practice</span>
+        <span><i />Software development</span>
+        <span><i />Data analysis</span>
+        <span><i />Sales operations</span>
+      </div>
 
-      {/* Selected Work Bento Grid */}
-      <section className="bento-section" aria-labelledby="work-heading">
-        <div className="section-top">
+      <section className="studio-work" aria-labelledby="work-heading">
+        <div className="studio-section-head">
           <div>
-            <p className="eyebrow">Selected work</p>
-            <h2 id="work-heading">Case studies</h2>
+            <p className="studio-kicker"><span>01</span> / Portfolio</p>
+            <h2 id="work-heading">Selected work</h2>
           </div>
-          <Link className="text-link" href="/projects">
-            All projects →
-          </Link>
+          <Link className="studio-section-link" href="/projects">All projects <Arrow /></Link>
         </div>
-
-        <div className="bento-grid">
-          {featured.map((project, idx) => {
+        <div className="studio-project-grid">
+          {featured.map((project, index) => {
             const study = caseStudies[project.title];
-            const spanClass = idx === 0 ? "bento-span-7" : idx === 1 ? "bento-span-5" : "bento-span-12";
             return (
-              <Link
-                key={project.title}
-                href={`/projects/${study.slug}`}
-                className={`bento-card ${spanClass}`}
-              >
-                {idx === 2 ? (
-                  <div className="bento-wide-row">
-                    <div>
-                      <div className="bento-meta">
-                        <span>Case study 0{idx + 1}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{study.role}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{study.timeline}</span>
-                      </div>
-                      <h3 className="bento-title">{project.title}</h3>
-                      <p className="bento-body">{project.description}</p>
-                    </div>
-                    <div className="bento-media">
-                      <Image
-                        src={project.imageUrl}
-                        alt={`${project.title} preview`}
-                        fill
-                        sizes="(max-width: 900px) 100vw, 45vw"
-                      />
+              <Link className="studio-project" key={project.title} href={`/projects/${study.slug}`}>
+                <div className={`studio-project-art art-${index}`}>
+                  <div className="project-browser">
+                    <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>{new URL(project.demoUrl).hostname.replace("www.", "")}</span></div>
+                    <div className="browser-image">
+                      <Image src={project.imageUrl} alt="" fill sizes="(max-width: 760px) 90vw, 45vw" />
                     </div>
                   </div>
-                ) : (
-                  <>
-                    <div>
-                      <div className="bento-meta">
-                        <span>Case study 0{idx + 1}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{study.role}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{study.timeline}</span>
-                      </div>
-                      <h3 className="bento-title">{project.title}</h3>
-                      <p className="bento-body">{study.problem}</p>
-                    </div>
-                    <div className="bento-media">
-                      <Image
-                        src={project.imageUrl}
-                        alt={`${project.title} preview`}
-                        fill
-                        sizes="(max-width: 900px) 100vw, 50vw"
-                        priority={idx === 0}
-                      />
-                    </div>
-                  </>
-                )}
-                <div className="bento-footer">
-                  <span className="bento-stack">{project.tags.join(" · ")}</span>
-                  <span className="text-link">Read case study →</span>
+                  <span className="project-art-number" aria-hidden="true">0{index + 1}</span>
+                </div>
+                <div className="studio-project-info">
+                  <div>
+                    <p className="project-category">{study.role} <span>·</span> {study.timeline}</p>
+                    <h3>{project.title}</h3>
+                  </div>
+                  <span className="project-arrow"><Arrow diagonal /></span>
                 </div>
               </Link>
             );
@@ -141,38 +89,17 @@ export default function HomeBento() {
         </div>
       </section>
 
-      {/* Notes & Experience Preview */}
-      <section className="bento-section" aria-labelledby="notes-heading">
-        <div className="section-top">
-          <div>
-            <p className="eyebrow">Writing</p>
-            <h2 id="notes-heading">Notes</h2>
-          </div>
-          <Link className="text-link" href="/notes">
-            All notes →
-          </Link>
+      <section className="studio-notes" aria-labelledby="notes-heading">
+        <div className="studio-section-head">
+          <div><p className="studio-kicker"><span>02</span> / Writing</p><h2 id="notes-heading">Field notes</h2></div>
+          <Link className="studio-section-link" href="/notes">All notes <Arrow /></Link>
         </div>
-
-        <div className="notes-grid">
-          {recentNotes.map((note) => (
-            <article className="note-card" key={note.slug}>
-              <div className="bento-meta">
-                <span>{note.topic}</span>
-                <span aria-hidden="true">·</span>
-                <span>{note.date}</span>
-                <span aria-hidden="true">·</span>
-                <span>{note.readTime}</span>
-              </div>
-              <h3>
-                <Link href={`/notes/${note.slug}`} className="card-heading-link">
-                  {note.title}
-                </Link>
-              </h3>
-              <p>{note.summary}</p>
-              <Link className="text-link" href={`/notes/${note.slug}`}>
-                Read note →
-              </Link>
-            </article>
+        <div className="studio-note-list">
+          {notes.map((note) => (
+            <Link href={`/notes/${note.slug}`} className="studio-note" key={note.slug}>
+              <span className="note-index">{note.topic} · {note.readTime} read</span>
+              <h3>{note.title}</h3><Arrow diagonal />
+            </Link>
           ))}
         </div>
       </section>
