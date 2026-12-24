@@ -20,11 +20,11 @@ function subscribe(callback: () => void) {
 function getTheme(): Theme {
   const saved = window.localStorage.getItem("theme");
   if (saved === "light" || saved === "dark") return saved;
-  return "light";
+  return "dark";
 }
 
 export default function ThemeContextProvider({ children }: { children: React.ReactNode }) {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => "light" as Theme);
+  const theme = useSyncExternalStore(subscribe, getTheme, () => "dark" as Theme);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");

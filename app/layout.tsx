@@ -5,13 +5,6 @@ import Footer from "@/components/footer";
 import ThemeContextProvider from "@/context/theme-context";
 import "./globals.css";
 
-const fraunces = localFont({
-  src: "../assets/fonts/fraunces-latin.woff2",
-  variable: "--font-display",
-  weight: "100 900",
-  display: "swap",
-});
-
 const plusJakarta = localFont({
   src: "../assets/fonts/plus-jakarta-sans-latin.woff2",
   variable: "--font-sans",
@@ -60,8 +53,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#151a2e" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f5ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#080d12" },
+    { media: "(prefers-color-scheme: light)", color: "#f0f5f6" },
   ],
 };
 
@@ -92,7 +85,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body>
