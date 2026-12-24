@@ -27,17 +27,6 @@ My background includes retail management, systems and process improvement, credi
 - **Analytics** — Sales reporting, CRM data, forecasting, target tracking
 - **Operations** — Process improvement, sales coordination, cross-functional reporting
 
-## Selected work
-
-| Project | My role |
-| --- | --- |
-| [Gryntor Technologies](https://www.devdavidrobert.com/projects/gryntor-technologies) | Lead Developer & Designer |
-| [Deola Digital Solutions](https://www.devdavidrobert.com/projects/deola-digital-solutions) | Developer & Hosting Setup |
-| [Kisii County House of Bishops Welfare](https://www.devdavidrobert.com/projects/kisii-house-of-bishops) | Lead Developer |
-| [KICCHI CARE](https://www.devdavidrobert.com/projects/kicchi-care) | Web Developer |
-
-Explore more on my [portfolio](https://www.devdavidrobert.com) or read my [field notes](https://www.devdavidrobert.com/notes).
-
 ## Let’s connect
 
 I’m happy to connect about web development, data reporting, and software opportunities.
