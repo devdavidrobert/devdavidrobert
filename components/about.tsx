@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
-const portraitUrl = "/assets/aistudio/F1028CD4-9A04-47A7-AEE0-2C8E2D583281_1_105_c_8cf10269.jpeg";
+import davidPortraitImg from "@/assets/images/david-robert.jpg";
 
 export default function About() {
   return (
@@ -34,10 +33,8 @@ export default function About() {
         </div>
         <div className="about-portrait-wrap">
           <Image
-            src={portraitUrl}
+            src={davidPortraitImg}
             alt="Portrait of David Robert"
-            width={749}
-            height={1049}
             sizes="(max-width: 850px) 70vw, 30vw"
             className="about-portrait"
             priority

@@ -71,7 +71,7 @@ const person = {
   "@id": siteUrl + "/#person",
   name: "David Robert",
   url: siteUrl,
-  image: siteUrl + "/assets/aistudio/F1028CD4-9A04-47A7-AEE0-2C8E2D583281_1_105_c_8cf10269.jpeg",
+  image: siteUrl + "/images/david-robert.jpg",
   jobTitle: "Software Developer & Data Analyst",
   description:
     "Software Developer and Data Analyst working as a Sales Operations Coordinator in Nairobi, Kenya.",

@@ -3,8 +3,7 @@ import Link from "next/link";
 import { projectsData } from "@/lib/data";
 import { caseStudies } from "@/lib/case-studies";
 import { notes } from "@/lib/notes";
-
-const portraitUrl = "/assets/aistudio/F1028CD4-9A04-47A7-AEE0-2C8E2D583281_1_105_c_8cf10269.jpeg";
+import davidPortraitImg from "@/assets/images/david-robert.jpg";
 
 export default function HomeBento() {
   const featured = [projectsData[0], projectsData[1], projectsData[3]];
@@ -34,7 +33,7 @@ export default function HomeBento() {
 
         <div className="hero-portrait-frame">
           <Image
-            src={portraitUrl}
+            src={davidPortraitImg}
             alt="Portrait of David Robert"
             fill
             priority
